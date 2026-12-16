@@ -1,0 +1,1335 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Электронный чарник НРИ</title>
+  <style>
+    :root,
+    [data-theme="dark"] {
+      --bg: #1e2130;
+      --card: #272b3f;
+      --surface: #333852;
+      --surface-hover: #3d4363;
+      --text: #eef1ff;
+      --muted: #9aa3c7;
+      --accent: #4c8bf5;
+      --hp: #38b27b;
+      --danger: #e05d6f;
+      --border: rgba(255, 255, 255, 0.11);
+    }
+
+    [data-theme="light"] {
+      --bg: #eef0f6;
+      --card: #ffffff;
+      --surface: #f1f3f9;
+      --surface-hover: #e5e9f4;
+      --text: #1c2033;
+      --muted: #5d6685;
+      --accent: #2f6fde;
+      --hp: #238c5e;
+      --danger: #c93d50;
+      --border: rgba(28, 32, 51, 0.13);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 14px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.35;
+    }
+
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto 12px;
+    }
+
+    button, input, select, textarea, .btn-like {
+      font: inherit;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 13px;
+    }
+
+    button, .btn-like, select { cursor: pointer; }
+    button:hover, .btn-like:hover {
+      background: var(--surface-hover);
+      border-color: var(--accent);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .btn-accent:hover { opacity: 0.92; background: var(--accent); }
+
+    .btn-danger {
+      color: var(--danger);
+      padding: 4px 8px;
+      font-size: 12px;
+    }
+
+    /* Верхняя панель управления */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 12px;
+    }
+
+    .toolbar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .custom-colors {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+    }
+    .custom-colors[hidden] { display: none; }
+    .custom-colors label { display: inline-flex; align-items: center; gap: 6px; }
+    .custom-colors input[type="color"] { width: 34px; height: 28px; padding: 2px; }
+
+    /* Шапка персонажа (как в LSS) */
+    .hero-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 16px;
+    }
+
+    .hero-identity {
+      min-width: 210px;
+      max-width: 100%;
+      flex: 1 1 260px;
+    }
+
+    .identity-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px dashed transparent;
+      padding: 4px 6px;
+      border-radius: 8px;
+    }
+    .identity-btn:hover {
+      background: var(--surface);
+      border-color: var(--accent);
+    }
+
+    .char-name {
+      font-size: 20px;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .char-sub {
+      font-size: 13px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-width: 72px;
+      max-width: 112px;
+      padding: 6px 10px;
+    }
+
+    .badge-val {
+      font-size: 16px;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    .badge-lbl {
+      font-size: 10px;
+      text-transform: uppercase;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    /* Счётчик ХП в шапке */
+    .hp-widget {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 5px 8px;
+    }
+
+    .hp-step {
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      font-weight: 800;
+      font-size: 15px;
+    }
+
+    .hp-main {
+      background: transparent;
+      border: 1px solid transparent;
+      padding: 2px 8px;
+      text-align: center;
+      min-width: 82px;
+    }
+    .hp-main:hover { border-color: var(--hp); background: var(--card); }
+    .hp-num {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--hp);
+      white-space: nowrap;
+    }
+    .hp-temp {
+      font-size: 10px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    /* Основная сетка: слева характеристики, справа мини-плашки и вкладки */
+    .main-grid {
+      display: grid;
+      grid-template-columns: minmax(320px, 1.05fr) minmax(320px, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .stats-columns {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+
+    .stat-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .stat-title-btn {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      border: 1px solid transparent;
+      padding: 4px 6px;
+      border-radius: 8px;
+      text-align: left;
+    }
+    .stat-title-btn:hover {
+      background: var(--surface);
+      border-color: var(--accent);
+    }
+
+    .stat-name {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .stat-score {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .checks-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      text-align: left;
+      min-width: 0;
+    }
+    .pill:hover { border-color: var(--accent); background: var(--surface-hover); }
+
+    .pill-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .pill-label {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pill-val {
+      font-weight: 800;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      border: 2px solid var(--muted);
+      display: inline-block;
+    }
+    .dot[data-level="1"] { background: var(--accent); border-color: var(--accent); }
+    .dot[data-level="2"] {
+      background: var(--accent);
+      border-color: var(--text);
+      box-shadow: 0 0 0 2px var(--accent);
+    }
+
+    .skill-list { display: flex; flex-direction: column; gap: 5px; }
+
+    .passive-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .passive-vals { display: flex; gap: 8px; color: var(--text); font-weight: 700; }
+
+    .group-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 10px 0 5px;
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 5px; }
+    .chip {
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+    .chip.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .preview-box {
+      width: 100%;
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 12px;
+      color: var(--text);
+      white-space: pre-wrap;
+      word-break: break-word;
+      min-height: 56px;
+    }
+    .preview-muted { color: var(--muted); }
+
+    /* Правая колонка: статус-ряд + вкладки */
+    .mini-stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+    }
+
+    .tab-btn {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 6px 9px;
+      background: transparent;
+      border-color: transparent;
+      color: var(--muted);
+    }
+    .tab-btn.active {
+      background: var(--surface);
+      border-color: var(--accent);
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .section-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin: 10px 0 6px;
+    }
+    .section-bar:first-child { margin-top: 0; }
+    .section-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      font-weight: 700;
+    }
+
+    .attack-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) 74px minmax(0, 1fr) auto;
+      gap: 6px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 8px;
+      margin-bottom: 6px;
+      font-size: 12px;
+    }
+    .ellipsis {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .bonus-pill {
+      text-align: center;
+      font-weight: 800;
+      background: var(--card);
+      border-radius: 6px;
+      padding: 3px 6px;
+    }
+
+    /* Модальное окно редактирования */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 12, 20, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 100;
+    }
+    .modal-backdrop[hidden] { display: none; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .modal-title {
+      margin: 0 0 12px;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 10px;
+    }
+    .field-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .field input, .field textarea, .field select {
+      width: 100%;
+    }
+    .field textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    /* Уведомление о клике / броске */
+    .toast {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      background: var(--card);
+      border: 1px solid var(--accent);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.3);
+      z-index: 110;
+    }
+    .toast[hidden] { display: none; }
+
+    @media (max-width: 900px) {
+      .main-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 580px) {
+      body { padding: 8px; }
+      .stats-columns { grid-template-columns: 1fr; }
+      .mini-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .attack-row { grid-template-columns: minmax(0, 1fr) 62px auto; }
+      .attack-dmg { grid-column: 1 / -1; color: var(--muted); }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap toolbar">
+    <div class="toolbar-group">
+      <select id="themeSelect" aria-label="Палитра">
+        <option value="dark">Тёмная</option>
+        <option value="light">Светлая</option>
+        <option value="custom">Своя</option>
+      </select>
+    </div>
+    <div class="toolbar-group">
+      <button id="exportBtn" type="button">Скачать JSON</button>
+      <label class="btn-like">
+        Загрузить JSON
+        <input id="importInput" type="file" accept="application/json,.json" hidden />
+      </label>
+    </div>
+  </div>
+
+  <div id="customColors" class="wrap custom-colors" hidden>
+    <label>Фон <input type="color" data-var="--bg" /></label>
+    <label>Карточка <input type="color" data-var="--card" /></label>
+    <label>Поля <input type="color" data-var="--surface" /></label>
+    <label>Текст <input type="color" data-var="--text" /></label>
+    <label>Акцент <input type="color" data-var="--accent" /></label>
+  </div>
+
+  <header id="heroHeader" class="wrap hero-header"></header>
+
+  <main class="wrap main-grid">
+    <section id="statsPanel" class="panel"></section>
+    <section id="tabsPanel" class="panel"></section>
+  </main>
+
+  <div id="modalBackdrop" class="modal-backdrop" hidden>
+    <form id="modalForm" class="modal-card"></form>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script>
+    const STORAGE_KEY = "lss_sheet_v2";
+
+    const LIMITS = {
+      name: 28,
+      race: 22,
+      charClass: 22,
+      shortNum: 6,
+      conditions: 40,
+      atkName: 24,
+      atkBonus: 6,
+      atkDmg: 18,
+      longText: 1500,
+    };
+
+    const SCHEMA = {
+      left: [
+        { id: "str", name: "Сила", skills: [["athletics", "Атлетика"]] },
+        { id: "con", name: "Телосложение", skills: [] },
+        {
+          id: "int",
+          name: "Интеллект",
+          skills: [
+            ["investigation", "Анализ"],
+            ["history", "История"],
+            ["arcana", "Магия"],
+            ["nature", "Природа"],
+            ["religion", "Религия"],
+          ],
+        },
+        {
+          id: "cha",
+          name: "Харизма",
+          skills: [
+            ["performance", "Выступление"],
+            ["intimidation", "Запугивание"],
+            ["deception", "Обман"],
+            ["persuasion", "Убеждение"],
+          ],
+        },
+      ],
+      right: [
+        {
+          id: "dex",
+          name: "Ловкость",
+          skills: [
+            ["acrobatics", "Акробатика"],
+            ["sleight", "Ловкость рук"],
+            ["stealth", "Скрытность"],
+          ],
+        },
+        {
+          id: "wis",
+          name: "Мудрость",
+          skills: [
+            ["perception", "Восприятие"],
+            ["survival", "Выживание"],
+            ["medicine", "Медицина"],
+            ["insight", "Проницательность"],
+            ["animal", "Уход за животными"],
+          ],
+        },
+      ],
+      armor: ["Лёгкие", "Средние", "Тяжёлые", "Щит"],
+      weapons: ["Простое", "Воинское", "Другое"],
+      tabs: [
+        ["attacks", "Атаки"],
+        ["abilities", "Способности"],
+        ["gear", "Снаряжение"],
+        ["personality", "Личность"],
+        ["goals", "Цели"],
+        ["notes", "Заметки"],
+        ["spells", "Заклинания"],
+      ],
+    };
+
+    const defaultState = () => ({
+      name: "Безымянный персонаж",
+      race: "",
+      charClass: "",
+      level: 1,
+      ac: 10,
+      speed: 30,
+      profBonus: 2,
+      hp: 10,
+      maxHp: 10,
+      tempHp: 0,
+      inspiration: "",
+      exhaustion: 0,
+      conditions: "",
+      theme: "dark",
+      customColors: {
+        "--bg": "#1e2130",
+        "--card": "#272b3f",
+        "--surface": "#333852",
+        "--text": "#eef1ff",
+        "--accent": "#4c8bf5",
+      },
+      stats: { str: 10, dex: 10, con: 10, int: 10, wis: 10, cha: 10 },
+      saves: { str: 0, dex: 0, con: 0, int: 0, wis: 0, cha: 0 },
+      skills: {},
+      armor: [],
+      weapons: [],
+      otherProf: "",
+      activeTab: "attacks",
+      attacks: [],
+      texts: {
+        attacksNotes: "",
+        features: "",
+        abilities: "",
+        gear: "",
+        personality: "",
+        goals: "",
+        notes: "",
+        spells: "",
+      },
+    });
+
+    function mergeState(raw) {
+      const base = defaultState();
+      if (!raw || typeof raw !== "object") return base;
+      return {
+        ...base,
+        ...raw,
+        customColors: { ...base.customColors, ...(raw.customColors || {}) },
+        stats: { ...base.stats, ...(raw.stats || {}) },
+        saves: { ...base.saves, ...(raw.saves || {}) },
+        skills: { ...(raw.skills || {}) },
+        texts: { ...base.texts, ...(raw.texts || {}) },
+        armor: Array.isArray(raw.armor) ? raw.armor : [],
+        weapons: Array.isArray(raw.weapons) ? raw.weapons : [],
+        attacks: Array.isArray(raw.attacks) ? raw.attacks : [],
+      };
+    }
+
+    let state = (() => {
+      try {
+        return mergeState(JSON.parse(localStorage.getItem(STORAGE_KEY)));
+      } catch {
+        return defaultState();
+      }
+    })();
+
+    const saveState = () => localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    const mod = (score) => Math.floor((Number(score) - 10) / 2);
+    const fmt = (n) => (n >= 0 ? `+${n}` : `${n}`);
+    const clip = (val, max) => String(val ?? "").slice(0, max);
+    const esc = (s) =>
+      String(s ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+
+    const skillBonus = (statId, skillId) =>
+      mod(state.stats[statId]) + (state.skills[skillId] || 0) * state.profBonus;
+
+    let toastTimer = null;
+    function showRoll(label, bonus) {
+      const d20 = Math.floor(Math.random() * 20) + 1;
+      const total = d20 + bonus;
+      const el = document.getElementById("toast");
+      el.textContent = `${label}: d20 (${d20}) ${fmt(bonus)} = ${total}`;
+      el.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { el.hidden = true; }, 3400);
+    }
+
+    function applyTheme() {
+      const root = document.documentElement;
+      root.dataset.theme = state.theme;
+      const panel = document.getElementById("customColors");
+      panel.hidden = state.theme !== "custom";
+      for (const [k, v] of Object.entries(state.customColors)) {
+        if (state.theme === "custom") root.style.setProperty(k, v);
+        else root.style.removeProperty(k);
+        const inp = panel.querySelector(`input[data-var="${k}"]`);
+        if (inp) inp.value = v;
+      }
+    }
+
+    function renderHeader() {
+      const subParts = [
+        state.race || "Раса не указана",
+        state.charClass || "Класс не указан",
+        `Ур. ${state.level}`,
+      ];
+      document.getElementById("heroHeader").innerHTML = `
+        <div class="hero-identity">
+          <button type="button" class="identity-btn" data-action="edit-identity" title="Изменить имя, расу, класс и уровень">
+            <div class="char-name">${esc(state.name || "Безымянный персонаж")}</div>
+            <div class="char-sub">${esc(subParts.join(" · "))}</div>
+          </button>
+        </div>
+        <div class="hero-badges">
+          <button type="button" class="badge-btn" data-action="edit-combat">
+            <span class="badge-val">${esc(state.ac)}</span>
+            <span class="badge-lbl">КД</span>
+          </button>
+          <button type="button" class="badge-btn" data-action="edit-combat">
+            <span class="badge-val">${esc(state.speed)}</span>
+            <span class="badge-lbl">Скорость</span>
+          </button>
+          <button type="button" class="badge-btn" data-action="edit-combat">
+            <span class="badge-val">${fmt(state.profBonus)}</span>
+            <span class="badge-lbl">Владение</span>
+          </button>
+          <div class="hp-widget">
+            <button type="button" class="hp-step" data-hp-delta="-1" title="Урон -1">−</button>
+            <button type="button" class="hp-main" data-action="edit-hp" title="Настроить ХП">
+              <div class="hp-num">ХП ${state.hp}/${state.maxHp}</div>
+              <div class="hp-temp">Врем: ${state.tempHp}</div>
+            </button>
+            <button type="button" class="hp-step" data-hp-delta="1" title="Лечение +1">+</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderStatBlock(stat) {
+      const m = mod(state.stats[stat.id]);
+      const saveLvl = state.saves[stat.id] ? 1 : 0;
+      const saveVal = m + saveLvl * state.profBonus;
+
+      const skillsHtml = stat.skills
+        .map(([id, label]) => {
+          const lvl = state.skills[id] || 0;
+          const val = skillBonus(stat.id, id);
+          return `
+            <button type="button" class="pill" data-action="edit-skill" data-stat="${stat.id}" data-skill="${id}" data-label="${esc(label)}">
+              <span class="pill-left">
+                <span class="dot" data-level="${lvl}"></span>
+                <span class="pill-label">${esc(label)}</span>
+              </span>
+              <span class="pill-val">${fmt(val)}</span>
+            </button>`;
+        })
+        .join("");
+
+      return `
+        <section>
+          <div class="stat-head">
+            <button type="button" class="stat-title-btn" data-action="edit-stat" data-stat="${stat.id}" data-label="${esc(stat.name)}" title="Нажмите, чтобы изменить характеристику">
+              <span class="stat-name">${esc(stat.name)}</span>
+              <span class="stat-score">${state.stats[stat.id]}</span>
+            </button>
+          </div>
+          <div class="checks-row">
+            <button type="button" class="pill" data-action="roll-check" data-label="Проверка: ${esc(stat.name)}" data-bonus="${m}">
+              <span class="pill-label">Проверка</span>
+              <span class="pill-val">${fmt(m)}</span>
+            </button>
+            <button type="button" class="pill" data-action="edit-save" data-stat="${stat.id}" data-label="${esc(stat.name)}">
+              <span class="pill-left">
+                <span class="dot" data-level="${saveLvl}"></span>
+                <span class="pill-label">Спасбросок</span>
+              </span>
+              <span class="pill-val">${fmt(saveVal)}</span>
+            </button>
+          </div>
+          <div class="skill-list">${skillsHtml}</div>
+        </section>`;
+    }
+
+    function renderProfBlock() {
+      const pPerc = 10 + skillBonus("wis", "perception");
+      const pIns = 10 + skillBonus("wis", "insight");
+      const pInv = 10 + skillBonus("int", "investigation");
+
+      const chips = (list, key) =>
+        list
+          .map((item) => {
+            const active = state[key].includes(item) ? "active" : "";
+            return `<button type="button" class="chip ${active}" data-group="${key}" data-item="${esc(item)}">${esc(item)}</button>`;
+          })
+          .join("");
+
+      return `
+        <section>
+          <div class="passive-row">
+            <span>Пассивные чувства</span>
+            <span class="passive-vals" title="Восприятие / Проницательность / Анализ">
+              <span>В ${pPerc}</span>
+              <span>П ${pIns}</span>
+              <span>А ${pInv}</span>
+            </span>
+          </div>
+          <div class="group-head"><span>Владение доспехами</span></div>
+          <div class="chips">${chips(SCHEMA.armor, "armor")}</div>
+          <div class="group-head"><span>Владение оружием</span></div>
+          <div class="chips">${chips(SCHEMA.weapons, "weapons")}</div>
+          <div class="group-head">
+            <span>Прочие владения и языки</span>
+            <button type="button" data-action="edit-other-prof">Изменить</button>
+          </div>
+          <button type="button" class="preview-box ${state.otherProf ? "" : "preview-muted"}" data-action="edit-other-prof">
+            ${esc(state.otherProf || "Нажмите, чтобы открыть окно и вписать языки или инструменты")}
+          </button>
+        </section>`;
+    }
+
+    function renderStatsPanel() {
+      document.getElementById("statsPanel").innerHTML = `
+        <div class="stats-columns">
+          <div class="col">${SCHEMA.left.map(renderStatBlock).join("")}</div>
+          <div class="col">${SCHEMA.right.map(renderStatBlock).join("")}${renderProfBlock()}</div>
+        </div>`;
+    }
+
+    function renderTextCard(title, key, placeholder) {
+      const val = state.texts[key] || "";
+      return `
+        <div class="section-bar">
+          <span class="section-title">${esc(title)}</span>
+          <button type="button" data-action="edit-text" data-key="${key}" data-title="${esc(title)}">Изменить</button>
+        </div>
+        <button type="button" class="preview-box ${val ? "" : "preview-muted"}" data-action="edit-text" data-key="${key}" data-title="${esc(title)}">
+          ${esc(val || placeholder)}
+        </button>`;
+    }
+
+    function renderTabBody() {
+      const tab = state.activeTab;
+      if (tab === "attacks") {
+        const rows = state.attacks
+          .map(
+            (atk, idx) => `
+              <div class="attack-row">
+                <span class="ellipsis" title="${esc(atk.name)}">${esc(atk.name)}</span>
+                <span class="bonus-pill ellipsis">${esc(atk.bonus)}</span>
+                <span class="ellipsis attack-dmg" title="${esc(atk.dmg)}">${esc(atk.dmg)}</span>
+                <button type="button" class="btn-danger" data-del-attack="${idx}" title="Удалить">✕</button>
+              </div>`
+          )
+          .join("");
+
+        return `
+          <div class="section-bar">
+            <span class="section-title">Атаки</span>
+            <button type="button" data-action="add-attack">+ Добавить</button>
+          </div>
+          ${rows || '<div class="preview-box preview-muted">Пока нет атак — нажмите «+ Добавить»</div>'}
+          ${renderTextCard("Атаки и заклинания", "attacksNotes", "Нажмите, чтобы открыть окно редактирования")}
+          ${renderTextCard("Умения и способности", "features", "Нажмите, чтобы открыть окно редактирования")}
+        `;
+      }
+
+      const tabMap = {
+        abilities: ["Способности и особенности", "abilities", "Опишите активные и пассивные способности персонажа"],
+        gear: ["Снаряжение и монеты", "gear", "Инвентарь, вес, золото, магические предметы"],
+        personality: ["Личность", "personality", "Черты характера, идеалы, привязанности, слабости"],
+        goals: ["Цели и сюжетные зацепки", "goals", "Текущие квесты, обещания, личные цели"],
+        notes: ["Заметки", "notes", "Записи по сессиям, имена NPC, места"],
+        spells: ["Заклинания и ячейки", "spells", "Заговоры, известные заклинания, круги и ячейки"],
+      };
+      const [title, key, placeholder] = tabMap[tab] || tabMap.notes;
+      return renderTextCard(title, key, placeholder);
+    }
+
+    function renderTabsPanel() {
+      const init = fmt(mod(state.stats.dex));
+      const tabsHtml = SCHEMA.tabs
+        .map(
+          ([id, label]) =>
+            `<button type="button" class="tab-btn ${state.activeTab === id ? "active" : ""}" data-tab="${id}">${esc(label)}</button>`
+        )
+        .join("");
+
+      document.getElementById("tabsPanel").innerHTML = `
+        <div class="mini-stats">
+          <button type="button" class="badge-btn" data-action="roll-check" data-label="Инициатива" data-bonus="${mod(state.stats.dex)}">
+            <span class="badge-val">${init}</span>
+            <span class="badge-lbl">Инициатива</span>
+          </button>
+          <button type="button" class="badge-btn" data-action="edit-status">
+            <span class="badge-val">${esc(state.inspiration || "—")}</span>
+            <span class="badge-lbl">Вдохновение</span>
+          </button>
+          <button type="button" class="badge-btn" data-action="edit-status">
+            <span class="badge-val">${esc(state.exhaustion)}</span>
+            <span class="badge-lbl">Истощение</span>
+          </button>
+          <button type="button" class="badge-btn" data-action="edit-status">
+            <span class="badge-val">${esc(state.conditions || "—")}</span>
+            <span class="badge-lbl">Состояния</span>
+          </button>
+        </div>
+        <nav class="tabs">${tabsHtml}</nav>
+        <div>${renderTabBody()}</div>
+      `;
+    }
+
+    function render() {
+      document.getElementById("themeSelect").value = state.theme;
+      applyTheme();
+      renderHeader();
+      renderStatsPanel();
+      renderTabsPanel();
+    }
+
+    /* Универсальное модальное окно для всех правок */
+    let modalSubmit = null;
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const modalForm = document.getElementById("modalForm");
+
+    function openModal(title, fields, onSubmit, extraBtn = null) {
+      const fieldsHtml = fields
+        .map((f) => {
+          const maxAttr = f.maxLength ? `maxlength="${f.maxLength}"` : "";
+          const counter = f.maxLength ? `<span data-counter="${f.name}">${String(f.value ?? "").length}/${f.maxLength}</span>` : "";
+          if (f.type === "textarea") {
+            return `
+              <label class="field">
+                <span class="field-top"><span>${esc(f.label)}</span>${counter}</span>
+                <textarea name="${f.name}" ${maxAttr}>${esc(f.value ?? "")}</textarea>
+              </label>`;
+          }
+          if (f.type === "select") {
+            const opts = f.options
+              .map(([val, lbl]) => `<option value="${esc(val)}" ${String(f.value) === String(val) ? "selected" : ""}>${esc(lbl)}</option>`)
+              .join("");
+            return `
+              <label class="field">
+                <span class="field-top"><span>${esc(f.label)}</span></span>
+                <select name="${f.name}">${opts}</select>
+              </label>`;
+          }
+          return `
+            <label class="field">
+              <span class="field-top"><span>${esc(f.label)}</span>${counter}</span>
+              <input name="${f.name}" type="${f.type || "text"}" value="${esc(f.value ?? "")}" ${maxAttr} ${f.min !== undefined ? `min="${f.min}"` : ""} ${f.max !== undefined ? `max="${f.max}"` : ""} />
+            </label>`;
+        })
+        .join("");
+
+      const extraHtml = extraBtn
+        ? `<button type="button" id="modalExtraBtn">${esc(extraBtn.label)}</button>`
+        : "";
+
+      modalForm.innerHTML = `
+        <h3 class="modal-title">${esc(title)}</h3>
+        ${fieldsHtml}
+        <div class="modal-actions">
+          ${extraHtml}
+          <button type="button" id="modalCancelBtn">Отмена</button>
+          <button type="submit" class="btn-accent">Сохранить</button>
+        </div>`;
+
+      modalSubmit = onSubmit;
+      modalBackdrop.hidden = false;
+
+      modalForm.querySelector("#modalCancelBtn").onclick = closeModal;
+      if (extraBtn) {
+        modalForm.querySelector("#modalExtraBtn").onclick = () => {
+          extraBtn.onClick();
+          closeModal();
+        };
+      }
+      const firstInput = modalForm.querySelector("input, textarea, select");
+      if (firstInput) firstInput.focus();
+    }
+
+    function closeModal() {
+      modalBackdrop.hidden = true;
+      modalSubmit = null;
+    }
+
+    modalForm.addEventListener("input", (e) => {
+      const name = e.target.name;
+      const max = e.target.getAttribute("maxlength");
+      if (name && max) {
+        const counter = modalForm.querySelector(`[data-counter="${name}"]`);
+        if (counter) counter.textContent = `${e.target.value.length}/${max}`;
+      }
+    });
+
+    modalForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!modalSubmit) return;
+      const data = Object.fromEntries(new FormData(modalForm).entries());
+      modalSubmit(data);
+      saveState();
+      closeModal();
+      render();
+    });
+
+    modalBackdrop.addEventListener("click", (e) => {
+      if (e.target === modalBackdrop) closeModal();
+    });
+
+    document.addEventListener("click", (e) => {
+      const hpStep = e.target.closest("[data-hp-delta]");
+      if (hpStep) {
+        const delta = Number(hpStep.dataset.hpDelta);
+        state.hp = Math.max(0, Math.min(state.maxHp + 999, Number(state.hp) + delta));
+        saveState();
+        renderHeader();
+        return;
+      }
+
+      const chip = e.target.closest("[data-group][data-item]");
+      if (chip) {
+        const { group, item } = chip.dataset;
+        const set = new Set(state[group]);
+        set.has(item) ? set.delete(item) : set.add(item);
+        state[group] = [...set];
+        saveState();
+        renderStatsPanel();
+        return;
+      }
+
+      const tabBtn = e.target.closest("[data-tab]");
+      if (tabBtn) {
+        state.activeTab = tabBtn.dataset.tab;
+        saveState();
+        renderTabsPanel();
+        return;
+      }
+
+      const delAtk = e.target.closest("[data-del-attack]");
+      if (delAtk) {
+        state.attacks.splice(Number(delAtk.dataset.delAttack), 1);
+        saveState();
+        renderTabsPanel();
+        return;
+      }
+
+      const actEl = e.target.closest("[data-action]");
+      if (!actEl) return;
+      const act = actEl.dataset.action;
+
+      if (act === "roll-check") {
+        showRoll(actEl.dataset.label, Number(actEl.dataset.bonus) || 0);
+      } else if (act === "edit-identity") {
+        openModal(
+          "Персонаж",
+          [
+            { name: "name", label: "Имя", value: state.name, maxLength: LIMITS.name },
+            { name: "race", label: "Раса", value: state.race, maxLength: LIMITS.race },
+            { name: "charClass", label: "Класс", value: state.charClass, maxLength: LIMITS.charClass },
+            { name: "level", label: "Уровень", type: "number", min: 1, max: 99, value: state.level },
+          ],
+          (d) => {
+            state.name = clip(d.name.trim() || "Безымянный персонаж", LIMITS.name);
+            state.race = clip(d.race.trim(), LIMITS.race);
+            state.charClass = clip(d.charClass.trim(), LIMITS.charClass);
+            state.level = Math.max(1, Math.min(99, Number(d.level) || 1));
+          }
+        );
+      } else if (act === "edit-combat") {
+        openModal(
+          "Боевые показатели",
+          [
+            { name: "ac", label: "Класс доспеха (КД)", type: "number", min: 0, max: 99, value: state.ac },
+            { name: "speed", label: "Скорость", type: "number", min: 0, max: 999, value: state.speed },
+            { name: "profBonus", label: "Бонус владения", type: "number", min: 0, max: 20, value: state.profBonus },
+          ],
+          (d) => {
+            state.ac = Number(d.ac) || 0;
+            state.speed = Number(d.speed) || 0;
+            state.profBonus = Number(d.profBonus) || 0;
+          }
+        );
+      } else if (act === "edit-hp") {
+        openModal(
+          "Здоровье (ХП)",
+          [
+            { name: "hp", label: "Текущие ХП", type: "number", min: 0, max: 9999, value: state.hp },
+            { name: "maxHp", label: "Максимум ХП", type: "number", min: 1, max: 9999, value: state.maxHp },
+            { name: "tempHp", label: "Временные ХП", type: "number", min: 0, max: 9999, value: state.tempHp },
+          ],
+          (d) => {
+            state.maxHp = Math.max(1, Number(d.maxHp) || 1);
+            state.hp = Math.max(0, Number(d.hp) || 0);
+            state.tempHp = Math.max(0, Number(d.tempHp) || 0);
+          }
+        );
+      } else if (act === "edit-status") {
+        openModal(
+          "Состояние персонажа",
+          [
+            { name: "inspiration", label: "Вдохновение", value: state.inspiration, maxLength: LIMITS.shortNum },
+            { name: "exhaustion", label: "Истощение", type: "number", min: 0, max: 10, value: state.exhaustion },
+            { name: "conditions", label: "Эффекты и состояния", value: state.conditions, maxLength: LIMITS.conditions },
+          ],
+          (d) => {
+            state.inspiration = clip(d.inspiration.trim(), LIMITS.shortNum);
+            state.exhaustion = Math.max(0, Math.min(10, Number(d.exhaustion) || 0));
+            state.conditions = clip(d.conditions.trim(), LIMITS.conditions);
+          }
+        );
+      } else if (act === "edit-stat") {
+        const statId = actEl.dataset.stat;
+        const label = actEl.dataset.label;
+        openModal(
+          `Характеристика: ${label}`,
+          [{ name: "score", label: "Значение (1–30)", type: "number", min: 1, max: 30, value: state.stats[statId] }],
+          (d) => {
+            state.stats[statId] = Math.max(1, Math.min(30, Number(d.score) || 10));
+          }
+        );
+      } else if (act === "edit-save") {
+        const statId = actEl.dataset.stat;
+        const label = actEl.dataset.label;
+        const currentBonus = mod(state.stats[statId]) + (state.saves[statId] ? state.profBonus : 0);
+        openModal(
+          `Спасбросок: ${label}`,
+          [
+            {
+              name: "prof",
+              label: "Владение спасброском",
+              type: "select",
+              value: state.saves[statId] ? 1 : 0,
+              options: [
+                [0, "Нет владения"],
+                [1, "Есть владение (+БМ)"],
+              ],
+            },
+          ],
+          (d) => {
+            state.saves[statId] = Number(d.prof) ? 1 : 0;
+          },
+          { label: "Бросить d20", onClick: () => showRoll(`Спасбросок: ${label}`, currentBonus) }
+        );
+      } else if (act === "edit-skill") {
+        const { stat, skill, label } = actEl.dataset;
+        const currentBonus = skillBonus(stat, skill);
+        openModal(
+          `Навык: ${label}`,
+          [
+            {
+              name: "lvl",
+              label: "Уровень владения",
+              type: "select",
+              value: state.skills[skill] || 0,
+              options: [
+                [0, "Без владения"],
+                [1, "Владение (+БМ)"],
+                [2, "Компетентность (×2 БМ)"],
+              ],
+            },
+          ],
+          (d) => {
+            state.skills[skill] = Number(d.lvl) || 0;
+          },
+          { label: "Бросить d20", onClick: () => showRoll(label, currentBonus) }
+        );
+      } else if (act === "edit-other-prof") {
+        openModal(
+          "Прочие владения и языки",
+          [{ name: "text", label: "Текст", type: "textarea", value: state.otherProf, maxLength: LIMITS.longText }],
+          (d) => {
+            state.otherProf = clip(d.text, LIMITS.longText);
+          }
+        );
+      } else if (act === "edit-text") {
+        const { key, title } = actEl.dataset;
+        openModal(
+          title,
+          [{ name: "text", label: "Текст", type: "textarea", value: state.texts[key] || "", maxLength: LIMITS.longText }],
+          (d) => {
+            state.texts[key] = clip(d.text, LIMITS.longText);
+          }
+        );
+      } else if (act === "add-attack") {
+        openModal(
+          "Новая атака",
+          [
+            { name: "name", label: "Название", value: "", maxLength: LIMITS.atkName },
+            { name: "bonus", label: "Бонус", value: "+0", maxLength: LIMITS.atkBonus },
+            { name: "dmg", label: "Урон / вид", value: "", maxLength: LIMITS.atkDmg },
+          ],
+          (d) => {
+            const name = clip(d.name.trim(), LIMITS.atkName);
+            if (!name) return;
+            state.attacks.push({
+              name,
+              bonus: clip(d.bonus.trim() || "+0", LIMITS.atkBonus),
+              dmg: clip(d.dmg.trim(), LIMITS.atkDmg),
+            });
+          }
+        );
+      }
+    });
+
+    document.getElementById("themeSelect").addEventListener("change", (e) => {
+      state.theme = e.target.value;
+      saveState();
+      applyTheme();
+    });
+
+    document.getElementById("customColors").addEventListener("input", (e) => {
+      const k = e.target.dataset.var;
+      if (!k) return;
+      state.customColors[k] = e.target.value;
+      saveState();
+      applyTheme();
+    });
+
+    document.getElementById("exportBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      const safeName = (state.name || "character").trim().replace(/\s+/g, "_");
+      a.download = `${safeName}.json`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+
+    document.getElementById("importInput").addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        state = mergeState(JSON.parse(await file.text()));
+        saveState();
+        render();
+      } catch {
+        alert("Не удалось прочитать JSON-файл персонажа.");
+      }
+      e.target.value = "";
+    });
+
+    render();
+  </script>
+</body>
+</html>
