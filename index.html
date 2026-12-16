@@ -7,29 +7,39 @@
   <style>
     :root,
     [data-theme="dark"] {
-      --bg: #1e2130;
-      --card: #272b3f;
-      --surface: #333852;
-      --surface-hover: #3d4363;
-      --text: #eef1ff;
-      --muted: #9aa3c7;
-      --accent: #4c8bf5;
-      --hp: #38b27b;
-      --danger: #e05d6f;
-      --border: rgba(255, 255, 255, 0.11);
+      --bg: #0f0d12;
+      --bg-glow: radial-gradient(circle at 18% 0%, rgba(139, 26, 43, 0.28), transparent 46%),
+                 radial-gradient(circle at 86% 10%, rgba(196, 162, 101, 0.12), transparent 42%);
+      --card: #18141d;
+      --surface: #231d2a;
+      --surface-hover: #2f2638;
+      --text: #ece4d8;
+      --muted: #9f9288;
+      --accent: #9e1f33;
+      --gold: #c9a66b;
+      --hp: #b0263b;
+      --danger: #e05266;
+      --border: rgba(201, 166, 107, 0.22);
+      --border-strong: rgba(201, 166, 107, 0.48);
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.52);
     }
 
     [data-theme="light"] {
-      --bg: #eef0f6;
-      --card: #ffffff;
-      --surface: #f1f3f9;
-      --surface-hover: #e5e9f4;
-      --text: #1c2033;
-      --muted: #5d6685;
-      --accent: #2f6fde;
-      --hp: #238c5e;
-      --danger: #c93d50;
-      --border: rgba(28, 32, 51, 0.13);
+      --bg: #ede5d8;
+      --bg-glow: radial-gradient(circle at 15% 0%, rgba(139, 26, 43, 0.1), transparent 46%),
+                 radial-gradient(circle at 85% 0%, rgba(145, 110, 56, 0.12), transparent 44%);
+      --card: #f8f3eb;
+      --surface: #efe7da;
+      --surface-hover: #e5dac9;
+      --text: #22181c;
+      --muted: #6b5a55;
+      --accent: #7f1728;
+      --gold: #8a6632;
+      --hp: #8f1d2e;
+      --danger: #a81c30;
+      --border: rgba(110, 82, 48, 0.25);
+      --border-strong: rgba(127, 23, 40, 0.45);
+      --shadow: 0 10px 24px rgba(48, 30, 22, 0.12);
     }
 
     * { box-sizing: border-box; }
@@ -37,14 +47,17 @@
     body {
       margin: 0;
       padding: 14px;
-      background: var(--bg);
+      min-height: 100vh;
+      background-color: var(--bg);
+      background-image: var(--bg-glow);
+      background-attachment: fixed;
       color: var(--text);
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-      line-height: 1.35;
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.38;
     }
 
     .wrap {
-      max-width: 1180px;
+      max-width: 1200px;
       margin: 0 auto 12px;
     }
 
@@ -53,23 +66,27 @@
       color: var(--text);
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 6px;
       padding: 6px 10px;
       font-size: 13px;
+      transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
     }
 
     button, .btn-like, select { cursor: pointer; }
     button:hover, .btn-like:hover {
       background: var(--surface-hover);
-      border-color: var(--accent);
+      border-color: var(--border-strong);
     }
 
     .btn-accent {
       background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
+      color: #f9f2e8;
+      border-color: var(--gold);
     }
-    .btn-accent:hover { opacity: 0.92; background: var(--accent); }
+    .btn-accent:hover {
+      filter: brightness(1.1);
+      background: var(--accent);
+    }
 
     .btn-danger {
       color: var(--danger);
@@ -86,8 +103,9 @@
       gap: 8px;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 8px;
       padding: 8px 12px;
+      box-shadow: var(--shadow);
     }
 
     .toolbar-group {
@@ -97,37 +115,60 @@
       gap: 8px;
     }
 
+    .crest {
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+      padding-right: 6px;
+    }
+
     .custom-colors {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 8px;
       padding: 10px 12px;
       font-size: 13px;
+      box-shadow: var(--shadow);
     }
     .custom-colors[hidden] { display: none; }
     .custom-colors label { display: inline-flex; align-items: center; gap: 6px; }
     .custom-colors input[type="color"] { width: 34px; height: 28px; padding: 2px; }
 
-    /* Шапка персонажа (как в LSS) */
+    /* Шапка персонажа в готическом стиле охотника */
     .hero-header {
+      position: relative;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
       background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 16px;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-header::before {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border: 1px solid rgba(201, 166, 107, 0.14);
+      border-radius: 7px;
+      pointer-events: none;
     }
 
     .hero-identity {
       min-width: 210px;
       max-width: 100%;
       flex: 1 1 260px;
+      position: relative;
+      z-index: 1;
     }
 
     .identity-btn {
@@ -135,17 +176,19 @@
       text-align: left;
       background: transparent;
       border: 1px dashed transparent;
-      padding: 4px 6px;
-      border-radius: 8px;
+      padding: 4px 8px;
+      border-radius: 6px;
     }
     .identity-btn:hover {
       background: var(--surface);
-      border-color: var(--accent);
+      border-color: var(--gold);
     }
 
     .char-name {
-      font-size: 20px;
-      font-weight: 800;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--text);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -153,7 +196,8 @@
 
     .char-sub {
       font-size: 13px;
-      color: var(--muted);
+      color: var(--gold);
+      letter-spacing: 0.03em;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -165,6 +209,8 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 8px;
+      position: relative;
+      z-index: 1;
     }
 
     .badge-btn {
@@ -172,14 +218,14 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      min-width: 72px;
-      max-width: 112px;
+      min-width: 74px;
+      max-width: 118px;
       padding: 6px 10px;
     }
 
     .badge-val {
       font-size: 16px;
-      font-weight: 800;
+      font-weight: 700;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -190,26 +236,28 @@
       font-size: 10px;
       text-transform: uppercase;
       color: var(--muted);
-      letter-spacing: 0.04em;
+      letter-spacing: 0.07em;
     }
 
-    /* Счётчик ХП в шапке */
+    /* Счётчик крови / ХП */
     .hp-widget {
       display: flex;
       align-items: center;
       gap: 6px;
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
+      border: 1px solid rgba(176, 38, 59, 0.55);
+      border-radius: 8px;
       padding: 5px 8px;
+      box-shadow: inset 0 0 14px rgba(158, 31, 51, 0.18);
     }
 
     .hp-step {
       width: 28px;
       height: 28px;
       padding: 0;
-      font-weight: 800;
+      font-weight: 700;
       font-size: 15px;
+      border-color: rgba(176, 38, 59, 0.45);
     }
 
     .hp-main {
@@ -217,12 +265,12 @@
       border: 1px solid transparent;
       padding: 2px 8px;
       text-align: center;
-      min-width: 82px;
+      min-width: 86px;
     }
     .hp-main:hover { border-color: var(--hp); background: var(--card); }
     .hp-num {
-      font-size: 16px;
-      font-weight: 800;
+      font-size: 15px;
+      font-weight: 700;
       color: var(--hp);
       white-space: nowrap;
     }
@@ -232,10 +280,10 @@
       white-space: nowrap;
     }
 
-    /* Основная сетка: слева характеристики, справа мини-плашки и вкладки */
+    /* Основная сетка */
     .main-grid {
       display: grid;
-      grid-template-columns: minmax(320px, 1.05fr) minmax(320px, 1fr);
+      grid-template-columns: minmax(320px, 1.02fr) minmax(340px, 1.08fr);
       gap: 14px;
       align-items: start;
     }
@@ -243,8 +291,9 @@
     .panel {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 10px;
       padding: 14px;
+      box-shadow: var(--shadow);
     }
 
     .stats-columns {
@@ -261,6 +310,8 @@
       align-items: center;
       gap: 6px;
       margin-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 3px;
     }
 
     .stat-title-btn {
@@ -272,19 +323,19 @@
       gap: 8px;
       background: transparent;
       border: 1px solid transparent;
-      padding: 4px 6px;
-      border-radius: 8px;
+      padding: 3px 6px;
+      border-radius: 6px;
       text-align: left;
     }
     .stat-title-btn:hover {
       background: var(--surface);
-      border-color: var(--accent);
+      border-color: var(--gold);
     }
 
     .stat-name {
-      font-size: 17px;
-      font-weight: 800;
-      letter-spacing: 0.04em;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
       text-transform: uppercase;
       white-space: nowrap;
       overflow: hidden;
@@ -293,8 +344,8 @@
 
     .stat-score {
       font-size: 18px;
-      font-weight: 800;
-      color: var(--accent);
+      font-weight: 700;
+      color: var(--gold);
       flex-shrink: 0;
     }
 
@@ -313,15 +364,15 @@
       width: 100%;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 6px;
       padding: 6px 8px;
       font-size: 11px;
       text-transform: uppercase;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.04em;
       text-align: left;
       min-width: 0;
     }
-    .pill:hover { border-color: var(--accent); background: var(--surface-hover); }
+    .pill:hover { border-color: var(--gold); background: var(--surface-hover); }
 
     .pill-left {
       display: flex;
@@ -338,22 +389,26 @@
     }
 
     .pill-val {
-      font-weight: 800;
+      font-weight: 700;
       font-size: 13px;
+      color: var(--gold);
       flex-shrink: 0;
     }
 
     .dot {
-      width: 12px;
-      height: 12px;
+      width: 11px;
+      height: 11px;
       flex-shrink: 0;
       border-radius: 50%;
-      border: 2px solid var(--muted);
+      border: 1.5px solid var(--muted);
       display: inline-block;
     }
-    .dot[data-level="1"] { background: var(--accent); border-color: var(--accent); }
-    .dot[data-level="2"] {
+    .dot[data-level="1"] {
       background: var(--accent);
+      border-color: var(--gold);
+    }
+    .dot[data-level="2"] {
+      background: var(--gold);
       border-color: var(--text);
       box-shadow: 0 0 0 2px var(--accent);
     }
@@ -367,9 +422,12 @@
       gap: 6px;
       font-size: 11px;
       text-transform: uppercase;
+      letter-spacing: 0.05em;
       color: var(--muted);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 5px;
     }
-    .passive-vals { display: flex; gap: 8px; color: var(--text); font-weight: 700; }
+    .passive-vals { display: flex; gap: 8px; color: var(--gold); font-weight: 700; }
 
     .group-head {
       display: flex;
@@ -378,6 +436,7 @@
       margin: 10px 0 5px;
       font-size: 11px;
       text-transform: uppercase;
+      letter-spacing: 0.06em;
       color: var(--muted);
     }
 
@@ -389,8 +448,8 @@
     }
     .chip.active {
       background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
+      color: #f9f2e8;
+      border-color: var(--gold);
     }
 
     .preview-box {
@@ -398,13 +457,19 @@
       text-align: left;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 6px;
       padding: 8px 10px;
       font-size: 12px;
       color: var(--text);
       white-space: pre-wrap;
       word-break: break-word;
-      min-height: 56px;
+      min-height: 48px;
+    }
+    .preview-box.single-line {
+      min-height: 34px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .preview-muted { color: var(--muted); }
 
@@ -420,7 +485,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 4px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--border-strong);
       padding-bottom: 8px;
       margin-bottom: 12px;
     }
@@ -428,16 +493,16 @@
     .tab-btn {
       font-size: 11px;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.06em;
       padding: 6px 9px;
       background: transparent;
       border-color: transparent;
       color: var(--muted);
     }
     .tab-btn.active {
-      background: var(--surface);
-      border-color: var(--accent);
-      color: var(--text);
+      background: var(--accent);
+      border-color: var(--gold);
+      color: #f9f2e8;
       font-weight: 700;
     }
 
@@ -446,15 +511,33 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      margin: 10px 0 6px;
+      margin: 10px 0 5px;
     }
     .section-bar:first-child { margin-top: 0; }
     .section-title {
       font-size: 11px;
       text-transform: uppercase;
-      color: var(--muted);
-      letter-spacing: 0.04em;
+      color: var(--gold);
+      letter-spacing: 0.06em;
       font-weight: 700;
+    }
+
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .mini-field-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 4px;
     }
 
     .attack-row {
@@ -464,7 +547,7 @@
       align-items: center;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 6px;
       padding: 6px 8px;
       margin-bottom: 6px;
       font-size: 12px;
@@ -476,9 +559,11 @@
     }
     .bonus-pill {
       text-align: center;
-      font-weight: 800;
+      font-weight: 700;
+      color: var(--gold);
       background: var(--card);
-      border-radius: 6px;
+      border: 1px solid var(--border);
+      border-radius: 5px;
       padding: 3px 6px;
     }
 
@@ -486,7 +571,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(10, 12, 20, 0.65);
+      background: rgba(8, 6, 10, 0.74);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -497,18 +582,20 @@
 
     .modal-card {
       width: 100%;
-      max-width: 440px;
+      max-width: 450px;
       background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
       padding: 16px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.65);
     }
 
     .modal-title {
       margin: 0 0 12px;
       font-size: 16px;
-      font-weight: 800;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.04em;
     }
 
     .field {
@@ -527,7 +614,7 @@
       width: 100%;
     }
     .field textarea {
-      min-height: 110px;
+      min-height: 115px;
       resize: vertical;
     }
 
@@ -538,30 +625,31 @@
       margin-top: 12px;
     }
 
-    /* Уведомление о клике / броске */
+    /* Уведомление о броске */
     .toast {
       position: fixed;
       right: 16px;
       bottom: 16px;
       background: var(--card);
-      border: 1px solid var(--accent);
+      border: 1px solid var(--gold);
       color: var(--text);
-      border-radius: 10px;
+      border-radius: 8px;
       padding: 10px 14px;
       font-size: 13px;
       font-weight: 700;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.3);
+      box-shadow: var(--shadow);
       z-index: 110;
     }
     .toast[hidden] { display: none; }
 
-    @media (max-width: 900px) {
+    @media (max-width: 920px) {
       .main-grid { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 580px) {
       body { padding: 8px; }
-      .stats-columns { grid-template-columns: 1fr; }
+      .stats-columns,
+      .two-col-grid { grid-template-columns: 1fr; }
       .mini-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .attack-row { grid-template-columns: minmax(0, 1fr) 62px auto; }
       .attack-dmg { grid-column: 1 / -1; color: var(--muted); }
@@ -571,10 +659,11 @@
 <body>
   <div class="wrap toolbar">
     <div class="toolbar-group">
+      <span class="crest">✠ Досье охотника</span>
       <select id="themeSelect" aria-label="Палитра">
-        <option value="dark">Тёмная</option>
-        <option value="light">Светлая</option>
-        <option value="custom">Своя</option>
+        <option value="dark">Ноктюрн (Тёмная)</option>
+        <option value="light">Пергамент (Светлая)</option>
+        <option value="custom">Своя палитра</option>
       </select>
     </div>
     <div class="toolbar-group">
@@ -592,6 +681,7 @@
     <label>Поля <input type="color" data-var="--surface" /></label>
     <label>Текст <input type="color" data-var="--text" /></label>
     <label>Акцент <input type="color" data-var="--accent" /></label>
+    <label>Золото <input type="color" data-var="--gold" /></label>
   </div>
 
   <header id="heroHeader" class="wrap hero-header"></header>
@@ -608,19 +698,30 @@
   <div id="toast" class="toast" hidden></div>
 
   <script>
-    const STORAGE_KEY = "lss_sheet_v2";
+    const STORAGE_KEY = "lss_hunter_sheet_v3";
 
     const LIMITS = {
       name: 28,
       race: 22,
       charClass: 22,
       shortNum: 6,
+      shortField: 24,
       conditions: 40,
       atkName: 24,
       atkBonus: 6,
       atkDmg: 18,
       longText: 1500,
     };
+
+    const NOTE_FIELDS = [
+      ["note_session", "Хроника сессий"],
+      ["note_npcs", "Персонажи и контакты"],
+      ["note_places", "Локации и убежища"],
+      ["note_clues", "Улики и тайны"],
+      ["note_contracts", "Контракты и долги"],
+      ["note_bestiary", "Бестиарий и слабости"],
+      ["note_rumors", "Слухи и заметки"],
+    ];
 
     const SCHEMA = {
       left: [
@@ -684,7 +785,7 @@
     };
 
     const defaultState = () => ({
-      name: "Безымянный персонаж",
+      name: "Безымянный охотник",
       race: "",
       charClass: "",
       level: 1,
@@ -699,11 +800,12 @@
       conditions: "",
       theme: "dark",
       customColors: {
-        "--bg": "#1e2130",
-        "--card": "#272b3f",
-        "--surface": "#333852",
-        "--text": "#eef1ff",
-        "--accent": "#4c8bf5",
+        "--bg": "#0f0d12",
+        "--card": "#18141d",
+        "--surface": "#231d2a",
+        "--text": "#ece4d8",
+        "--accent": "#9e1f33",
+        "--gold": "#c9a66b",
       },
       stats: { str: 10, dex: 10, con: 10, int: 10, wis: 10, cha: 10 },
       saves: { str: 0, dex: 0, con: 0, int: 0, wis: 0, cha: 0 },
@@ -713,15 +815,37 @@
       otherProf: "",
       activeTab: "attacks",
       attacks: [],
+      persona: {
+        origin: "",
+        alignment: "",
+        height: "",
+        weight: "",
+        age: "",
+        eyes: "",
+        skin: "",
+        hair: "",
+      },
       texts: {
         attacksNotes: "",
         features: "",
         abilities: "",
         gear: "",
-        personality: "",
+        appearance: "",
+        backstory: "",
+        allies: "",
+        traits: "",
+        ideals: "",
+        bonds: "",
+        flaws: "",
         goals: "",
-        notes: "",
         spells: "",
+        note_session: "",
+        note_npcs: "",
+        note_places: "",
+        note_clues: "",
+        note_contracts: "",
+        note_bestiary: "",
+        note_rumors: "",
       },
     });
 
@@ -735,6 +859,7 @@
         stats: { ...base.stats, ...(raw.stats || {}) },
         saves: { ...base.saves, ...(raw.saves || {}) },
         skills: { ...(raw.skills || {}) },
+        persona: { ...base.persona, ...(raw.persona || {}) },
         texts: { ...base.texts, ...(raw.texts || {}) },
         armor: Array.isArray(raw.armor) ? raw.armor : [],
         weapons: Array.isArray(raw.weapons) ? raw.weapons : [],
@@ -769,7 +894,7 @@
       const d20 = Math.floor(Math.random() * 20) + 1;
       const total = d20 + bonus;
       const el = document.getElementById("toast");
-      el.textContent = `${label}: d20 (${d20}) ${fmt(bonus)} = ${total}`;
+      el.textContent = `⚅ ${label}: d20 (${d20}) ${fmt(bonus)} = ${total}`;
       el.hidden = false;
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => { el.hidden = true; }, 3400);
@@ -797,7 +922,7 @@
       document.getElementById("heroHeader").innerHTML = `
         <div class="hero-identity">
           <button type="button" class="identity-btn" data-action="edit-identity" title="Изменить имя, расу, класс и уровень">
-            <div class="char-name">${esc(state.name || "Безымянный персонаж")}</div>
+            <div class="char-name">${esc(state.name || "Безымянный охотник")}</div>
             <div class="char-sub">${esc(subParts.join(" · "))}</div>
           </button>
         </div>
@@ -817,7 +942,7 @@
           <div class="hp-widget">
             <button type="button" class="hp-step" data-hp-delta="-1" title="Урон -1">−</button>
             <button type="button" class="hp-main" data-action="edit-hp" title="Настроить ХП">
-              <div class="hp-num">ХП ${state.hp}/${state.maxHp}</div>
+              <div class="hp-num">🩸 ${state.hp}/${state.maxHp}</div>
               <div class="hp-temp">Врем: ${state.tempHp}</div>
             </button>
             <button type="button" class="hp-step" data-hp-delta="1" title="Лечение +1">+</button>
@@ -903,7 +1028,7 @@
             <button type="button" data-action="edit-other-prof">Изменить</button>
           </div>
           <button type="button" class="preview-box ${state.otherProf ? "" : "preview-muted"}" data-action="edit-other-prof">
-            ${esc(state.otherProf || "Нажмите, чтобы открыть окно и вписать языки или инструменты")}
+            ${esc(state.otherProf || "Нажмите, чтобы вписать языки или инструменты")}
           </button>
         </section>`;
     }
@@ -928,8 +1053,20 @@
         </button>`;
     }
 
+    function renderPersonaShortField(key, label) {
+      const val = state.persona[key] || "";
+      return `
+        <div>
+          <div class="mini-field-title"><span>${esc(label)}</span></div>
+          <button type="button" class="preview-box single-line ${val ? "" : "preview-muted"}" data-action="edit-persona-field" data-key="${key}" data-title="${esc(label)}">
+            ${esc(val || "—")}
+          </button>
+        </div>`;
+    }
+
     function renderTabBody() {
       const tab = state.activeTab;
+
       if (tab === "attacks") {
         const rows = state.attacks
           .map(
@@ -954,15 +1091,43 @@
         `;
       }
 
+      if (tab === "personality") {
+        return `
+          <div class="two-col-grid">
+            ${renderPersonaShortField("origin", "Предыстория")}
+            ${renderPersonaShortField("alignment", "Мировоззрение")}
+          </div>
+          ${renderTextCard("Внешность", "appearance", "Силуэт, плащ, шрамы, особые приметы")}
+          <div class="two-col-grid" style="margin-top: 10px;">
+            ${renderPersonaShortField("height", "Рост")}
+            ${renderPersonaShortField("weight", "Вес")}
+            ${renderPersonaShortField("age", "Возраст")}
+            ${renderPersonaShortField("eyes", "Глаза")}
+            ${renderPersonaShortField("skin", "Кожа")}
+            ${renderPersonaShortField("hair", "Волосы")}
+          </div>
+          ${renderTextCard("Предыстория персонажа", "backstory", "Откуда пришёл охотник и какую цену заплатил")}
+          ${renderTextCard("Союзники и организации", "allies", "Ордена, тайные общества, покровители")}
+          ${renderTextCard("Черты характера", "traits", "Манеры, привычки, речь")}
+          ${renderTextCard("Идеалы", "ideals", "Во что верит персонаж")}
+          ${renderTextCard("Привязанности", "bonds", "Люди, реликвии и клятвы")}
+          ${renderTextCard("Слабости", "flaws", "Страхи, проклятия, уязвимости")}
+        `;
+      }
+
+      if (tab === "notes") {
+        return NOTE_FIELDS.map(([key, title]) =>
+          renderTextCard(title, key, "Нажмите, чтобы открыть окно редактирования")
+        ).join("");
+      }
+
       const tabMap = {
         abilities: ["Способности и особенности", "abilities", "Опишите активные и пассивные способности персонажа"],
-        gear: ["Снаряжение и монеты", "gear", "Инвентарь, вес, золото, магические предметы"],
-        personality: ["Личность", "personality", "Черты характера, идеалы, привязанности, слабости"],
-        goals: ["Цели и сюжетные зацепки", "goals", "Текущие квесты, обещания, личные цели"],
-        notes: ["Заметки", "notes", "Записи по сессиям, имена NPC, места"],
-        spells: ["Заклинания и ячейки", "spells", "Заговоры, известные заклинания, круги и ячейки"],
+        gear: ["Снаряжение и монеты", "gear", "Серебро, арбалеты, колья, склянки, реликвии"],
+        goals: ["Цели и сюжетные зацепки", "goals", "Текущая охота, клятвы и личные цели"],
+        spells: ["Заклинания и ритуалы", "spells", "Заговоры, обряды, круги и ячейки"],
       };
-      const [title, key, placeholder] = tabMap[tab] || tabMap.notes;
+      const [title, key, placeholder] = tabMap[tab] || tabMap.abilities;
       return renderTextCard(title, key, placeholder);
     }
 
@@ -1007,7 +1172,7 @@
       renderTabsPanel();
     }
 
-    /* Универсальное модальное окно для всех правок */
+    /* Универсальное модальное окно */
     let modalSubmit = null;
     const modalBackdrop = document.getElementById("modalBackdrop");
     const modalForm = document.getElementById("modalForm");
@@ -1150,7 +1315,7 @@
             { name: "level", label: "Уровень", type: "number", min: 1, max: 99, value: state.level },
           ],
           (d) => {
-            state.name = clip(d.name.trim() || "Безымянный персонаж", LIMITS.name);
+            state.name = clip(d.name.trim() || "Безымянный охотник", LIMITS.name);
             state.race = clip(d.race.trim(), LIMITS.race);
             state.charClass = clip(d.charClass.trim(), LIMITS.charClass);
             state.level = Math.max(1, Math.min(99, Number(d.level) || 1));
@@ -1260,6 +1425,15 @@
           [{ name: "text", label: "Текст", type: "textarea", value: state.otherProf, maxLength: LIMITS.longText }],
           (d) => {
             state.otherProf = clip(d.text, LIMITS.longText);
+          }
+        );
+      } else if (act === "edit-persona-field") {
+        const { key, title } = actEl.dataset;
+        openModal(
+          title,
+          [{ name: "val", label: title, value: state.persona[key] || "", maxLength: LIMITS.shortField }],
+          (d) => {
+            state.persona[key] = clip(d.val.trim(), LIMITS.shortField);
           }
         );
       } else if (act === "edit-text") {
