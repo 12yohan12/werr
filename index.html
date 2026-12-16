@@ -713,6 +713,17 @@
       longText: 1500,
     };
 
+    const UNLIMITED_TEXT_KEYS = new Set([
+      "backstory",
+      "note_session",
+      "note_npcs",
+      "note_places",
+      "note_clues",
+      "note_contracts",
+      "note_bestiary",
+      "note_rumors",
+    ]);
+
     const NOTE_FIELDS = [
       ["note_session", "Хроника сессий"],
       ["note_npcs", "Персонажи и контакты"],
@@ -1429,20 +1440,22 @@
         );
       } else if (act === "edit-persona-field") {
         const { key, title } = actEl.dataset;
+        const maxLen = key === "origin" ? undefined : LIMITS.shortField;
         openModal(
           title,
-          [{ name: "val", label: title, value: state.persona[key] || "", maxLength: LIMITS.shortField }],
+          [{ name: "val", label: title, value: state.persona[key] || "", maxLength: maxLen }],
           (d) => {
-            state.persona[key] = clip(d.val.trim(), LIMITS.shortField);
+            state.persona[key] = maxLen ? clip(d.val.trim(), maxLen) : d.val.trim();
           }
         );
       } else if (act === "edit-text") {
         const { key, title } = actEl.dataset;
+        const maxLen = UNLIMITED_TEXT_KEYS.has(key) ? undefined : LIMITS.longText;
         openModal(
           title,
-          [{ name: "text", label: "Текст", type: "textarea", value: state.texts[key] || "", maxLength: LIMITS.longText }],
+          [{ name: "text", label: "Текст", type: "textarea", value: state.texts[key] || "", maxLength: maxLen }],
           (d) => {
-            state.texts[key] = clip(d.text, LIMITS.longText);
+            state.texts[key] = maxLen ? clip(d.text, maxLen) : d.text;
           }
         );
       } else if (act === "add-attack") {
