@@ -1,0 +1,1758 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Конструктор чарников — Chronicles of Darkness & World of Darkness</title>
+  <style>
+    :root {
+      --bg: #0c0e14;
+      --bg-glow-1: rgba(122, 162, 247, 0.08);
+      --bg-glow-2: rgba(187, 154, 247, 0.07);
+      --panel: #141822;
+      --panel-2: #1c2230;
+      --panel-3: #242b3d;
+      --text: #eef1f7;
+      --muted: #8f9bb3;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.14);
+      --accent: #7aa2f7;
+      --accent-2: #bb9af7;
+      --accent-glow: rgba(122, 162, 247, 0.25);
+      --danger: #f7768e;
+      --danger-bg: rgba(247, 118, 142, 0.12);
+      --ok: #9ece6a;
+      --warn: #e0af68;
+      --shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(900px 500px at 12% -5%, var(--bg-glow-1), transparent 60%),
+        radial-gradient(800px 500px at 90% 10%, var(--bg-glow-2), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 22px;
+      background: rgba(12, 14, 20, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: 0.2px;
+    }
+
+    .brand-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #0c0e14;
+      font-size: 14px;
+      font-weight: 800;
+      box-shadow: 0 4px 14px var(--accent-glow);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button, select, input, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    .btn {
+      border: 1px solid var(--border-strong);
+      background: var(--panel-2);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 9px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+      transition: transform 0.14s ease, border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+      background: var(--panel-3);
+      transform: translateY(-1px);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #6b8ff5);
+      color: #0b0e14;
+      border-color: transparent;
+      font-weight: 700;
+      box-shadow: 0 4px 16px var(--accent-glow);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #8cb0ff, var(--accent));
+      box-shadow: 0 6px 22px rgba(122, 162, 247, 0.38);
+    }
+
+    .btn-danger {
+      border-color: rgba(247, 118, 142, 0.4);
+      color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    .btn-danger:hover {
+      border-color: var(--danger);
+      background: rgba(247, 118, 142, 0.22);
+    }
+
+    .btn-danger-solid {
+      background: var(--danger);
+      color: #0c0e14;
+      border-color: var(--danger);
+      font-weight: 700;
+    }
+
+    .btn-danger-solid:hover {
+      background: #ff8ca1;
+      border-color: #ff8ca1;
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 12px;
+      border-radius: 7px;
+    }
+
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 22px 20px 80px;
+    }
+
+    .empty-state {
+      max-width: 560px;
+      margin: 72px auto;
+      padding: 36px 28px;
+      text-align: center;
+      background: linear-gradient(180deg, rgba(28, 34, 48, 0.72), rgba(20, 24, 34, 0.85));
+      border: 1px dashed var(--border-strong);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .empty-state h1 {
+      margin: 0 0 10px;
+      font-size: 22px;
+      letter-spacing: -0.2px;
+    }
+
+    .empty-state p {
+      margin: 0 0 22px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 10px 8px 14px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 13px;
+      color: var(--muted);
+      transition: all 0.16s ease;
+    }
+
+    .tab:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .tab.active {
+      border-color: var(--accent);
+      background: linear-gradient(180deg, var(--panel-3), var(--panel-2));
+      color: var(--text);
+      font-weight: 600;
+      box-shadow: 0 0 0 1px rgba(122, 162, 247, 0.25), 0 6px 18px rgba(0, 0, 0, 0.25);
+    }
+
+    .tab-close {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      width: 20px;
+      height: 20px;
+      border-radius: 5px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      line-height: 1;
+      transition: all 0.14s ease;
+    }
+
+    .tab-close:hover {
+      color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    .sheet-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      animation: fadeUp 0.2s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .sheet-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sheet-system {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--accent);
+      background: rgba(122, 162, 247, 0.12);
+      border: 1px solid rgba(122, 162, 247, 0.22);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .sheet-title-input {
+      display: block;
+      width: min(540px, 85vw);
+      background: transparent;
+      border: 1px solid transparent;
+      border-bottom-color: var(--border-strong);
+      font-size: 22px;
+      font-weight: 700;
+      padding: 4px 2px;
+      transition: border-color 0.18s ease;
+    }
+
+    .sheet-title-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      border-radius: 6px;
+      padding: 4px 8px;
+      background: var(--bg);
+    }
+
+    .section {
+      margin-bottom: 18px;
+      padding: 16px;
+      background: rgba(255, 255, 255, 0.018);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .section:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-title {
+      margin: 0 0 14px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      color: var(--accent-2);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      gap: 10px 14px;
+    }
+
+    .grid-wide {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .field input[type="text"] {
+      width: 100%;
+      padding: 7px 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 13px;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .field input[type="text"]:focus,
+    .textbox-area:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(122, 162, 247, 0.14);
+    }
+
+    .rating-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 13px;
+      transition: border-color 0.15s ease;
+    }
+
+    .rating-row:hover {
+      border-color: var(--border-strong);
+    }
+
+    .rating-name-input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      font-size: 13px;
+      padding: 1px 2px;
+    }
+
+    .rating-name-input:focus {
+      outline: none;
+      border-bottom: 1px solid var(--accent);
+    }
+
+    .markers {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .dot {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      border: 1.5px solid var(--muted);
+      background: transparent;
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.12s ease, background 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .dot:hover {
+      transform: scale(1.15);
+      border-color: var(--accent);
+    }
+
+    .dot.filled {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      border-color: var(--accent);
+      box-shadow: 0 0 8px rgba(122, 162, 247, 0.45);
+    }
+
+    .box {
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
+      border: 1.5px solid var(--muted);
+      background: transparent;
+      cursor: pointer;
+      padding: 0;
+      font-size: 11px;
+      line-height: 1;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.12s ease, background 0.14s ease, border-color 0.14s ease;
+    }
+
+    .box:hover {
+      transform: scale(1.1);
+      border-color: var(--accent);
+    }
+
+    .box.on {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #0c0e14;
+    }
+
+    .box.dmg-1 {
+      background: rgba(224, 175, 104, 0.22);
+      border-color: var(--warn);
+      color: var(--warn);
+    }
+
+    .box.dmg-2 {
+      background: rgba(247, 118, 142, 0.22);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    .box.dmg-3 {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #0c0e14;
+    }
+
+    .pool-card {
+      padding: 12px 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .pool-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .textbox-details {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      transition: border-color 0.15s ease;
+    }
+
+    .textbox-details:hover {
+      border-color: var(--border-strong);
+    }
+
+    .textbox-details summary {
+      padding: 10px 13px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      user-select: none;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .textbox-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .textbox-details summary::after {
+      content: "Открыть";
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 500;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--panel-2);
+    }
+
+    .textbox-details[open] summary {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .textbox-details[open] summary::after {
+      content: "Свернуть";
+    }
+
+    .textbox-area {
+      width: 100%;
+      min-height: 104px;
+      padding: 11px 13px;
+      border: none;
+      background: transparent;
+      resize: vertical;
+      font-size: 13px;
+      display: block;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(5, 7, 11, 0.72);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.16s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal {
+      width: min(880px, 100%);
+      max-height: 86vh;
+      overflow-y: auto;
+      background: var(--panel);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      animation: scaleIn 0.18s ease;
+    }
+
+    .modal-sm {
+      width: min(440px, 100%);
+    }
+
+    @keyframes scaleIn {
+      from { opacity: 0; transform: scale(0.96); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .modal-head h2 {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .confirm-text {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 0 0 20px;
+      line-height: 1.5;
+    }
+
+    .confirm-text strong {
+      color: var(--text);
+    }
+
+    .confirm-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .catalog-group {
+      margin-bottom: 18px;
+    }
+
+    .catalog-group h3 {
+      margin: 0 0 10px;
+      font-size: 12px;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+    }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 10px;
+    }
+
+    .catalog-item {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 5px;
+      text-align: left;
+      padding: 12px 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .catalog-item:hover {
+      border-color: var(--accent);
+      background: var(--panel-2);
+      transform: translateY(-1px);
+    }
+
+    .catalog-item strong {
+      font-size: 13px;
+    }
+
+    .catalog-item span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .ref-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    .ref-table th,
+    .ref-table td {
+      border: 1px solid var(--border);
+      padding: 7px 9px;
+      text-align: left;
+    }
+
+    .ref-table th {
+      background: var(--panel-2);
+      color: var(--accent);
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(20px);
+      z-index: 80;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 16px;
+      min-width: min(440px, 92vw);
+      max-width: 94vw;
+      background: var(--panel-2);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      overflow: hidden;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+      pointer-events: auto;
+    }
+
+    .toast-body {
+      flex: 1;
+      min-width: 0;
+      font-size: 13px;
+    }
+
+    .toast-body strong {
+      color: var(--text);
+    }
+
+    .toast-timer {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 2px;
+    }
+
+    .toast-progress {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 3px;
+      width: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transform-origin: left center;
+      transition: transform 0.1s linear;
+    }
+
+    @media print {
+      .topbar, .tabs, .sheet-actions, .modal-backdrop, .toast {
+        display: none !important;
+      }
+      body {
+        background: #fff;
+        color: #000;
+      }
+      .sheet-card, .section, .pool-card, .textbox-details, .rating-row {
+        background: #fff;
+        color: #000;
+        border-color: #999;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge">C</span>
+      <span>Чарники CofD &amp; WoD</span>
+    </div>
+    <div class="toolbar">
+      <button class="btn btn-primary" id="btnAddSheet">+ Добавить лист</button>
+      <button class="btn" id="btnWeapons">Таблица оружия</button>
+      <button class="btn" id="btnExport">Экспорт JSON</button>
+      <button class="btn" id="btnImport">Импорт JSON</button>
+      <input type="file" id="importInput" accept=".json,application/json" hidden>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="emptyState" class="empty-state">
+      <h1>Пока нет ни одного листа</h1>
+      <p>Нажмите «Добавить лист», выберите нужный бланк из Chronicles of Darkness 2e или World of Darkness, заполняйте поля, раскрывайте текстовые блоки и переключайте точки и квадратики. Всё сохраняется автоматически в браузере.</p>
+      <button class="btn btn-primary" id="btnEmptyAdd">+ Добавить лист</button>
+    </div>
+
+    <div id="workspace" hidden>
+      <div id="tabs" class="tabs"></div>
+      <div id="sheetView"></div>
+    </div>
+  </main>
+
+  <div id="pickerModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>Выберите лист для добавления</h2>
+        <button class="btn btn-sm" id="btnClosePicker">Закрыть</button>
+      </div>
+      <div id="catalogContainer"></div>
+    </div>
+  </div>
+
+  <div id="confirmDeleteModal" class="modal-backdrop">
+    <div class="modal modal-sm">
+      <div class="modal-head">
+        <h2>Удалить лист?</h2>
+      </div>
+      <p class="confirm-text">
+        Вы действительно хотите удалить лист <strong id="confirmDeleteName"></strong>?
+        После удаления его можно будет восстановить в течение 10 секунд.
+      </p>
+      <div class="confirm-actions">
+        <button class="btn" id="btnCancelDelete">Отмена</button>
+        <button class="btn btn-danger-solid" id="btnConfirmDelete">Да, удалить</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="weaponsModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>Appendix Three — Ranged Weapons Chart</h2>
+        <button class="btn btn-sm" id="btnCloseWeapons">Закрыть</button>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="ref-table">
+          <thead>
+            <tr>
+              <th>Type</th>
+              <th>Damage</th>
+              <th>Ranges</th>
+              <th>Clip</th>
+              <th>Initiative</th>
+              <th>Strength</th>
+              <th>Size</th>
+              <th>Availability</th>
+              <th>Example</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Revolver, lt</td><td>1</td><td>20/40/80</td><td>6</td><td>0</td><td>2</td><td>1</td><td>••</td><td>SW M640 (.38 Special)</td></tr>
+            <tr><td>Revolver, hvy</td><td>2</td><td>35/70/140</td><td>6</td><td>-2</td><td>3</td><td>1</td><td>••</td><td>SW M29 (.44 Magnum)</td></tr>
+            <tr><td>Pistol, lt</td><td>1</td><td>20/40/80</td><td>17+1</td><td>0</td><td>2</td><td>1</td><td>•••</td><td>Glock 17 (9mm)</td></tr>
+            <tr><td>Pistol, hvy</td><td>2</td><td>30/60/120</td><td>7+1</td><td>-2</td><td>3</td><td>1</td><td>•••</td><td>Colt M1911A1 (.45 ACP)</td></tr>
+            <tr><td>SMG, small*</td><td>1</td><td>25/50/100</td><td>30+1</td><td>-2</td><td>2</td><td>1</td><td>•••</td><td>Ingram Mac-10 (9mm)</td></tr>
+            <tr><td>SMG, large*</td><td>2</td><td>50/100/200</td><td>30+1</td><td>-3</td><td>3</td><td>2</td><td>•••</td><td>HK MP-5 (9mm)</td></tr>
+            <tr><td>Rifle</td><td>4</td><td>200/400/800</td><td>5+1</td><td>-5</td><td>2</td><td>3</td><td>••</td><td>Remington M-700 (30.06)</td></tr>
+            <tr><td>Assault Rifle*</td><td>3</td><td>150/300/600</td><td>42+1</td><td>-3</td><td>3</td><td>3</td><td>•••</td><td>Stery-Aug (5.56mm)</td></tr>
+            <tr><td>Shotgun**</td><td>3</td><td>20/40/80</td><td>5+1</td><td>-4</td><td>3</td><td>2</td><td>••</td><td>Remington M870 (12-gauge)</td></tr>
+            <tr><td>Crossbow***</td><td>2</td><td>40/80/160</td><td>1</td><td>-5</td><td>3</td><td>3</td><td>•••</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:12px; color:var(--muted); margin-top:10px;">
+        * Autofire (short, medium, long bursts). ** 9-again quality. *** Three turns to reload; stake through the heart (-3 die penalty, min 5 damage in one attack).
+      </p>
+    </div>
+  </div>
+
+  <div id="undoToast" class="toast" role="status" aria-live="polite">
+    <div class="toast-body">
+      <div>Лист <strong id="undoSheetName"></strong> удалён.</div>
+      <div class="toast-timer">Восстановление доступно ещё <span id="undoCountdown">10</span> сек.</div>
+    </div>
+    <button class="btn btn-primary btn-sm" id="btnUndoDelete" type="button">Восстановить</button>
+    <div id="undoProgress" class="toast-progress"></div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "cofd_wod_multi_sheets_v1";
+    const UNDO_DURATION_MS = 10000;
+
+    const COFD_ATTRS = [
+      "Intelligence", "Strength", "Presence",
+      "Wits", "Dexterity", "Manipulation",
+      "Resolve", "Stamina", "Composure"
+    ];
+
+    const COFD_SKILLS = [
+      "Academics", "Computer", "Crafts", "Investigation", "Medicine", "Occult", "Politics", "Science",
+      "Athletics", "Brawl", "Drive", "Firearms", "Larceny", "Stealth", "Survival", "Weaponry",
+      "Animal Ken", "Empathy", "Expression", "Intimidation", "Persuasion", "Socialize", "Streetwise", "Subterfuge"
+    ];
+
+    const WOD5_ATTRS = [
+      "Strength", "Charisma", "Intelligence",
+      "Dexterity", "Manipulation", "Wits",
+      "Stamina", "Composure", "Resolve"
+    ];
+
+    const WOD5_SKILLS = [
+      "Athletics", "Brawl", "Craft", "Drive", "Firearms", "Melee", "Larceny", "Stealth", "Survival",
+      "Animal Ken", "Etiquette", "Insight", "Intimidation", "Leadership", "Performance", "Persuasion", "Streetwise", "Subterfuge",
+      "Academics", "Awareness", "Finance", "Investigation", "Medicine", "Occult", "Politics", "Science", "Technology"
+    ];
+
+    function numberedRows(prefix, count, max) {
+      return Array.from({ length: count }, (_, i) => ({
+        label: `${prefix} ${i + 1}`,
+        editable: true,
+        max
+      }));
+    }
+
+    const TEMPLATES = [
+      {
+        id: "promethean-main",
+        system: "Chronicles of Darkness 2e",
+        title: "Promethean: The Created 2e — Основной лист",
+        desc: "Атрибуты, навыки, достоинства, Health, Willpower, Azoth, Pyros, Pilgrimage",
+        sections: [
+          { type: "fields", title: "Основное", items: ["Name", "Player", "Chronicle", "Elpis", "Torment", "Concept", "Lineage", "Refinement", "Role", "Size", "Defense", "Initiative Mod", "Speed", "Armor", "Experiences", "Vitriol Experiences"] },
+          { type: "dots", title: "Attributes", items: COFD_ATTRS.map(label => ({ label, max: 5, initial: 1 })) },
+          { type: "dots", title: "Skills", items: COFD_SKILLS.map(label => ({ label, max: 5 })) },
+          { type: "dots", title: "Merits", items: numberedRows("Merit", 12, 5) },
+          {
+            type: "pools",
+            title: "Ресурсы и шкалы",
+            items: [
+              { label: "Health (точки)", kind: "toggle", count: 12 },
+              { label: "Health (квадратики урона: пусто / / X *)", kind: "damage", count: 12 },
+              { label: "Willpower (точки)", kind: "toggle", count: 10 },
+              { label: "Willpower (квадратики)", kind: "toggle", count: 10 },
+              { label: "Azoth", kind: "toggle", count: 10 },
+              { label: "Pyros", kind: "toggle", count: 20 },
+              { label: "Pilgrimage", kind: "toggle", count: 10 },
+              { label: "Beats", kind: "toggle", count: 5 },
+              { label: "Vitriol Beats", kind: "toggle", count: 5 }
+            ]
+          },
+          { type: "textboxes", title: "Текстовые блоки", items: ["Refinement Condition", "Bestowment", "Conditions", "Aspirations"] }
+        ]
+      },
+      {
+        id: "promethean-extra",
+        system: "Chronicles of Darkness 2e",
+        title: "Promethean: The Created 2e — Дополнительный лист",
+        desc: "Other Traits, Expanded Merits, Possessions, Vehicle, Combat",
+        sections: [
+          { type: "dots", title: "Other Traits", items: numberedRows("Trait", 12, 5) },
+          { type: "textboxes", title: "Expanded Merits", items: ["Allies", "Repute", "Contacts", "Residual Memory", "Language", "Resources", "Mentor", "Other"] },
+          { type: "textboxes", title: "Possessions & Combat", items: ["Gear (Carried)", "Equipment (Owned)", "Vehicle (Durability / Structure / Size / Acceleration / Safe Speed / Max Speed / Handling)", "Combat (Weapon/Attack / Damage / Range / Clip / Initiative / Strength / Size)"] }
+        ]
+      },
+      {
+        id: "promethean-transmutations",
+        system: "Chronicles of Darkness 2e",
+        title: "Promethean: The Created 2e — Трансмутации",
+        desc: "Transmutations, Alembics, Fixed Alembics, Milestones, Mastered Roles",
+        sections: [
+          { type: "textboxes", title: "Transmutations & Alembics", items: ["Transmutation 1 (Alembic / Persistent / 1st–3rd Distillation)", "Transmutation 2 (Alembic / Persistent / 1st–3rd Distillation)", "Transmutation 3 (Alembic / Persistent / 1st–3rd Distillation)", "Transmutation 4 (Alembic / Persistent / 1st–3rd Distillation)", "Fixed Alembics", "Milestones", "Mastered Roles"] }
+        ]
+      },
+      {
+        id: "promethean-history",
+        system: "Chronicles of Darkness 2e",
+        title: "Promethean: The Created 2e — История и внешность",
+        desc: "History, Description, Throng Chart, Character Sketch",
+        sections: [
+          { type: "fields", title: "Description", items: ["Apparent Age", "Date of Creation", "Hair", "Eyes", "Race", "Nationality?", "Height", "Weight", "Sex", "Distinguishing Features"] },
+          { type: "textboxes", title: "История и визуал", items: ["History (Remembered or Current)", "Throng Chart", "Character Sketch / Notes"] }
+        ]
+      },
+      {
+        id: "geist-main",
+        system: "Chronicles of Darkness 2e",
+        title: "Geist: The Sin-Eaters 2e — Лист пожирателя грехов",
+        desc: "Attributes, Skills, Merits, Keys, Haunts, Plasm, Synergy",
+        sections: [
+          { type: "fields", title: "Основное", items: ["Name", "Player", "Geist", "Concept", "Chronicle", "Burden", "Root", "Krewe", "Bloom", "Krewe Archetype", "Size", "Defense", "Initiative Mod", "Speed", "Armor", "Experience"] },
+          { type: "dots", title: "Attributes", items: COFD_ATTRS.map(label => ({ label, max: 5, initial: 1 })) },
+          { type: "dots", title: "Skills", items: COFD_SKILLS.map(label => ({ label, max: 5 })) },
+          { type: "dots", title: "Merits", items: numberedRows("Merit", 10, 5) },
+          { type: "dots", title: "Haunts", items: numberedRows("Haunt", 6, 5) },
+          {
+            type: "pools",
+            title: "Шкалы",
+            items: [
+              { label: "Health (квадратики урона)", kind: "damage", count: 12 },
+              { label: "Willpower (квадратики)", kind: "toggle", count: 10 },
+              { label: "Plasm", kind: "toggle", count: 20 },
+              { label: "Synergy", kind: "toggle", count: 10 },
+              { label: "Beats", kind: "toggle", count: 5 }
+            ]
+          },
+          { type: "textboxes", title: "Блоки", items: ["Remembrance Traits", "Keys", "Weapons"] }
+        ]
+      },
+      {
+        id: "geist-krewe",
+        system: "Chronicles of Darkness 2e",
+        title: "Geist: The Sin-Eaters 2e — Krewe Sheet",
+        desc: "Power/Finesse/Resistance, Merits, Ceremonies, Congregation, Esotery",
+        sections: [
+          { type: "fields", title: "Krewe", items: ["Krewe Name", "Krewe Archetype", "Concept", "Chronicle", "Doctrine 1", "Virtue", "Doctrine 2", "Creed", "Doctrine 3"] },
+          { type: "dots", title: "Krewe Attributes", items: [{ label: "Power", max: 10 }, { label: "Finesse", max: 10 }, { label: "Resistance", max: 10 }] },
+          { type: "dots", title: "Merits", items: [{ label: "Safe Place", editable: true, max: 5, initial: 1 }, ...numberedRows("Merit", 10, 5)] },
+          { type: "dots", title: "Ceremonies", items: numberedRows("Ceremony", 10, 5) },
+          {
+            type: "pools",
+            title: "Шкалы ковена",
+            items: [
+              { label: "Congregation", kind: "toggle", count: 20 },
+              { label: "Esotery", kind: "toggle", count: 10 }
+            ]
+          },
+          { type: "textboxes", title: "Состав и регалии", items: ["Members", "Regalia"] }
+        ]
+      },
+      {
+        id: "geist-spirit",
+        system: "Chronicles of Darkness 2e",
+        title: "Geist: The Sin-Eaters 2e — Geist Sheet",
+        desc: "Ban, Bane, Crisis Point Trigger, Power/Finesse/Resistance, Remembrances, Corpus",
+        sections: [
+          { type: "fields", title: "Geist", items: ["Name", "Sin-Eater", "Concept", "Chronicle", "Ban", "Virtue", "Bane", "Vice", "Crisis Point Trigger", "Rank", "Defense", "Size", "Initiative", "Speed", "Innate Key"] },
+          { type: "dots", title: "Attributes", items: [{ label: "Power", max: 10, initial: 1 }, { label: "Finesse", max: 10, initial: 1 }, { label: "Resistance", max: 10, initial: 1 }] },
+          { type: "pools", title: "Corpus", items: [{ label: "Corpus (квадратики урона)", kind: "damage", count: 20 }] },
+          { type: "textboxes", title: "Remembrances", items: ["Remembrances"] }
+        ]
+      },
+      {
+        id: "mummy-main",
+        system: "Chronicles of Darkness 2e",
+        title: "Mummy: The Curse 2e — Основной лист мумии",
+        desc: "Guild, Decree, Burden, Pillars (Ab/Ba/Ka/Ren/Sheut), Sekhem, Memory, Cult",
+        sections: [
+          { type: "fields", title: "Основное", items: ["Name", "Player", "Chronicle", "Concept", "Guild", "Decree", "Balance", "Burden", "Judge", "Meret Name", "Size", "Defense", "Speed", "Initiative Mod", "Armor", "Experience"] },
+          { type: "dots", title: "Attributes", items: COFD_ATTRS.map(label => ({ label, max: 5, initial: 1 })) },
+          { type: "dots", title: "Skills", items: COFD_SKILLS.map(label => ({ label, max: 5 })) },
+          { type: "dots", title: "Merits", items: numberedRows("Merit", 10, 5) },
+          { type: "dots", title: "Pillars", items: ["AB", "BA", "KA", "REN", "SHEUT"].map(label => ({ label, max: 5 })) },
+          {
+            type: "pools",
+            title: "Шкалы",
+            items: [
+              { label: "Health (квадратики урона)", kind: "damage", count: 12 },
+              { label: "Willpower (квадратики)", kind: "toggle", count: 10 },
+              { label: "Sekhem", kind: "toggle", count: 10 },
+              { label: "Memory", kind: "toggle", count: 10 },
+              { label: "Beats", kind: "toggle", count: 5 }
+            ]
+          },
+          { type: "textboxes", title: "Способности и культ", items: ["Affinities", "Utterances", "Touchstones", "Cult (Name / Concept / Type / Virtue-Vice / Reach / Grasp)"] }
+        ]
+      },
+      {
+        id: "mummy-immortal",
+        system: "Chronicles of Darkness 2e",
+        title: "Mummy: The Curse 2e — Бессмертный / Культист",
+        desc: "Immortal/Cultist Type, Curse, Investment, Aspects, Rites, Integrity",
+        sections: [
+          { type: "fields", title: "Основное", items: ["Name", "Player", "Chronicle", "Concept", "Immortal/Cultist Type", "Curse", "Virtue", "Vice", "Investment", "Master's Name", "Size", "Defense", "Speed", "Initiative Mod", "Armor", "Experience"] },
+          { type: "dots", title: "Attributes", items: COFD_ATTRS.map(label => ({ label, max: 5, initial: 1 })) },
+          { type: "dots", title: "Skills", items: COFD_SKILLS.map(label => ({ label, max: 5 })) },
+          { type: "dots", title: "Merits", items: numberedRows("Merit", 10, 5) },
+          {
+            type: "pools",
+            title: "Шкалы",
+            items: [
+              { label: "Health (квадратики урона)", kind: "damage", count: 12 },
+              { label: "Willpower (квадратики)", kind: "toggle", count: 10 },
+              { label: "Sekhem", kind: "toggle", count: 10 },
+              { label: "Integrity", kind: "toggle", count: 10 },
+              { label: "Beats", kind: "toggle", count: 5 }
+            ]
+          },
+          { type: "textboxes", title: "Блоки", items: ["Aspects", "Rites (Closed / Open)", "Affinities", "Utterances", "Touchstones"] }
+        ]
+      },
+      {
+        id: "mage-front",
+        system: "Chronicles of Darkness 2e",
+        title: "Mage: The Awakening 2e — Лицевая сторона",
+        desc: "Path, Order, Cabal, Attributes, Skills, Arcana, Gnosis, Wisdom, Mana",
+        sections: [
+          { type: "fields", title: "Основное", items: ["Name", "Player", "Chronicle", "Concept", "Virtue", "Vice", "Path", "Order", "Cabal", "Size", "Defense", "Initiative Mod", "Speed", "Experience"] },
+          { type: "dots", title: "Attributes", items: COFD_ATTRS.map(label => ({ label, max: 5, initial: 1 })) },
+          { type: "dots", title: "Skills", items: COFD_SKILLS.map(label => ({ label, max: 5 })) },
+          { type: "dots", title: "Arcana", items: ["Death", "Fate", "Forces", "Life", "Matter", "Mind", "Prime", "Space", "Spirit", "Time"].map(label => ({ label, max: 5 })) },
+          { type: "dots", title: "Merits", items: numberedRows("Merit", 8, 5) },
+          {
+            type: "pools",
+            title: "Шкалы",
+            items: [
+              { label: "Health (квадратики урона)", kind: "damage", count: 12 },
+              { label: "Willpower (квадратики)", kind: "toggle", count: 10 },
+              { label: "Mana", kind: "toggle", count: 20 },
+              { label: "Gnosis", kind: "toggle", count: 10 },
+              { label: "Wisdom", kind: "toggle", count: 10 }
+            ]
+          },
+          { type: "textboxes", title: "Защита и недостатки", items: ["Flaws", "Armor (Type / Points)", "Protective Spells (Name / Points)"] }
+        ]
+      },
+      {
+        id: "mage-back",
+        system: "Chronicles of Darkness 2e",
+        title: "Mage: The Awakening 2e — Оборотная сторона",
+        desc: "Active Spells, Nimbus, Paradox Marks, Rotes, Enchanted Items, Familiar",
+        sections: [
+          { type: "fields", title: "Парадокс и опыт", items: ["Bedlam", "Brand", "Arcana Based Tools", "Experience", "Arcane Experience"] },
+          { type: "textboxes", title: "Заклинания и имущество", items: ["Active Spells (Max = Gnosis + 3)", "Spells Cast Upon Self", "Nimbus", "Dedicated Magical Tool", "Rotes (Dots / Arcana / Name / Dice Pool / Page #)", "Weapons", "Enchanted Items", "Equipment", "Familiar (Type / Description / Power / Finesse / Resistance / Skills / Numina / Ban)"] },
+          {
+            type: "pools",
+            title: "Familiar",
+            items: [
+              { label: "Corpus / Health", kind: "damage", count: 12 },
+              { label: "Willpower", kind: "toggle", count: 10 },
+              { label: "Essence", kind: "toggle", count: 10 }
+            ]
+          }
+        ]
+      },
+      {
+        id: "changeling-main",
+        system: "Chronicles of Darkness 2e",
+        title: "Changeling: The Lost 2e — Основной лист",
+        desc: "Needle, Thread, Seeming, Kith, Court, Wyrd, Glamour, Clarity, Touchstones",
+        sections: [
+          { type: "fields", title: "Основное", items: ["Name", "Player", "Chronicle", "Needle", "Thread", "Concept", "Seeming", "Kith", "Court", "Size", "Defense", "Initiative Mod", "Speed", "Armor", "Experiences"] },
+          { type: "dots", title: "Attributes", items: COFD_ATTRS.map(label => ({ label, max: 5, initial: 1 })) },
+          { type: "dots", title: "Skills", items: COFD_SKILLS.map(label => ({ label, max: 5 })) },
+          { type: "dots", title: "Merits", items: numberedRows("Merit", 10, 5) },
+          {
+            type: "pools",
+            title: "Шкалы",
+            items: [
+              { label: "Health (квадратики урона)", kind: "damage", count: 12 },
+              { label: "Willpower (квадратики)", kind: "toggle", count: 10 },
+              { label: "Wyrd", kind: "toggle", count: 10 },
+              { label: "Glamour", kind: "toggle", count: 20 },
+              { label: "Clarity (квадратики)", kind: "damage", count: 12 },
+              { label: "Beats", kind: "toggle", count: 5 }
+            ]
+          },
+          { type: "textboxes", title: "Текстовые блоки", items: ["Favored Regalia", "Frailties", "Aspirations", "Conditions", "Touchstones (1–11)"] }
+        ]
+      },
+      {
+        id: "hunter-classic",
+        system: "World of Darkness",
+        title: "Hunter: The Reckoning (Classic) — Основной лист",
+        desc: "Nature, Demeanor, Primary Virtue, Creed, Attributes, Abilities, Edges, Conviction",
+        sections: [
+          { type: "fields", title: "Основное", items: ["Name", "Player", "Chronicle", "Nature", "Demeanor", "Concept", "Primary Virtue", "Creed", "Starting Conviction", "Experience"] },
+          { type: "dots", title: "Attributes", items: ["Strength", "Charisma", "Perception", "Dexterity", "Manipulation", "Intelligence", "Stamina", "Appearance", "Wits"].map(label => ({ label, max: 5, initial: 1 })) },
+          { type: "dots", title: "Abilities (Talents / Skills / Knowledges)", items: ["Alertness", "Athletics", "Awareness", "Brawl", "Dodge", "Empathy", "Expression", "Intimidation", "Intuition", "Leadership", "Streetwise", "Subterfuge", "Animal Ken", "Crafts", "Demolitions", "Drive", "Etiquette", "Firearms", "Melee", "Performance", "Security", "Stealth", "Survival", "Technology", "Academics", "Bureaucracy", "Computer", "Finance", "Investigation", "Law", "Linguistics", "Medicine", "Occult", "Politics", "Research", "Science"].map(label => ({ label, max: 5 })) },
+          { type: "dots", title: "Backgrounds", items: numberedRows("Background", 6, 5) },
+          { type: "dots", title: "Virtues", items: [{ label: "Mercy", max: 10 }, { label: "Vision", max: 10 }, { label: "Zeal", max: 10 }] },
+          {
+            type: "pools",
+            title: "Шкалы",
+            items: [
+              { label: "Conviction", kind: "toggle", count: 10 },
+              { label: "Willpower (точки)", kind: "toggle", count: 10 },
+              { label: "Willpower (квадратики)", kind: "toggle", count: 10 },
+              { label: "Health (Bruised → Incapacitated)", kind: "damage", count: 7 }
+            ]
+          },
+          { type: "textboxes", title: "Грани и расстройства", items: ["Edges (Name / Creed / Level / Trigger)", "Derangements"] }
+        ]
+      },
+      {
+        id: "werewolf-w5-front",
+        system: "World of Darkness",
+        title: "Werewolf: The Apocalypse 5e — Лицевая сторона",
+        desc: "Concept, Patron, Auspices, Tribe, Renown, Gifts & Rites, Rage",
+        sections: [
+          { type: "fields", title: "Основное", items: ["Name", "Concept", "Patron", "Chronicle", "Auspices", "Tribe"] },
+          { type: "dots", title: "Attributes", items: WOD5_ATTRS.map(label => ({ label, max: 5 })) },
+          { type: "dots", title: "Skills", items: WOD5_SKILLS.map(label => ({ label, max: 5 })) },
+          { type: "dots", title: "Renown", items: ["Glory", "Honor", "Wisdom"].map(label => ({ label, max: 5 })) },
+          {
+            type: "pools",
+            title: "Шкалы",
+            items: [
+              { label: "Health", kind: "damage", count: 10 },
+              { label: "Crinos Health", kind: "damage", count: 4 },
+              { label: "Willpower", kind: "damage", count: 10 },
+              { label: "Rage", kind: "toggle", count: 5 }
+            ]
+          },
+          { type: "textboxes", title: "Gifts & Rites", items: ["Gifts & Rites (Name / Pool / Cost / Notes)"] }
+        ]
+      },
+      {
+        id: "werewolf-w5-back",
+        system: "World of Darkness",
+        title: "Werewolf: The Apocalypse 5e — Оборотная сторона",
+        desc: "Chronicle Tenets, Touchstones, Favors & Bans, Advantages & Flaws, Forms",
+        sections: [
+          { type: "fields", title: "Опыт", items: ["Total Experience", "Spent Experience"] },
+          { type: "dots", title: "Advantages & Flaws", items: numberedRows("Trait", 10, 5) },
+          {
+            type: "pools",
+            title: "Harano & Hauglosk",
+            items: [
+              { label: "Harano", kind: "toggle", count: 5 },
+              { label: "Hauglosk", kind: "toggle", count: 5 }
+            ]
+          },
+          { type: "textboxes", title: "Текстовые блоки", items: ["Chronicle Tenets", "Touchstones", "Favors & Bans", "Forms of the Garou (Homid / Glabro / Crinos / Hispo / Lupus)", "Appearance", "History", "Notes"] }
+        ]
+      },
+      {
+        id: "vampire-v5-front",
+        system: "World of Darkness",
+        title: "Vampire: The Masquerade 5e — Лицевая сторона",
+        desc: "Predator, Clan, Generation, Attributes, Skills, Disciplines, Hunger, Humanity",
+        sections: [
+          { type: "fields", title: "Основное", items: ["Name", "Concept", "Predator", "Chronicle", "Ambition", "Clan", "Sire", "Desire", "Generation", "Resonance"] },
+          { type: "dots", title: "Attributes", items: WOD5_ATTRS.map(label => ({ label, max: 5 })) },
+          { type: "dots", title: "Skills", items: WOD5_SKILLS.map(label => ({ label, max: 5 })) },
+          { type: "dots", title: "Disciplines", items: numberedRows("Discipline", 6, 5) },
+          {
+            type: "pools",
+            title: "Шкалы",
+            items: [
+              { label: "Health", kind: "damage", count: 10 },
+              { label: "Willpower", kind: "damage", count: 10 },
+              { label: "Hunger", kind: "toggle", count: 5 },
+              { label: "Humanity", kind: "toggle", count: 10 }
+            ]
+          },
+          { type: "textboxes", title: "Силы дисциплин", items: ["Powers / Notes"] }
+        ]
+      },
+      {
+        id: "vampire-v5-back",
+        system: "World of Darkness",
+        title: "Vampire: The Masquerade 5e — Оборотная сторона",
+        desc: "Chronicle Tenets, Touchstones & Convictions, Clan Bane, Blood Potency, History",
+        sections: [
+          { type: "fields", title: "Blood Potency & Биография", items: ["Blood Surge", "Mend Amount", "Power Bonus", "Rouse Re-Roll", "Feeding Penalty", "Bane Severity", "Total Experience", "Spent Experience", "True age", "Apparent age", "Date of birth", "Date of death"] },
+          { type: "dots", title: "Advantages & Flaws", items: numberedRows("Trait", 10, 5) },
+          { type: "pools", title: "Blood Potency", items: [{ label: "Blood Potency", kind: "toggle", count: 10 }] },
+          { type: "textboxes", title: "Текстовые блоки", items: ["Chronicle Tenets", "Touchstones & Convictions", "Clan Bane", "Appearance", "Distinguishing features", "History", "Notes"] }
+        ]
+      }
+    ];
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed.sheets)) return parsed;
+        }
+      } catch (_) {}
+      return { activeId: null, sheets: [] };
+    }
+
+    let state = loadState();
+    let pendingDeleteId = null;
+    let lastDeleted = null;
+    let undoInterval = null;
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function createSheetFromTemplate(tpl) {
+      const id = "sheet_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
+      const data = { fields: {}, dots: {}, dotLabels: {}, pools: {}, textboxes: {} };
+
+      tpl.sections.forEach((sec, sIdx) => {
+        if (sec.type === "fields") {
+          sec.items.forEach((_, iIdx) => {
+            data.fields[`${sIdx}_${iIdx}`] = "";
+          });
+        } else if (sec.type === "dots") {
+          sec.items.forEach((item, iIdx) => {
+            const key = `${sIdx}_${iIdx}`;
+            data.dots[key] = item.initial || 0;
+            data.dotLabels[key] = item.label;
+          });
+        } else if (sec.type === "pools") {
+          sec.items.forEach((item, iIdx) => {
+            data.pools[`${sIdx}_${iIdx}`] = Array(item.count).fill(0);
+          });
+        } else if (sec.type === "textboxes") {
+          sec.items.forEach((_, iIdx) => {
+            data.textboxes[`${sIdx}_${iIdx}`] = "";
+          });
+        }
+      });
+
+      return { id, templateId: tpl.id, title: tpl.title, data };
+    }
+
+    function renderCatalog() {
+      const container = document.getElementById("catalogContainer");
+      container.innerHTML = "";
+      const groups = ["Chronicles of Darkness 2e", "World of Darkness"];
+
+      groups.forEach(groupName => {
+        const groupEl = document.createElement("div");
+        groupEl.className = "catalog-group";
+        const heading = document.createElement("h3");
+        heading.textContent = groupName;
+        groupEl.appendChild(heading);
+
+        const grid = document.createElement("div");
+        grid.className = "catalog-grid";
+
+        TEMPLATES.filter(t => t.system === groupName).forEach(tpl => {
+          const btn = document.createElement("button");
+          btn.className = "catalog-item";
+          btn.type = "button";
+          const strong = document.createElement("strong");
+          strong.textContent = tpl.title;
+          const span = document.createElement("span");
+          span.textContent = tpl.desc;
+          btn.append(strong, span);
+          btn.addEventListener("click", () => {
+            const newSheet = createSheetFromTemplate(tpl);
+            state.sheets.push(newSheet);
+            state.activeId = newSheet.id;
+            saveState();
+            closePicker();
+            render();
+          });
+          grid.appendChild(btn);
+        });
+
+        groupEl.appendChild(grid);
+        container.appendChild(groupEl);
+      });
+    }
+
+    function openPicker() {
+      document.getElementById("pickerModal").classList.add("open");
+    }
+
+    function closePicker() {
+      document.getElementById("pickerModal").classList.remove("open");
+    }
+
+    function requestDeleteSheet(id) {
+      const sheet = state.sheets.find(s => s.id === id);
+      if (!sheet) return;
+      pendingDeleteId = id;
+      document.getElementById("confirmDeleteName").textContent = `«${sheet.title}»`;
+      document.getElementById("confirmDeleteModal").classList.add("open");
+    }
+
+    function closeConfirmDelete() {
+      pendingDeleteId = null;
+      document.getElementById("confirmDeleteModal").classList.remove("open");
+    }
+
+    function clearUndoToast() {
+      if (undoInterval) {
+        clearInterval(undoInterval);
+        undoInterval = null;
+      }
+      lastDeleted = null;
+      document.getElementById("undoToast").classList.remove("show");
+    }
+
+    function showUndoToast(sheet) {
+      if (undoInterval) {
+        clearInterval(undoInterval);
+        undoInterval = null;
+      }
+
+      const toast = document.getElementById("undoToast");
+      const nameEl = document.getElementById("undoSheetName");
+      const countdownEl = document.getElementById("undoCountdown");
+      const progressEl = document.getElementById("undoProgress");
+
+      nameEl.textContent = `«${sheet.title}»`;
+      countdownEl.textContent = "10";
+      progressEl.style.transform = "scaleX(1)";
+      toast.classList.add("show");
+
+      const updateTimer = () => {
+        if (!lastDeleted) return clearUndoToast();
+        const remaining = Math.max(0, lastDeleted.expiresAt - Date.now());
+        countdownEl.textContent = Math.ceil(remaining / 1000);
+        progressEl.style.transform = `scaleX(${remaining / UNDO_DURATION_MS})`;
+        if (remaining <= 0) {
+          clearUndoToast();
+        }
+      };
+
+      undoInterval = setInterval(updateTimer, 100);
+    }
+
+    function performDeleteSheet(id) {
+      const index = state.sheets.findIndex(s => s.id === id);
+      if (index === -1) return;
+
+      const sheet = state.sheets[index];
+      const prevActiveId = state.activeId;
+
+      state.sheets.splice(index, 1);
+      if (state.activeId === id) {
+        state.activeId = state.sheets.length
+          ? state.sheets[Math.min(index, state.sheets.length - 1)].id
+          : null;
+      }
+
+      lastDeleted = {
+        sheet,
+        index,
+        prevActiveId,
+        expiresAt: Date.now() + UNDO_DURATION_MS
+      };
+
+      saveState();
+      render();
+      showUndoToast(sheet);
+    }
+
+    function restoreDeletedSheet() {
+      if (!lastDeleted) return;
+      const { sheet, index, prevActiveId } = lastDeleted;
+      const insertAt = Math.min(index, state.sheets.length);
+      state.sheets.splice(insertAt, 0, sheet);
+      state.activeId = prevActiveId === sheet.id ? sheet.id : sheet.id;
+      clearUndoToast();
+      saveState();
+      render();
+    }
+
+    function damageSymbol(val) {
+      if (val === 1) return "/";
+      if (val === 2) return "X";
+      if (val === 3) return "*";
+      return "";
+    }
+
+    function render() {
+      const empty = document.getElementById("emptyState");
+      const workspace = document.getElementById("workspace");
+      const tabsEl = document.getElementById("tabs");
+      const viewEl = document.getElementById("sheetView");
+
+      if (!state.sheets.length) {
+        empty.hidden = false;
+        workspace.hidden = true;
+        return;
+      }
+
+      empty.hidden = true;
+      workspace.hidden = false;
+
+      if (!state.sheets.some(s => s.id === state.activeId)) {
+        state.activeId = state.sheets[0].id;
+      }
+
+      tabsEl.innerHTML = "";
+      state.sheets.forEach(sheet => {
+        const tab = document.createElement("div");
+        tab.className = "tab" + (sheet.id === state.activeId ? " active" : "");
+
+        const label = document.createElement("span");
+        label.textContent = sheet.title;
+        tab.addEventListener("click", () => {
+          state.activeId = sheet.id;
+          saveState();
+          render();
+        });
+
+        const closeBtn = document.createElement("button");
+        closeBtn.className = "tab-close";
+        closeBtn.type = "button";
+        closeBtn.title = "Удалить лист";
+        closeBtn.textContent = "×";
+        closeBtn.addEventListener("click", e => {
+          e.stopPropagation();
+          requestDeleteSheet(sheet.id);
+        });
+
+        tab.append(label, closeBtn);
+        tabsEl.appendChild(tab);
+      });
+
+      const active = state.sheets.find(s => s.id === state.activeId);
+      const tpl = TEMPLATES.find(t => t.id === active.templateId);
+      viewEl.innerHTML = "";
+      if (!tpl) return;
+
+      const card = document.createElement("div");
+      card.className = "sheet-card";
+
+      const header = document.createElement("div");
+      header.className = "sheet-header";
+
+      const titleWrap = document.createElement("div");
+      const sys = document.createElement("div");
+      sys.className = "sheet-system";
+      sys.textContent = tpl.system;
+
+      const titleInput = document.createElement("input");
+      titleInput.className = "sheet-title-input";
+      titleInput.type = "text";
+      titleInput.value = active.title;
+      titleInput.addEventListener("input", () => {
+        active.title = titleInput.value || tpl.title;
+        saveState();
+        const activeTabLabel = tabsEl.querySelector(".tab.active span");
+        if (activeTabLabel) activeTabLabel.textContent = active.title;
+      });
+      titleWrap.append(sys, titleInput);
+
+      const actions = document.createElement("div");
+      actions.className = "sheet-actions";
+      const delBtn = document.createElement("button");
+      delBtn.className = "btn btn-danger btn-sm";
+      delBtn.type = "button";
+      delBtn.textContent = "Удалить этот лист";
+      delBtn.addEventListener("click", () => requestDeleteSheet(active.id));
+      actions.appendChild(delBtn);
+
+      header.append(titleWrap, actions);
+      card.appendChild(header);
+
+      tpl.sections.forEach((sec, sIdx) => {
+        const secEl = document.createElement("section");
+        secEl.className = "section";
+
+        const h = document.createElement("h3");
+        h.className = "section-title";
+        h.textContent = sec.title;
+        secEl.appendChild(h);
+
+        if (sec.type === "fields") {
+          const grid = document.createElement("div");
+          grid.className = "grid";
+          sec.items.forEach((labelText, iIdx) => {
+            const key = `${sIdx}_${iIdx}`;
+            const wrap = document.createElement("div");
+            wrap.className = "field";
+            const label = document.createElement("label");
+            label.textContent = labelText;
+            const input = document.createElement("input");
+            input.type = "text";
+            input.value = active.data.fields[key] || "";
+            input.addEventListener("input", () => {
+              active.data.fields[key] = input.value;
+              saveState();
+            });
+            wrap.append(label, input);
+            grid.appendChild(wrap);
+          });
+          secEl.appendChild(grid);
+        } else if (sec.type === "dots") {
+          const grid = document.createElement("div");
+          grid.className = "grid";
+          sec.items.forEach((item, iIdx) => {
+            const key = `${sIdx}_${iIdx}`;
+            const row = document.createElement("div");
+            row.className = "rating-row";
+
+            if (item.editable) {
+              const nameInput = document.createElement("input");
+              nameInput.className = "rating-name-input";
+              nameInput.type = "text";
+              nameInput.value = active.data.dotLabels[key] ?? item.label;
+              nameInput.addEventListener("input", () => {
+                active.data.dotLabels[key] = nameInput.value;
+                saveState();
+              });
+              row.appendChild(nameInput);
+            } else {
+              const span = document.createElement("span");
+              span.textContent = item.label;
+              row.appendChild(span);
+            }
+
+            const dotsWrap = document.createElement("div");
+            dotsWrap.className = "markers";
+            const current = active.data.dots[key] || 0;
+
+            for (let d = 1; d <= item.max; d++) {
+              const dot = document.createElement("button");
+              dot.type = "button";
+              dot.className = "dot" + (d <= current ? " filled" : "");
+              dot.addEventListener("click", () => {
+                active.data.dots[key] = current === d ? d - 1 : d;
+                saveState();
+                render();
+              });
+              dotsWrap.appendChild(dot);
+            }
+
+            row.appendChild(dotsWrap);
+            grid.appendChild(row);
+          });
+          secEl.appendChild(grid);
+        } else if (sec.type === "pools") {
+          const grid = document.createElement("div");
+          grid.className = "grid-wide";
+          sec.items.forEach((item, iIdx) => {
+            const key = `${sIdx}_${iIdx}`;
+            const values = active.data.pools[key] || Array(item.count).fill(0);
+            const poolCard = document.createElement("div");
+            poolCard.className = "pool-card";
+
+            const head = document.createElement("div");
+            head.className = "pool-head";
+            const name = document.createElement("span");
+            name.textContent = item.label;
+            const markedCount = values.filter(v => v > 0).length;
+            const counter = document.createElement("span");
+            counter.style.color = "var(--muted)";
+            counter.style.fontWeight = "400";
+            counter.textContent = `${markedCount} / ${values.length}`;
+            head.append(name, counter);
+
+            const boxesWrap = document.createElement("div");
+            boxesWrap.className = "markers";
+            boxesWrap.style.justifyContent = "flex-start";
+
+            values.forEach((val, bIdx) => {
+              const box = document.createElement("button");
+              box.type = "button";
+              box.className = "box";
+              if (item.kind === "damage") {
+                if (val > 0) box.classList.add(`dmg-${val}`);
+                box.textContent = damageSymbol(val);
+              } else if (val > 0) {
+                box.classList.add("on");
+                box.textContent = "✓";
+              }
+              box.addEventListener("click", () => {
+                values[bIdx] = item.kind === "damage" ? (val + 1) % 4 : (val ? 0 : 1);
+                active.data.pools[key] = values;
+                saveState();
+                render();
+              });
+              boxesWrap.appendChild(box);
+            });
+
+            poolCard.append(head, boxesWrap);
+            grid.appendChild(poolCard);
+          });
+          secEl.appendChild(grid);
+        } else if (sec.type === "textboxes") {
+          const grid = document.createElement("div");
+          grid.className = "grid-wide";
+          sec.items.forEach((boxTitle, iIdx) => {
+            const key = `${sIdx}_${iIdx}`;
+            const details = document.createElement("details");
+            details.className = "textbox-details";
+
+            const summary = document.createElement("summary");
+            summary.textContent = boxTitle;
+
+            const area = document.createElement("textarea");
+            area.className = "textbox-area";
+            area.placeholder = "Напишите заметки...";
+            area.value = active.data.textboxes[key] || "";
+            area.addEventListener("input", () => {
+              active.data.textboxes[key] = area.value;
+              saveState();
+            });
+
+            details.append(summary, area);
+            grid.appendChild(details);
+          });
+          secEl.appendChild(grid);
+        }
+
+        card.appendChild(secEl);
+      });
+
+      viewEl.appendChild(card);
+    }
+
+    document.getElementById("btnAddSheet").addEventListener("click", openPicker);
+    document.getElementById("btnEmptyAdd").addEventListener("click", openPicker);
+    document.getElementById("btnClosePicker").addEventListener("click", closePicker);
+    document.getElementById("pickerModal").addEventListener("click", e => {
+      if (e.target.id === "pickerModal") closePicker();
+    });
+
+    document.getElementById("btnCancelDelete").addEventListener("click", closeConfirmDelete);
+    document.getElementById("btnConfirmDelete").addEventListener("click", () => {
+      const id = pendingDeleteId;
+      closeConfirmDelete();
+      if (id) performDeleteSheet(id);
+    });
+    document.getElementById("confirmDeleteModal").addEventListener("click", e => {
+      if (e.target.id === "confirmDeleteModal") closeConfirmDelete();
+    });
+
+    document.getElementById("btnUndoDelete").addEventListener("click", restoreDeletedSheet);
+
+    document.getElementById("btnWeapons").addEventListener("click", () => {
+      document.getElementById("weaponsModal").classList.add("open");
+    });
+    document.getElementById("btnCloseWeapons").addEventListener("click", () => {
+      document.getElementById("weaponsModal").classList.remove("open");
+    });
+    document.getElementById("weaponsModal").addEventListener("click", e => {
+      if (e.target.id === "weaponsModal") {
+        document.getElementById("weaponsModal").classList.remove("open");
+      }
+    });
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") {
+        closePicker();
+        closeConfirmDelete();
+        document.getElementById("weaponsModal").classList.remove("open");
+      }
+    });
+
+    document.getElementById("btnExport").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "character-sheets.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("btnImport").addEventListener("click", () => {
+      document.getElementById("importInput").click();
+    });
+
+    document.getElementById("importInput").addEventListener("change", e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (Array.isArray(parsed.sheets)) {
+            state = parsed;
+            saveState();
+            render();
+          }
+        } catch (_) {}
+      };
+      reader.readAsText(file);
+      e.target.value = "";
+    });
+
+    renderCatalog();
+    render();
+  </script>
+</body>
+</html>
