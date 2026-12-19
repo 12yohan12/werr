@@ -306,28 +306,101 @@
       padding: 22px 18px 90px;
     }
 
-    .empty-state {
-      max-width: 580px;
-      margin: 72px auto;
-      padding: 40px 28px;
+    /* Race Selector on Empty State */
+    .empty-hero {
+      max-width: 980px;
+      margin: 28px auto;
+      padding: 32px 26px;
       text-align: center;
       background: var(--panel);
       backdrop-filter: blur(12px);
-      border: 1px dashed var(--border-strong);
+      border: 1px solid var(--border-strong);
       border-radius: 18px;
       box-shadow: var(--shadow);
     }
 
-    .empty-state h1 {
-      margin: 0 0 12px;
-      font-size: 24px;
-      letter-spacing: -0.2px;
+    .empty-hero h1 {
+      margin: 0 0 10px;
+      font-size: 26px;
+      letter-spacing: -0.3px;
     }
 
-    .empty-state p {
-      margin: 0 0 24px;
+    .empty-hero p {
+      margin: 0 auto 26px;
+      max-width: 620px;
       color: var(--muted);
       font-size: 14px;
+    }
+
+    .race-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+      text-align: left;
+    }
+
+    .race-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 15px;
+      background: rgba(0, 0, 0, 0.34);
+      border: 1px solid var(--border-strong);
+      border-radius: 13px;
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .race-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      background: var(--panel-2);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35), 0 0 0 1px var(--accent-glow);
+    }
+
+    .race-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .race-icon {
+      font-size: 26px;
+      line-height: 1;
+    }
+
+    .race-sys-badge {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--accent);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-strong);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .race-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .race-subtitle {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .race-sheets-count {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--accent-2);
+      font-weight: 600;
     }
 
     /* Tabs */
@@ -886,6 +959,34 @@
       font-size: 18px;
     }
 
+    /* Picker mode tabs */
+    .picker-mode-tabs {
+      display: inline-flex;
+      gap: 6px;
+      padding: 4px;
+      background: rgba(0, 0, 0, 0.34);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 16px;
+    }
+
+    .picker-mode-tab {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .picker-mode-tab.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: var(--accent-contrast);
+    }
+
     /* Catalog filter */
     .catalog-controls {
       display: flex;
@@ -1248,7 +1349,7 @@
         <option value="violet">Violet (Mage)</option>
       </select>
       <button class="btn" id="btnDice" type="button">🎲 Дайсы d10</button>
-      <button class="btn btn-primary" id="btnAddSheet" type="button">+ Добавить лист</button>
+      <button class="btn btn-primary" id="btnAddSheet" type="button">+ Выбрать расу</button>
       <button class="btn" id="btnWeapons" type="button">Таблица оружия</button>
       <button class="btn" id="btnExport" type="button">Экспорт</button>
       <button class="btn" id="btnImport" type="button">Импорт</button>
@@ -1257,10 +1358,10 @@
   </header>
 
   <main class="container">
-    <div id="emptyState" class="empty-state">
-      <h1>Пока нет ни одного листа</h1>
-      <p>Нажмите «Добавить лист», выберите нужный бланк из Chronicles of Darkness 2e или World of Darkness, загрузите портрет, заполняйте поля и раскрывайте текстовые блоки. Всё сохраняется автоматически в браузере.</p>
-      <button class="btn btn-primary" id="btnEmptyAdd" type="button">+ Добавить лист</button>
+    <div id="emptyState" class="empty-hero">
+      <h1>Выберите расу персонажа</h1>
+      <p>Нажмите на нужную расу — конструктор автоматически создаст полный комплект необходимых листов и подберёт подходящую тему. Всё сохраняется в браузере.</p>
+      <div id="heroRaceGrid" class="race-grid"></div>
     </div>
 
     <div id="workspace" hidden>
@@ -1273,9 +1374,15 @@
   <div id="pickerModal" class="modal-backdrop">
     <div class="modal">
       <div class="modal-head">
-        <h2>Выберите лист для добавления</h2>
+        <h2>Добавить персонажа или лист</h2>
         <button class="btn btn-sm" id="btnClosePicker" type="button">Закрыть</button>
       </div>
+
+      <div class="picker-mode-tabs">
+        <button class="picker-mode-tab active" type="button" data-picker-mode="races">По расе (комплект листов)</button>
+        <button class="picker-mode-tab" type="button" data-picker-mode="sheets">Отдельные листы</button>
+      </div>
+
       <div class="catalog-controls">
         <input type="text" id="catalogSearch" class="search-input" placeholder="Поиск по названию или описанию...">
         <div class="filter-pills" id="catalogFilters">
@@ -1438,6 +1545,89 @@
         max
       }));
     }
+
+    const RACES = [
+      {
+        id: "promethean",
+        name: "Прометеец (Promethean)",
+        system: "Chronicles of Darkness 2e",
+        icon: "⚡",
+        theme: "midnight",
+        desc: "Promethean: The Created 2e — созданное существо в поисках человечности.",
+        templateIds: ["promethean-main", "promethean-extra", "promethean-transmutations", "promethean-history"],
+        sheetsLabel: "4 листа: Основной, Доп. лист, Трансмутации, История"
+      },
+      {
+        id: "geist",
+        name: "Пожиратель грехов (Geist)",
+        system: "Chronicles of Darkness 2e",
+        icon: "👻",
+        theme: "midnight",
+        desc: "Geist: The Sin-Eaters 2e — связанный с духом смерти (гайстом).",
+        templateIds: ["geist-main", "geist-krewe", "geist-spirit"],
+        sheetsLabel: "3 листа: Пожиратель грехов, Креве, Гайст"
+      },
+      {
+        id: "mummy",
+        name: "Мумия (Mummy)",
+        system: "Chronicles of Darkness 2e",
+        icon: "🏺",
+        theme: "gold",
+        desc: "Mummy: The Curse 2e — бессмертный слуга древнего культа.",
+        templateIds: ["mummy-main", "mummy-immortal"],
+        sheetsLabel: "2 листа: Мумия, Бессмертный / Культист"
+      },
+      {
+        id: "mage",
+        name: "Маг (Mage)",
+        system: "Chronicles of Darkness 2e",
+        icon: "✨",
+        theme: "violet",
+        desc: "Mage: The Awakening 2e — пробуждённый, управляющий Арканами.",
+        templateIds: ["mage-front", "mage-back"],
+        sheetsLabel: "2 листа: Лицевая и оборотная стороны"
+      },
+      {
+        id: "changeling",
+        name: "Подменыш (Changeling)",
+        system: "Chronicles of Darkness 2e",
+        icon: "🌙",
+        theme: "emerald",
+        desc: "Changeling: The Lost 2e — сбежавший из Аркадии.",
+        templateIds: ["changeling-main"],
+        sheetsLabel: "1 лист: Основной лист"
+      },
+      {
+        id: "vampire",
+        name: "Вампир (Vampire V5)",
+        system: "World of Darkness",
+        icon: "🩸",
+        theme: "crimson",
+        desc: "Vampire: The Masquerade 5e — дитя ночи и кланов.",
+        templateIds: ["vampire-v5-front", "vampire-v5-back"],
+        sheetsLabel: "2 листа: Лицевая и оборотная стороны"
+      },
+      {
+        id: "werewolf",
+        name: "Оборотень (Werewolf W5)",
+        system: "World of Darkness",
+        icon: "🐺",
+        theme: "emerald",
+        desc: "Werewolf: The Apocalypse 5e — воин Гайи.",
+        templateIds: ["werewolf-w5-front", "werewolf-w5-back"],
+        sheetsLabel: "2 листа: Лицевая и оборотная стороны"
+      },
+      {
+        id: "hunter",
+        name: "Охотник (Hunter Classic)",
+        system: "World of Darkness",
+        icon: "🗡️",
+        theme: "gold",
+        desc: "Hunter: The Reckoning — смертный с даром Граней.",
+        templateIds: ["hunter-classic"],
+        sheetsLabel: "1 лист: Основной лист"
+      }
+    ];
 
     const TEMPLATES = [
       {
@@ -1796,6 +1986,7 @@
     let saveBadgeTimer = null;
     let notifyTimer = null;
     let catalogFilter = "all";
+    let pickerMode = "races";
     let diceMode = "cofd";
     const diceHistory = [];
 
@@ -1860,6 +2051,51 @@
       return { id, templateId: tpl.id, title: tpl.title, data };
     }
 
+    function addRaceBundle(race) {
+      if (!race) return;
+      const created = [];
+      race.templateIds.forEach(tid => {
+        const tpl = TEMPLATES.find(t => t.id === tid);
+        if (tpl) {
+          const s = createSheetFromTemplate(tpl);
+          state.sheets.push(s);
+          created.push(s);
+        }
+      });
+      if (created.length) {
+        state.activeId = created[0].id;
+        if (race.theme) applyTheme(race.theme);
+        saveState();
+        closePicker();
+        render();
+        showNotify(`Добавлен комплект «${race.name}» (${created.length} листов)`, "ok");
+      }
+    }
+
+    function createRaceCardElement(race) {
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "race-card";
+      card.innerHTML = `
+        <div class="race-card-top">
+          <span class="race-icon">${race.icon}</span>
+          <span class="race-sys-badge">${race.system === "Chronicles of Darkness 2e" ? "CofD 2e" : "WoD"}</span>
+        </div>
+        <div class="race-name">${race.name}</div>
+        <div class="race-subtitle">${race.desc}</div>
+        <div class="race-sheets-count">${race.sheetsLabel}</div>
+      `;
+      card.addEventListener("click", () => addRaceBundle(race));
+      return card;
+    }
+
+    function renderHeroRaces() {
+      const grid = document.getElementById("heroRaceGrid");
+      if (!grid) return;
+      grid.innerHTML = "";
+      RACES.forEach(race => grid.appendChild(createRaceCardElement(race)));
+    }
+
     function duplicateSheet(id) {
       const orig = state.sheets.find(s => s.id === id);
       if (!orig) return;
@@ -1883,47 +2119,76 @@
       );
 
       let totalMatches = 0;
-      groups.forEach(groupName => {
-        const items = TEMPLATES.filter(t => {
-          if (t.system !== groupName) return false;
-          if (!query) return true;
-          return t.title.toLowerCase().includes(query) || t.desc.toLowerCase().includes(query);
-        });
-        if (!items.length) return;
-        totalMatches += items.length;
 
-        const groupEl = document.createElement("div");
-        groupEl.className = "catalog-group";
-        const heading = document.createElement("h3");
-        heading.textContent = groupName;
-        groupEl.appendChild(heading);
-
-        const grid = document.createElement("div");
-        grid.className = "catalog-grid";
-        items.forEach(tpl => {
-          const btn = document.createElement("button");
-          btn.className = "catalog-item";
-          btn.type = "button";
-          const strong = document.createElement("strong");
-          strong.textContent = tpl.title;
-          const span = document.createElement("span");
-          span.textContent = tpl.desc;
-          btn.append(strong, span);
-          btn.addEventListener("click", () => {
-            const newSheet = createSheetFromTemplate(tpl);
-            state.sheets.push(newSheet);
-            state.activeId = newSheet.id;
-            saveState();
-            closePicker();
-            render();
-            showNotify(`Добавлен лист «${tpl.title}»`, "ok");
+      if (pickerMode === "races") {
+        groups.forEach(groupName => {
+          const items = RACES.filter(r => {
+            if (r.system !== groupName) return false;
+            if (!query) return true;
+            return (
+              r.name.toLowerCase().includes(query) ||
+              r.desc.toLowerCase().includes(query) ||
+              r.sheetsLabel.toLowerCase().includes(query)
+            );
           });
-          grid.appendChild(btn);
-        });
+          if (!items.length) return;
+          totalMatches += items.length;
 
-        groupEl.appendChild(grid);
-        container.appendChild(groupEl);
-      });
+          const groupEl = document.createElement("div");
+          groupEl.className = "catalog-group";
+          const heading = document.createElement("h3");
+          heading.textContent = groupName;
+          groupEl.appendChild(heading);
+
+          const grid = document.createElement("div");
+          grid.className = "race-grid";
+          items.forEach(race => grid.appendChild(createRaceCardElement(race)));
+          groupEl.appendChild(grid);
+          container.appendChild(groupEl);
+        });
+      } else {
+        groups.forEach(groupName => {
+          const items = TEMPLATES.filter(t => {
+            if (t.system !== groupName) return false;
+            if (!query) return true;
+            return t.title.toLowerCase().includes(query) || t.desc.toLowerCase().includes(query);
+          });
+          if (!items.length) return;
+          totalMatches += items.length;
+
+          const groupEl = document.createElement("div");
+          groupEl.className = "catalog-group";
+          const heading = document.createElement("h3");
+          heading.textContent = groupName;
+          groupEl.appendChild(heading);
+
+          const grid = document.createElement("div");
+          grid.className = "catalog-grid";
+          items.forEach(tpl => {
+            const btn = document.createElement("button");
+            btn.className = "catalog-item";
+            btn.type = "button";
+            const strong = document.createElement("strong");
+            strong.textContent = tpl.title;
+            const span = document.createElement("span");
+            span.textContent = tpl.desc;
+            btn.append(strong, span);
+            btn.addEventListener("click", () => {
+              const newSheet = createSheetFromTemplate(tpl);
+              state.sheets.push(newSheet);
+              state.activeId = newSheet.id;
+              saveState();
+              closePicker();
+              render();
+              showNotify(`Добавлен лист «${tpl.title}»`, "ok");
+            });
+            grid.appendChild(btn);
+          });
+
+          groupEl.appendChild(grid);
+          container.appendChild(groupEl);
+        });
+      }
 
       if (!totalMatches) {
         const empty = document.createElement("p");
@@ -2072,7 +2337,7 @@
       }
     }
 
-    // Main Render (full render only on sheet switch/add/delete/import)
+    // Main Render
     function render() {
       const empty = document.getElementById("emptyState");
       const workspace = document.getElementById("workspace");
@@ -2082,6 +2347,7 @@
       if (!state.sheets.length) {
         empty.hidden = false;
         workspace.hidden = true;
+        renderHeroRaces();
         return;
       }
 
@@ -2124,7 +2390,6 @@
       viewEl.innerHTML = "";
       if (!tpl) return;
 
-      // Ensure backward compatibility for old saves
       if (!active.data) active.data = { fields: {}, dots: {}, dotLabels: {}, pools: {}, textboxes: {}, avatar: null };
       if (!active.data.fields) active.data.fields = {};
       if (!active.data.dots) active.data.dots = {};
@@ -2135,7 +2400,6 @@
       const card = document.createElement("div");
       card.className = "sheet-card";
 
-      // Header with Avatar + Title + Actions
       const header = document.createElement("div");
       header.className = "sheet-header";
 
@@ -2323,7 +2587,6 @@
                 const next = current === d ? d - 1 : d;
                 active.data.dots[key] = next;
                 saveState();
-                // Targeted DOM update (no full re-render!)
                 syncDots(next);
               });
               dotBtns.push(dot);
@@ -2387,7 +2650,6 @@
                 const next = item.kind === "damage" ? (cur + 1) % 4 : (cur ? 0 : 1);
                 values[bIdx] = next;
                 saveState();
-                // Targeted DOM update (no full re-render!)
                 updateBoxAppearance(box, item.kind, next);
                 updateCounter();
               });
@@ -2585,10 +2847,18 @@
 
     // Event bindings
     document.getElementById("btnAddSheet").addEventListener("click", openPicker);
-    document.getElementById("btnEmptyAdd").addEventListener("click", openPicker);
     document.getElementById("btnClosePicker").addEventListener("click", closePicker);
     document.getElementById("pickerModal").addEventListener("click", e => {
       if (e.target.id === "pickerModal") closePicker();
+    });
+
+    document.querySelectorAll(".picker-mode-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".picker-mode-tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        pickerMode = btn.dataset.pickerMode;
+        renderCatalog();
+      });
     });
 
     document.getElementById("catalogSearch").addEventListener("input", renderCatalog);
@@ -2690,6 +2960,7 @@
       e.target.value = "";
     });
 
+    renderHeroRaces();
     renderCatalog();
     render();
   </script>
