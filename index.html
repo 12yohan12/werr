@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Конструктор чарников — Chronicles of Darkness & World of Darkness</title>
+  <title>Конструктор чарников — Alienate (WoD / CofD Crossover)</title>
   <style>
     :root,
     [data-theme="midnight"] {
       --bg: #0b0d14;
       --bg-glow-1: rgba(122, 162, 247, 0.14);
       --bg-glow-2: rgba(187, 154, 247, 0.11);
-      --panel: rgba(20, 24, 36, 0.86);
+      --panel: rgba(20, 24, 36, 0.88);
       --panel-solid: #141824;
       --panel-2: rgba(29, 35, 52, 0.92);
       --panel-3: rgba(39, 47, 69, 0.96);
@@ -118,7 +118,6 @@
       transition: background 0.35s ease, color 0.25s ease;
     }
 
-    /* Topbar */
     .topbar {
       position: sticky;
       top: 0;
@@ -184,14 +183,12 @@
       height: 6px;
       border-radius: 50%;
       background: var(--muted);
-      transition: all 0.28s ease;
     }
 
     .save-indicator.saved {
       color: var(--ok);
       border-color: rgba(158, 206, 106, 0.35);
       background: rgba(158, 206, 106, 0.1);
-      box-shadow: 0 0 12px rgba(158, 206, 106, 0.18);
     }
 
     .save-indicator.saved::before {
@@ -220,11 +217,6 @@
       font-size: 13px;
       cursor: pointer;
       outline: none;
-      transition: border-color 0.18s ease;
-    }
-
-    .theme-select:hover, .theme-select:focus {
-      border-color: var(--accent);
     }
 
     .btn {
@@ -240,7 +232,7 @@
       cursor: pointer;
       font-size: 13px;
       font-weight: 500;
-      transition: transform 0.14s ease, border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+      transition: transform 0.14s ease, border-color 0.18s ease, background 0.18s ease;
     }
 
     .btn:hover {
@@ -248,8 +240,6 @@
       background: var(--panel-3);
       transform: translateY(-1px);
     }
-
-    .btn:active { transform: translateY(0); }
 
     .btn-primary {
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
@@ -259,20 +249,10 @@
       box-shadow: 0 4px 16px var(--accent-glow);
     }
 
-    .btn-primary:hover {
-      filter: brightness(1.08);
-      box-shadow: 0 6px 22px var(--accent-glow);
-    }
-
     .btn-danger {
       border-color: rgba(247, 118, 142, 0.4);
       color: var(--danger);
       background: var(--danger-bg);
-    }
-
-    .btn-danger:hover {
-      border-color: var(--danger);
-      background: rgba(247, 118, 142, 0.24);
     }
 
     .btn-danger-solid {
@@ -282,35 +262,19 @@
       font-weight: 700;
     }
 
-    .btn-danger-solid:hover {
-      background: #ff8ca1;
-      border-color: #ff8ca1;
-    }
+    .btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 7px; }
+    .btn-xs { padding: 3px 8px; font-size: 11px; border-radius: 6px; }
 
-    .btn-sm {
-      padding: 5px 10px;
-      font-size: 12px;
-      border-radius: 7px;
-    }
-
-    .btn-xs {
-      padding: 3px 8px;
-      font-size: 11px;
-      border-radius: 6px;
-    }
-
-    /* Main Container */
     .container {
       max-width: 1240px;
       margin: 0 auto;
       padding: 22px 18px 90px;
     }
 
-    /* Race Selector on Empty State */
     .empty-hero {
-      max-width: 980px;
-      margin: 28px auto;
-      padding: 32px 26px;
+      max-width: 1020px;
+      margin: 24px auto;
+      padding: 30px 24px;
       text-align: center;
       background: var(--panel);
       backdrop-filter: blur(12px);
@@ -319,18 +283,8 @@
       box-shadow: var(--shadow);
     }
 
-    .empty-hero h1 {
-      margin: 0 0 10px;
-      font-size: 26px;
-      letter-spacing: -0.3px;
-    }
-
-    .empty-hero p {
-      margin: 0 auto 26px;
-      max-width: 620px;
-      color: var(--muted);
-      font-size: 14px;
-    }
+    .empty-hero h1 { margin: 0 0 10px; font-size: 26px; }
+    .empty-hero p { margin: 0 auto 24px; max-width: 680px; color: var(--muted); font-size: 14px; }
 
     .race-grid {
       display: grid;
@@ -340,7 +294,6 @@
     }
 
     .race-card {
-      position: relative;
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -349,14 +302,13 @@
       border: 1px solid var(--border-strong);
       border-radius: 13px;
       cursor: pointer;
-      transition: transform 0.16s ease, border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+      transition: transform 0.16s ease, border-color 0.18s ease, background 0.18s ease;
     }
 
     .race-card:hover {
       transform: translateY(-2px);
       border-color: var(--accent);
       background: var(--panel-2);
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35), 0 0 0 1px var(--accent-glow);
     }
 
     .race-card-top {
@@ -366,11 +318,7 @@
       gap: 8px;
     }
 
-    .race-icon {
-      font-size: 26px;
-      line-height: 1;
-    }
-
+    .race-icon { font-size: 26px; line-height: 1; }
     .race-sys-badge {
       font-size: 10px;
       font-weight: 700;
@@ -383,17 +331,8 @@
       border-radius: 999px;
     }
 
-    .race-name {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .race-subtitle {
-      font-size: 11px;
-      color: var(--muted);
-    }
-
+    .race-name { font-size: 15px; font-weight: 700; }
+    .race-subtitle { font-size: 11px; color: var(--muted); }
     .race-sheets-count {
       margin-top: auto;
       padding-top: 8px;
@@ -403,14 +342,7 @@
       font-weight: 600;
     }
 
-    /* Tabs */
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 18px;
-    }
-
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
     .tab {
       display: inline-flex;
       align-items: center;
@@ -418,17 +350,10 @@
       padding: 8px 10px 8px 14px;
       border: 1px solid var(--border);
       background: var(--panel);
-      backdrop-filter: blur(8px);
       border-radius: 10px;
       cursor: pointer;
       font-size: 13px;
       color: var(--muted);
-      transition: all 0.16s ease;
-    }
-
-    .tab:hover {
-      border-color: var(--border-strong);
-      color: var(--text);
     }
 
     .tab.active {
@@ -436,7 +361,6 @@
       background: var(--panel-3);
       color: var(--text);
       font-weight: 600;
-      box-shadow: 0 0 0 1px var(--accent-glow), 0 6px 18px rgba(0, 0, 0, 0.28);
     }
 
     .tab-close {
@@ -447,34 +371,17 @@
       width: 20px;
       height: 20px;
       border-radius: 5px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
       font-size: 15px;
-      line-height: 1;
-      transition: all 0.14s ease;
     }
+    .tab-close:hover { color: var(--danger); background: var(--danger-bg); }
 
-    .tab-close:hover {
-      color: var(--danger);
-      background: var(--danger-bg);
-    }
-
-    /* Sheet Card */
     .sheet-card {
       background: var(--panel);
       backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 22px;
       box-shadow: var(--shadow);
-      animation: fadeUp 0.2s ease;
-    }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
     }
 
     .sheet-header {
@@ -488,15 +395,8 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .sheet-identity {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      flex: 1;
-      min-width: 260px;
-    }
+    .sheet-identity { display: flex; align-items: center; gap: 16px; flex: 1; min-width: 260px; }
 
-    /* Avatar */
     .avatar-box {
       position: relative;
       width: 78px;
@@ -510,35 +410,11 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: border-color 0.18s ease, box-shadow 0.18s ease;
     }
 
-    .avatar-box:hover {
-      border-color: var(--accent);
-      box-shadow: 0 0 14px var(--accent-glow);
-    }
-
-    .avatar-box.has-img {
-      border-style: solid;
-      border-color: var(--accent);
-    }
-
-    .avatar-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .avatar-placeholder {
-      text-align: center;
-      font-size: 11px;
-      color: var(--muted);
-      padding: 6px;
-      line-height: 1.25;
-      pointer-events: none;
-    }
-
+    .avatar-box.has-img { border-style: solid; border-color: var(--accent); }
+    .avatar-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .avatar-placeholder { text-align: center; font-size: 11px; color: var(--muted); padding: 6px; }
     .avatar-remove {
       position: absolute;
       top: 4px;
@@ -550,23 +426,14 @@
       background: rgba(10, 12, 18, 0.85);
       color: var(--danger);
       font-size: 13px;
-      line-height: 1;
       display: none;
       align-items: center;
       justify-content: center;
       cursor: pointer;
     }
+    .avatar-box.has-img:hover .avatar-remove { display: flex; }
 
-    .avatar-box.has-img:hover .avatar-remove,
-    .avatar-box.has-img:focus-within .avatar-remove {
-      display: flex;
-    }
-
-    .title-wrap {
-      flex: 1;
-      min-width: 0;
-    }
-
+    .title-wrap { flex: 1; min-width: 0; }
     .sheet-system {
       display: inline-block;
       font-size: 11px;
@@ -588,27 +455,13 @@
       background: transparent;
       border: 1px solid transparent;
       border-bottom-color: var(--border-strong);
-      font-size: 21px;
+      font-size: 20px;
       font-weight: 700;
       padding: 4px 2px;
-      transition: border-color 0.18s ease, background 0.18s ease;
     }
 
-    .sheet-title-input:focus {
-      outline: none;
-      border-color: var(--accent);
-      border-radius: 7px;
-      padding: 4px 9px;
-      background: rgba(0, 0, 0, 0.35);
-    }
+    .sheet-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
-    .sheet-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    /* Sections */
     .section {
       margin-bottom: 18px;
       padding: 16px;
@@ -616,8 +469,6 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
     }
-
-    .section:last-child { margin-bottom: 0; }
 
     .section-title {
       margin: 0 0 14px;
@@ -633,12 +484,7 @@
       gap: 8px;
     }
 
-    .section-title-left {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-
+    .section-title-left { display: inline-flex; align-items: center; gap: 8px; }
     .section-title-left::before {
       content: "";
       width: 6px;
@@ -656,47 +502,18 @@
       color: var(--muted);
     }
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
-      gap: 10px 14px;
-    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr)); gap: 10px 14px; }
+    .grid-wide { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 12px; }
 
-    .grid-wide {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-      gap: 12px;
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .field label {
-      font-size: 12px;
-      color: var(--muted);
-      font-weight: 500;
-    }
-
-    .field input[type="text"],
-    .search-input {
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 12px; color: var(--muted); font-weight: 500; display: inline-flex; align-items: center; flex-wrap: wrap; gap: 2px; }
+    .field input[type="text"], .search-input {
       width: 100%;
       padding: 8px 11px;
       background: rgba(0, 0, 0, 0.34);
       border: 1px solid var(--border);
       border-radius: 8px;
       font-size: 13px;
-      transition: border-color 0.16s ease, box-shadow 0.16s ease;
-    }
-
-    .field input[type="text"]:focus,
-    .search-input:focus,
-    .textbox-area:focus {
-      outline: none;
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px var(--accent-glow);
     }
 
     .rating-row {
@@ -709,33 +526,12 @@
       border: 1px solid var(--border);
       border-radius: 8px;
       font-size: 13px;
-      transition: border-color 0.15s ease;
     }
 
-    .rating-row:hover { border-color: var(--border-strong); }
+    .rating-label-wrap { display: inline-flex; align-items: center; min-width: 0; flex: 1; gap: 2px; }
+    .rating-name-input { flex: 1; min-width: 0; border: none; background: transparent; font-size: 13px; padding: 1px 2px; }
 
-    .rating-name-input {
-      flex: 1;
-      min-width: 0;
-      border: none;
-      background: transparent;
-      font-size: 13px;
-      padding: 1px 2px;
-    }
-
-    .rating-name-input:focus {
-      outline: none;
-      border-bottom: 1px solid var(--accent);
-    }
-
-    .markers {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-    }
-
+    .markers { display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap; justify-content: flex-end; }
     .dot {
       width: 15px;
       height: 15px;
@@ -744,14 +540,7 @@
       background: transparent;
       cursor: pointer;
       padding: 0;
-      transition: transform 0.12s ease, background 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
     }
-
-    .dot:hover {
-      transform: scale(1.16);
-      border-color: var(--accent);
-    }
-
     .dot.filled {
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
       border-color: var(--accent);
@@ -767,42 +556,15 @@
       cursor: pointer;
       padding: 0;
       font-size: 11px;
-      line-height: 1;
       font-weight: 800;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition: transform 0.12s ease, background 0.14s ease, border-color 0.14s ease;
     }
-
-    .box:hover {
-      transform: scale(1.12);
-      border-color: var(--accent);
-    }
-
-    .box.on {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: var(--accent-contrast);
-    }
-
-    .box.dmg-1 {
-      background: rgba(224, 175, 104, 0.22);
-      border-color: var(--warn);
-      color: var(--warn);
-    }
-
-    .box.dmg-2 {
-      background: rgba(247, 118, 142, 0.22);
-      border-color: var(--danger);
-      color: var(--danger);
-    }
-
-    .box.dmg-3 {
-      background: var(--danger);
-      border-color: var(--danger);
-      color: #0c0e14;
-    }
+    .box.on { background: var(--accent); border-color: var(--accent); color: var(--accent-contrast); }
+    .box.dmg-1 { background: rgba(224, 175, 104, 0.22); border-color: var(--warn); color: var(--warn); }
+    .box.dmg-2 { background: rgba(247, 118, 142, 0.22); border-color: var(--danger); color: var(--danger); }
+    .box.dmg-3 { background: var(--danger); border-color: var(--danger); color: #0c0e14; }
 
     .pool-card {
       padding: 12px 14px;
@@ -814,120 +576,65 @@
       gap: 10px;
     }
 
-    .pool-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      font-size: 13px;
-      font-weight: 600;
-    }
+    .pool-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; }
+    .pool-meta { display: inline-flex; align-items: center; gap: 8px; }
+    .pool-counter { color: var(--muted); font-weight: 500; font-size: 12px; }
 
-    .pool-meta {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
-    .pool-counter {
-      color: var(--muted);
-      font-weight: 500;
-      font-size: 12px;
-    }
-
-    /* Textboxes */
     .textbox-details {
       background: rgba(0, 0, 0, 0.3);
       border: 1px solid var(--border);
       border-radius: 10px;
       overflow: hidden;
-      transition: border-color 0.15s ease;
     }
-
-    .textbox-details:hover { border-color: var(--border-strong); }
-
     .textbox-details summary {
       padding: 10px 13px;
       cursor: pointer;
       font-size: 13px;
       font-weight: 600;
-      user-select: none;
       list-style: none;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
     }
-
     .textbox-details summary::-webkit-details-marker { display: none; }
-
-    .summary-title {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-    }
-
+    .summary-title { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
     .note-dot {
       width: 7px;
       height: 7px;
       border-radius: 50%;
       background: var(--accent);
-      box-shadow: 0 0 8px var(--accent-glow);
-      flex-shrink: 0;
       opacity: 0;
-      transition: opacity 0.2s ease;
     }
-
     .textbox-details.has-content .note-dot { opacity: 1; }
+    .summary-badge { font-size: 11px; color: var(--muted); padding: 2px 7px; border-radius: 5px; background: var(--panel-2); }
+    .textbox-area { width: 100%; min-height: 112px; padding: 11px 13px; border: none; background: transparent; resize: vertical; font-size: 13px; display: block; }
 
-    .summary-badge {
-      font-size: 11px;
+    .rules-banner {
+      margin-bottom: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: rgba(0, 0, 0, 0.26);
+      font-size: 12px;
       color: var(--muted);
-      font-weight: 500;
-      padding: 2px 7px;
-      border-radius: 5px;
-      background: var(--panel-2);
-      flex-shrink: 0;
     }
+    .rules-banner strong { color: var(--text); }
 
-    .textbox-details[open] summary { border-bottom: 1px solid var(--border); }
-
-    .textbox-area {
-      width: 100%;
-      min-height: 112px;
-      padding: 11px 13px;
-      border: none;
-      background: transparent;
-      resize: vertical;
-      font-size: 13px;
-      display: block;
-    }
-
-    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 50;
       background: rgba(4, 5, 10, 0.74);
       backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 16px;
     }
-
-    .modal-backdrop.open {
-      display: flex;
-      animation: fadeIn 0.16s ease;
-    }
-
-    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-
+    .modal-backdrop.open { display: flex; }
     .modal {
-      width: min(920px, 100%);
+      width: min(960px, 100%);
       max-height: 88vh;
       overflow-y: auto;
       background: var(--panel-solid);
@@ -935,79 +642,27 @@
       border-radius: 16px;
       padding: 22px;
       box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
-      animation: scaleIn 0.18s ease;
     }
-
     .modal-md { width: min(620px, 100%); }
     .modal-sm { width: min(440px, 100%); }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 16px; }
+    .modal-head h2 { margin: 0; font-size: 18px; }
 
-    @keyframes scaleIn {
-      from { opacity: 0; transform: scale(0.96); }
-      to { opacity: 1; transform: scale(1); }
-    }
-
-    .modal-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .modal-head h2 {
-      margin: 0;
-      font-size: 18px;
-    }
-
-    /* Picker mode tabs */
-    .picker-mode-tabs {
-      display: inline-flex;
-      gap: 6px;
-      padding: 4px;
-      background: rgba(0, 0, 0, 0.34);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      margin-bottom: 16px;
-    }
-
+    .picker-mode-tabs, .filter-pills, .rules-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
     .picker-mode-tab {
-      border: none;
-      background: transparent;
+      border: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.3);
       color: var(--muted);
       padding: 7px 14px;
-      border-radius: 7px;
+      border-radius: 8px;
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
-
-    .picker-mode-tab.active {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: var(--accent-contrast);
-    }
-
-    /* Catalog filter */
-    .catalog-controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-
-    .catalog-controls .search-input {
-      flex: 1;
-      min-width: 200px;
-    }
-
-    .filter-pills {
-      display: inline-flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
+    .picker-mode-tab.active { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: var(--accent-contrast); border-color: transparent; }
 
     .pill {
-      padding: 7px 12px;
+      padding: 6px 12px;
       border-radius: 999px;
       border: 1px solid var(--border-strong);
       background: var(--panel-2);
@@ -1015,143 +670,35 @@
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
-
-    .pill.active, .pill:hover {
-      border-color: var(--accent);
-      color: var(--text);
-      background: var(--panel-3);
-    }
-
-    .pill.active {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: var(--accent-contrast);
-      border-color: transparent;
-    }
+    .pill.active { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: var(--accent-contrast); border-color: transparent; }
 
     .catalog-group { margin-bottom: 18px; }
-    .catalog-group h3 {
-      margin: 0 0 10px;
-      font-size: 12px;
-      color: var(--accent);
-      text-transform: uppercase;
-      letter-spacing: 0.7px;
-    }
-
-    .catalog-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-      gap: 10px;
-    }
-
+    .catalog-group h3 { margin: 0 0 10px; font-size: 12px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.7px; }
+    .catalog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
     .catalog-item {
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      gap: 5px;
+      gap: 4px;
       text-align: left;
       padding: 12px 14px;
       background: rgba(0, 0, 0, 0.3);
       border: 1px solid var(--border);
       border-radius: 10px;
       cursor: pointer;
-      transition: transform 0.14s ease, border-color 0.16s ease, background 0.16s ease;
     }
-
-    .catalog-item:hover {
-      border-color: var(--accent);
-      background: var(--panel-2);
-      transform: translateY(-1px);
-    }
-
+    .catalog-item:hover { border-color: var(--accent); background: var(--panel-2); }
     .catalog-item strong { font-size: 13px; }
     .catalog-item span { font-size: 12px; color: var(--muted); }
 
-    /* Confirm */
-    .confirm-text {
-      color: var(--muted);
-      font-size: 14px;
-      margin: 0 0 20px;
-      line-height: 1.5;
-    }
-    .confirm-text strong { color: var(--text); }
-    .confirm-actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: 10px;
-    }
-
-    /* Dice Roller */
-    .dice-controls {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: 10px;
-      margin: 14px 0;
-    }
-
-    .dice-field {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .dice-field label {
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .dice-field input, .dice-field select {
-      padding: 8px 10px;
-      border-radius: 8px;
-      border: 1px solid var(--border-strong);
-      background: rgba(0, 0, 0, 0.36);
-      font-size: 14px;
-    }
-
-    .dice-result-box {
-      margin-top: 14px;
-      padding: 14px;
-      border-radius: 12px;
-      border: 1px solid var(--border-strong);
-      background: rgba(0, 0, 0, 0.34);
-    }
-
-    .dice-summary {
-      font-size: 16px;
-      font-weight: 700;
-      margin-bottom: 10px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .dice-alert {
-      font-size: 12px;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
-    }
-
-    .dice-alert.messy {
-      background: rgba(247, 118, 142, 0.2);
-      color: var(--danger);
-      border: 1px solid var(--danger);
-    }
-
-    .dice-alert.bestial {
-      background: rgba(224, 175, 104, 0.2);
-      color: var(--warn);
-      border: 1px solid var(--warn);
-    }
-
-    .dice-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-    }
-
+    .dice-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin: 14px 0; }
+    .dice-field { display: flex; flex-direction: column; gap: 5px; }
+    .dice-field label { font-size: 12px; color: var(--muted); }
+    .dice-field input, .dice-field select { padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border-strong); background: rgba(0, 0, 0, 0.36); font-size: 14px; }
+    .dice-result-box { margin-top: 14px; padding: 14px; border-radius: 12px; border: 1px solid var(--border-strong); background: rgba(0, 0, 0, 0.34); }
+    .dice-summary { font-size: 15px; font-weight: 700; margin-bottom: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .dice-chips { display: flex; flex-wrap: wrap; gap: 7px; }
     .die-chip {
       width: 34px;
       height: 34px;
@@ -1165,120 +712,107 @@
       background: var(--panel-2);
       color: var(--muted);
     }
+    .die-chip.success { border-color: var(--ok); background: rgba(158, 206, 106, 0.2); color: var(--ok); }
+    .die-chip.exploded { border-color: var(--accent); background: rgba(122, 162, 247, 0.22); color: var(--text); }
+    .die-chip.hunger { border-color: rgba(247, 118, 142, 0.65); background: rgba(180, 32, 54, 0.3); color: #ffb3c1; }
+    .die-chip.crit { border-color: var(--warn); background: rgba(224, 175, 104, 0.28); color: var(--warn); }
+    .dice-history { margin-top: 14px; max-height: 160px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
+    .history-item { font-size: 12px; color: var(--muted); padding: 7px 10px; border-radius: 8px; background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border); display: flex; justify-content: space-between; gap: 10px; }
 
-    .die-chip.success {
-      border-color: var(--ok);
-      background: rgba(158, 206, 106, 0.2);
-      color: var(--ok);
+    .rules-block { margin-bottom: 16px; padding: 14px; border-radius: 12px; border: 1px solid var(--border); background: rgba(0, 0, 0, 0.28); }
+    .rules-block h3 { margin: 0 0 8px; font-size: 14px; color: var(--accent); }
+    .rules-block h4 { margin: 10px 0 6px; font-size: 12px; color: var(--accent-2); text-transform: uppercase; letter-spacing: 0.6px; }
+    .rules-block ul { margin: 6px 0 0; padding-left: 18px; font-size: 12px; }
+    .rules-block li { margin-bottom: 4px; }
+    .rules-block p { margin: 6px 0; font-size: 12px; color: var(--muted); }
+    .rules-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+
+    .section-toggle-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-strong);
+      color: var(--muted);
+      border-radius: 7px;
+      padding: 3px 9px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
     }
+    .section.collapsed .section-body { display: none; }
 
-    .die-chip.exploded {
-      border-color: var(--accent);
-      background: rgba(122, 162, 247, 0.22);
-      color: var(--text);
+    .help-tip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 16px;
+      margin-left: 5px;
+      border-radius: 50%;
+      border: 1px solid var(--accent);
+      background: rgba(122, 162, 247, 0.14);
+      color: var(--accent-2);
+      font-size: 10px;
+      font-weight: 800;
+      cursor: help;
+      flex-shrink: 0;
+      vertical-align: middle;
+      transition: transform 0.14s ease, background 0.14s ease, box-shadow 0.14s ease;
+    }
+    .help-tip:hover,
+    .help-tip:focus {
+      outline: none;
+      transform: scale(1.15);
+      background: var(--accent);
+      color: var(--accent-contrast);
       box-shadow: 0 0 10px var(--accent-glow);
     }
 
-    .die-chip.hunger {
-      border-color: rgba(247, 118, 142, 0.65);
-      background: rgba(180, 32, 54, 0.3);
-      color: #ffb3c1;
-    }
-
-    .die-chip.hunger.crit {
-      border-color: #ff4d6d;
-      background: #c9184a;
-      color: #fff;
-      box-shadow: 0 0 12px rgba(255, 77, 109, 0.55);
-    }
-
-    .die-chip.crit {
-      border-color: var(--warn);
-      background: rgba(224, 175, 104, 0.28);
-      color: var(--warn);
-    }
-
-    .dice-history {
-      margin-top: 16px;
-      max-height: 170px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .history-item {
+    #floatingTooltip {
+      position: fixed;
+      z-index: 200;
+      max-width: 310px;
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: #0d1018;
+      border: 1px solid var(--accent);
+      color: var(--text);
       font-size: 12px;
-      color: var(--muted);
-      padding: 7px 10px;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
+      line-height: 1.45;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.14s ease, transform 0.14s ease;
+      white-space: normal;
     }
-
-    /* Reference Table */
-    .ref-table {
-      width: 100%;
-      border-collapse: collapse;
+    #floatingTooltip.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    #floatingTooltip strong {
+      display: block;
+      color: var(--accent-2);
+      margin-bottom: 3px;
       font-size: 12px;
     }
-    .ref-table th, .ref-table td {
-      border: 1px solid var(--border);
-      padding: 7px 9px;
-      text-align: left;
-    }
-    .ref-table th {
-      background: var(--panel-2);
-      color: var(--accent);
-    }
 
-    /* Toast / Notifications */
     .toast {
       position: fixed;
       left: 50%;
       bottom: 24px;
-      transform: translateX(-50%) translateY(20px);
+      transform: translateX(-50%);
       z-index: 80;
-      display: flex;
+      display: none;
       align-items: center;
       gap: 14px;
       padding: 12px 16px;
-      min-width: min(440px, 92vw);
-      max-width: 94vw;
       background: var(--panel-2);
-      backdrop-filter: blur(12px);
       border: 1px solid var(--border-strong);
       border-radius: 12px;
       box-shadow: 0 18px 44px rgba(0, 0, 0, 0.52);
-      opacity: 0;
-      pointer-events: none;
-      overflow: hidden;
-      transition: opacity 0.22s ease, transform 0.22s ease;
     }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-      pointer-events: auto;
-    }
-
-    .toast-body { flex: 1; min-width: 0; font-size: 13px; }
-    .toast-body strong { color: var(--text); }
+    .toast.show { display: flex; }
+    .toast-body { font-size: 13px; }
     .toast-timer { color: var(--muted); font-size: 12px; margin-top: 2px; }
-
-    .toast-progress {
-      position: absolute;
-      left: 0;
-      bottom: 0;
-      height: 3px;
-      width: 100%;
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
-      transform-origin: left center;
-      transition: transform 0.1s linear;
-    }
 
     .notify-toast {
       position: fixed;
@@ -1288,217 +822,37 @@
       padding: 10px 15px;
       border-radius: 10px;
       font-size: 13px;
-      font-weight: 500;
       background: var(--panel-3);
       border: 1px solid var(--border-strong);
-      box-shadow: var(--shadow);
       opacity: 0;
-      transform: translateY(-10px);
       pointer-events: none;
-      transition: all 0.22s ease;
+      transition: opacity 0.2s ease;
     }
-
-    .notify-toast.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
+    .notify-toast.show { opacity: 1; }
     .notify-toast.ok { border-color: rgba(158, 206, 106, 0.55); color: var(--ok); }
     .notify-toast.err { border-color: rgba(247, 118, 142, 0.55); color: var(--danger); }
-
-    @media (max-width: 640px) {
-      .topbar { padding: 10px 12px; }
-      .sheet-card { padding: 14px; }
-      .grid-wide { grid-template-columns: 1fr; }
-      .sheet-identity { flex-direction: column; align-items: flex-start; }
-    }
-
-    @media print {
-      .topbar, .tabs, .sheet-actions, .modal-backdrop, .toast, .notify-toast, .avatar-remove, .pool-reset-btn {
-        display: none !important;
-      }
-      body { background: #fff !important; color: #000 !important; }
-      .container { max-width: 100%; padding: 0; }
-      .sheet-card, .section, .pool-card, .textbox-details, .rating-row {
-        background: #fff !important;
-        color: #000 !important;
-        border-color: #999 !important;
-        box-shadow: none !important;
-        backdrop-filter: none !important;
-      }
-      .dot.filled, .box.on { background: #222 !important; color: #fff !important; border-color: #222 !important; }
-      .textbox-details { break-inside: avoid; }
-    }
-
-    /* Help Tooltip (?) */
-    .help-tip {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 16px;
-      height: 16px;
-      margin-left: 5px;
-      border-radius: 50%;
-      border: 1px solid var(--accent);
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--accent-2);
-      font-size: 10px;
-      font-weight: 800;
-      line-height: 1;
-      cursor: help;
-      vertical-align: middle;
-      flex-shrink: 0;
-      transition: all 0.15s ease;
-    }
-    .help-tip:hover, .help-tip:focus {
-      border-color: var(--accent);
-      background: var(--accent);
-      color: var(--accent-contrast);
-      outline: none;
-    }
-    .help-tip::after {
-      content: attr(data-tip);
-      position: absolute;
-      left: 50%;
-      bottom: calc(100% + 8px);
-      transform: translateX(-50%) translateY(4px);
-      width: max-content;
-      max-width: 260px;
-      padding: 8px 10px;
-      border-radius: 8px;
-      background: #0d111a;
-      color: #eef1f7;
-      border: 1px solid var(--accent);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65);
-      font-size: 11px;
-      font-weight: 500;
-      line-height: 1.38;
-      text-transform: none;
-      letter-spacing: 0;
-      white-space: normal;
-      z-index: 120;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.16s ease, transform 0.16s ease;
-    }
-    .help-tip:hover::after, .help-tip:focus::after {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-    .field label {
-      display: inline-flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 2px;
-    }
-    .rating-label-wrap {
-      display: inline-flex;
-      align-items: center;
-      min-width: 0;
-      flex: 1;
-      gap: 2px;
-    }
-    /* Reference Rules Sheet */
-    .rules-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 14px;
-    }
-    .rules-block {
-      margin-bottom: 16px;
-      padding: 14px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: rgba(0, 0, 0, 0.28);
-    }
-    .rules-block h3 {
-      margin: 0 0 10px;
-      font-size: 14px;
-      color: var(--accent);
-    }
-    .rules-block h4 {
-      margin: 12px 0 6px;
-      font-size: 12px;
-      color: var(--accent-2);
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-    }
-    .rules-block ul {
-      margin: 6px 0 0;
-      padding-left: 18px;
-      font-size: 12px;
-      color: var(--text);
-    }
-    .rules-block li { margin-bottom: 4px; }
-    .rules-block p { margin: 6px 0; font-size: 12px; color: var(--muted); }
-    .rules-note {
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 8px;
-      line-height: 1.4;
-    }
-    .rules-grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 12px;
-    }
-
-
-    .section-toggle-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border-strong);
-      color: var(--muted);
-      border-radius: 7px;
-      padding: 3px 9px;
-      font-size: 11px;
-      font-weight: 600;
-      text-transform: none;
-      letter-spacing: 0;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .section-toggle-btn:hover {
-      border-color: var(--accent);
-      color: var(--text);
-      background: var(--panel-2);
-    }
-    .section.collapsed .section-body {
-      display: none;
-    }
-    .section.collapsed {
-      padding-bottom: 14px;
-    }
-    .section.collapsed .section-title {
-      margin-bottom: 0;
-    }
-
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="brand-group">
       <div class="brand">
-        <span class="brand-badge">C</span>
-        <span>Чарники CofD &amp; WoD</span>
+        <span class="brand-badge">A</span>
+        <span>Чарники Alienate</span>
       </div>
       <span id="saveIndicator" class="save-indicator">Сохранено</span>
     </div>
     <div class="toolbar">
       <select id="themeSelect" class="theme-select" title="Цветовая тема">
-        <option value="midnight">Midnight (CofD)</option>
-        <option value="crimson">Crimson (Vampire)</option>
-        <option value="emerald">Emerald (Werewolf)</option>
-        <option value="gold">Gold (Mummy)</option>
-        <option value="violet">Violet (Mage)</option>
+        <option value="midnight">Midnight (Alienate)</option>
+        <option value="crimson">Crimson (Вампиры)</option>
+        <option value="emerald">Emerald (Гару / Ченджлинги)</option>
+        <option value="gold">Gold (Бестии / Охотники)</option>
+        <option value="violet">Violet (Тёмная Мать / Сны)</option>
       </select>
       <button class="btn" id="btnDice" type="button">🎲 Дайсы d10</button>
       <button class="btn btn-primary" id="btnAddSheet" type="button">+ Выбрать расу</button>
-      <button class="btn" id="btnWeapons" type="button">📖 Правила и таблицы</button>
+      <button class="btn" id="btnWeapons" type="button">📖 Правила Alienate</button>
       <button class="btn" id="btnExport" type="button">Экспорт</button>
       <button class="btn" id="btnImport" type="button">Импорт</button>
       <input type="file" id="importInput" accept=".json,application/json" hidden>
@@ -1507,8 +861,8 @@
 
   <main class="container">
     <div id="emptyState" class="empty-hero">
-      <h1>Выберите расу персонажа</h1>
-      <p>Нажмите на нужную расу — конструктор автоматически создаст полный комплект необходимых листов и подберёт подходящую тему. Всё сохраняется в браузере.</p>
+      <h1>Конструктор персонажей — Alienate</h1>
+      <p>Выберите расу или фракцию мира <strong>Alienate</strong>: 4 на 1, 3 по 3, 4 по 2, 1 по 1; раскладки навыков; 7 очков преимуществ и 2 недостатка; расовые трекеры и блоки из ваших файлов.</p>
       <div id="heroRaceGrid" class="race-grid"></div>
     </div>
 
@@ -1518,32 +872,31 @@
     </div>
   </main>
 
-  <!-- Catalog Modal -->
   <div id="pickerModal" class="modal-backdrop">
     <div class="modal">
       <div class="modal-head">
-        <h2>Добавить персонажа или лист</h2>
+        <h2>Добавить персонажа или лист Alienate</h2>
         <button class="btn btn-sm" id="btnClosePicker" type="button">Закрыть</button>
       </div>
-
       <div class="picker-mode-tabs">
         <button class="picker-mode-tab active" type="button" data-picker-mode="races">По расе (комплект листов)</button>
         <button class="picker-mode-tab" type="button" data-picker-mode="sheets">Отдельные листы</button>
       </div>
-
-      <div class="catalog-controls">
-        <input type="text" id="catalogSearch" class="search-input" placeholder="Поиск по названию или описанию...">
+      <div class="catalog-controls" style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+        <input type="text" id="catalogSearch" class="search-input" placeholder="Поиск по расе, клану, семье, механике...">
         <div class="filter-pills" id="catalogFilters">
           <button class="pill active" type="button" data-filter="all">Все</button>
-          <button class="pill" type="button" data-filter="Chronicles of Darkness 2e">CofD 2e</button>
-          <button class="pill" type="button" data-filter="World of Darkness">WoD</button>
+          <button class="pill" type="button" data-filter="Alienate — База и люди">Люди / База</button>
+          <button class="pill" type="button" data-filter="Alienate — Вампиры">Вампиры</button>
+          <button class="pill" type="button" data-filter="Alienate — Оборотни (Гару)">Гару</button>
+          <button class="pill" type="button" data-filter="Alienate — Ченджлинги">Ченджлинги</button>
+          <button class="pill" type="button" data-filter="Alienate — Бестии">Бестии</button>
         </div>
       </div>
       <div id="catalogContainer"></div>
     </div>
   </div>
 
-  <!-- Dice Roller Modal -->
   <div id="diceModal" class="modal-backdrop">
     <div class="modal modal-md">
       <div class="modal-head">
@@ -1551,10 +904,9 @@
         <button class="btn btn-sm" id="btnCloseDice" type="button">Закрыть</button>
       </div>
       <div class="filter-pills" id="diceModePills">
-        <button class="pill active" type="button" data-mode="cofd">CofD 2e</button>
-        <button class="pill" type="button" data-mode="wod5">WoD 5e</button>
+        <button class="pill active" type="button" data-mode="cofd">Пул d10 (успех 8+ / взрывы)</button>
+        <button class="pill" type="button" data-mode="wod5">Голод / Ярость (успех 6+ / криты)</button>
       </div>
-
       <div id="diceControlsCofD" class="dice-controls">
         <div class="dice-field">
           <label for="cofdPool">Пул кубиков</label>
@@ -1570,7 +922,6 @@
           </select>
         </div>
       </div>
-
       <div id="diceControlsWoD5" class="dice-controls" hidden>
         <div class="dice-field">
           <label for="wodPool">Общий пул</label>
@@ -1581,336 +932,127 @@
           <input id="wodHunger" type="number" min="0" max="10" value="2">
         </div>
       </div>
-
       <button class="btn btn-primary" id="btnRollDice" type="button" style="width:100%;">Бросить d10</button>
-
       <div id="diceResultBox" class="dice-result-box" hidden>
         <div id="diceSummary" class="dice-summary"></div>
         <div id="diceChips" class="dice-chips"></div>
       </div>
-
       <div id="diceHistory" class="dice-history"></div>
     </div>
   </div>
 
-  <!-- Confirm Delete Modal -->
   <div id="confirmDeleteModal" class="modal-backdrop">
     <div class="modal modal-sm">
-      <div class="modal-head">
-        <h2>Удалить лист?</h2>
-      </div>
-      <p class="confirm-text">
-        Вы действительно хотите удалить лист <strong id="confirmDeleteName"></strong>?
-        После удаления его можно будет восстановить в течение 10 секунд.
+      <div class="modal-head"><h2>Удалить лист?</h2></div>
+      <p style="color:var(--muted);font-size:14px;margin:0 0 20px;">
+        Удалить лист <strong id="confirmDeleteName" style="color:var(--text);"></strong>? Его можно восстановить в течение 10 секунд.
       </p>
-      <div class="confirm-actions">
+      <div style="display:flex;justify-content:flex-end;gap:10px;">
         <button class="btn" id="btnCancelDelete" type="button">Отмена</button>
         <button class="btn btn-danger-solid" id="btnConfirmDelete" type="button">Да, удалить</button>
       </div>
     </div>
   </div>
 
-  <!-- Rules & Charts Reference Modal -->
   <div id="weaponsModal" class="modal-backdrop">
-    <div class="modal" style="width:min(1060px, 100%);">
+    <div class="modal">
       <div class="modal-head">
-        <h2>📖 Справочник правил и таблиц (CofD 2e &amp; WoD)</h2>
+        <h2>📖 Справочник правил Alienate</h2>
         <button class="btn btn-sm" id="btnCloseWeapons" type="button">Закрыть</button>
       </div>
-
       <div class="rules-tabs" id="rulesTabs">
-        <button class="pill active" type="button" data-rules-tab="combat">Бой (Combat Summary)</button>
-        <button class="pill" type="button" data-rules-tab="ranged">Оружие (Дальний бой)</button>
-        <button class="pill" type="button" data-rules-tab="melee">Оружие (Ближний бой)</button>
-        <button class="pill" type="button" data-rules-tab="env">Среда, Пустоши, Электричество</button>
-        <button class="pill" type="button" data-rules-tab="classic">WoD Classic (Броня и оружие)</button>
+        <button class="pill active" type="button" data-rules-tab="creation">Создание и трекеры</button>
+        <button class="pill" type="button" data-rules-tab="vamp">Вампиры</button>
+        <button class="pill" type="button" data-rules-tab="were">Гару (Оборотни)</button>
+        <button class="pill" type="button" data-rules-tab="fairy">Ченджлинги</button>
+        <button class="pill" type="button" data-rules-tab="beg">Бестии</button>
       </div>
 
-      <!-- TAB: COMBAT -->
-      <div class="rules-panel" data-rules-panel="combat">
+      <div class="rules-panel" data-rules-panel="creation">
         <div class="rules-block">
-          <h3>Сводка боя (Combat Summary Chart — CofD 2e)</h3>
-          <h4>Стадия 1: Намерение (Intent)</h4>
+          <h3>Общий порядок создания персонажа (text.txt)</h3>
           <ul>
-            <li>Игроки и Рассказчик описывают, чего персонажи хотят добиться в бою.</li>
-            <li>Решается, могут ли персонажи сдаться и получить состояние «Повержен» (Beaten Down).</li>
+            <li><strong>Атрибуты:</strong> 1 атрибут на 4, 3 атрибута на 3, 4 на 2 и 1 на 1 (максимум 5).</li>
+            <li><strong>Раскладки навыков:</strong> <em>Jack of All Trades</em> (1 в 3, 8 в 2, 10 в 1), <em>Balanced</em> (3 в 3, 5 в 2, 7 в 1), <em>Специалист</em> (1 в 4, 3 в 3, 3 в 2, 3 в 1) + бесплатные точки в академические/ремесленные/творческие/научные навыки и +1 в любой навык.</li>
+            <li><strong>Преимущества и Недостатки:</strong> 7 очков Преимуществ и 2 очка Недостатков (для агентов — 9 и 4). Обмен: 1 Недостаток = 1 Преимущество (без взаимоисключающих пар и без минмакса).</li>
+            <li><strong>Убеждения и привязанности:</strong> по 1–3 Убеждения и Привязанности.</li>
           </ul>
-          <h4>Стадия 2: Инициатива (Initiative)</h4>
+          <h4>Трекеры (text.txt)</h4>
           <ul>
-            <li><strong>Засада / внезапная атака:</strong> защищающийся бросает <em>Смекалка + Самообладание</em> против <em>Ловкость + Скрытность</em> атакующего. При провале не действует в первом ходу и не применяет Защиту.</li>
-            <li><strong>Инициатива:</strong> результат 1 кубика d10 + <em>Ловкость + Самообладание</em> + модификатор инициативы готового оружия.</li>
+            <li><strong>Здоровье:</strong> Выносливость + 3.</li>
+            <li><strong>Сила воли:</strong> Самообладание + Решимость.</li>
+            <li><strong>Психика:</strong> Сила воли + Выносливость (у людей восстанавливается через Связь, а также при поддержке партнёра/питомца).</li>
           </ul>
-          <h4>Стадия 3: Атака (Attack)</h4>
+        </div>
+      </div>
+
+      <div class="rules-panel" data-rules-panel="vamp" hidden>
+        <div class="rules-block">
+          <h3>Вампиры (text.txt)</h3>
           <ul>
-            <li><strong>Рукопашный бой (Unarmed):</strong> Сила + Драка − Защита цели.</li>
-            <li><strong>Ближний бой (Melee):</strong> Сила + Холодное оружие − Защита цели.</li>
-            <li><strong>Дальний бой (Ranged):</strong> Ловкость + Стрельба.</li>
-            <li><strong>Метательное оружие (Thrown):</strong> Ловкость + Атлетика − Защита цели.</li>
+            <li><strong>Создание:</strong> Клан + Тип хищника, обстоятельства Становления, Дисциплины (1 и 2 уровни), фракция (Кармилла, Анархи и др.).</li>
+            <li><strong>Механики:</strong> Голод, Пробуждение крови, Типы хищника, тонкокровные / слабосливные и Алхимия слабосливных, Кровавое колдовство, Мемориам.</li>
           </ul>
-          <p>Обычно Защита вычитается из пула атаки. При выборе <strong>Уклонения (Dodge)</strong> защищающийся бросает удвоенную Защиту против каждой атаки: каждый успех снимает 1 успех атакующего. Если успехов не осталось — атака не проходит. К оставшимся успехам прибавляется модификатор урона оружия. Всё оружие наносит <strong>летальный (lethal)</strong> урон.</p>
-          <h4>Стадия 4: Описание (Description)</h4>
-          <p>Рассказчик описывает атаку и полученные раны в художественной форме.</p>
-        </div>
-
-        <div class="rules-block">
-          <h3>Возможные модификаторы (Possible Modifiers)</h3>
-          <div class="rules-grid-2">
-            <ul>
-              <li><strong>Прицеливание (Aiming):</strong> +1 за ход (макс. +3).</li>
-              <li><strong>Яростная атака (All-Out Attack):</strong> +2 к атаке (Драка или Холодное оружие), но потеря Защиты.</li>
-              <li><strong>Бронебойность (Armor Piercing):</strong> игнорирует броню цели в пределах рейтинга предмета.</li>
-              <li><strong>Длинная очередь (Autofire Long Burst):</strong> ~20 пуль, лимит целей определяет Рассказчик. +3 к каждому броску; −1 за каждую цель после первой.</li>
-              <li><strong>Средняя очередь (Autofire Medium Burst):</strong> ~10 пуль по 1–3 целям, +2 к каждому броску; −1 за каждую цель после первой.</li>
-              <li><strong>Короткая очередь (Autofire Short Burst):</strong> 3 пули по одной цели, +1 к броску.</li>
-              <li><strong>Рывок (Charge):</strong> перемещение на удвоенную Скорость и атака (Драка/Холодное) в одно действие; потеря Защиты.</li>
-              <li><strong>Укрытие от взгляда (Concealment):</strong> лёгкое −1; частичное −2; существенное −3; полное — см. Cover.</li>
-              <li><strong>Укрытие (Cover):</strong> Прочность вычитается из урона; если Прочность &gt; модификатора оружия — атака неэффективна.</li>
-              <li><strong>Уклонение (Dodge):</strong> удвоенная Защита как пул кубиков, каждый успех снимает 1 успех атаки.</li>
-              <li><strong>Достать оружие (Drawing a Weapon):</strong> мгновенное действие (без достоинства) и может лишить Защиты.</li>
-            </ul>
-            <ul>
-              <li><strong>Стрельба из укрытия (Firing from Concealment):</strong> собственное укрытие (−1, −2, −3) снижается на 1 как штраф ответного огня (0, −1, −2).</li>
-              <li><strong>Атака неосновной рукой (Offhand):</strong> −2 к броску атаки.</li>
-              <li><strong>Лежачая цель (Prone Target):</strong> −2 в дальнем бою; +2 в ближнем бою.</li>
-              <li><strong>Сдерживаемый удар (Pulling Blow):</strong> цель получает +1 Защиты; урон не выше выбранного максимума.</li>
-              <li><strong>Дистанция (Range):</strong> −2 на средней, −4 на дальней (в таблице оружия CofD 2e: −1 на средней, −2 на дальней — сверяйтесь с вашей редакцией).</li>
-              <li><strong>Стрельба в свалку (Close Combat):</strong> −2 за каждого избегаемого бойца (не для автоогня); −4 в захвате.</li>
-              <li><strong>Прицельный выстрел (Specified Target):</strong> торс −1, нога/рука −2, голова −3 (оглушение при уроне ≥ Размера), сердце −3 (пронзает при уроне ≥ 5), кисть −4 (Arm Wrack), глаз −5 (ослепление).</li>
-              <li><strong>Застигнутая врасплох / обездвиженная цель:</strong> Защита не применяется.</li>
-              <li><strong>Касание цели (Touching):</strong> Ловкость + Драка или Ловкость + Холодное оружие; Защита применяется.</li>
-              <li><strong>Сила воли (Willpower):</strong> +3 кубика к броску или +2 к черте сопротивления (Выносливость, Решительность, Самообладание).</li>
-            </ul>
-          </div>
-          <h4>Добивающий удар (Killing Blow) и Броня</h4>
-          <p><strong>Killing Blow:</strong> урон равен полному пулу кубиков + модификатор оружия (без учёта брони цели). Является точкой перелома (breaking point).<br>
-          <strong>Броня (Rating):</strong> число до слэша — обычная броня, после слэша — баллистическая. Если Сила ниже требуемой для брони — −1 к пулам Драки и Холодного оружия.</p>
         </div>
       </div>
 
-      <!-- TAB: RANGED -->
-      <div class="rules-panel" data-rules-panel="ranged" hidden>
+      <div class="rules-panel" data-rules-panel="were" hidden>
         <div class="rules-block">
-          <h3>Таблица дальнобойного оружия (CofD 2e / Ranged Weapons Chart)</h3>
-          <div style="overflow-x:auto;">
-            <table class="ref-table">
-              <thead>
-                <tr><th>Тип</th><th>Урон</th><th>Дистанция (ярды/м)</th><th>Магазин</th><th>Инициатива</th><th>Сила</th><th>Размер</th><th>Доступность</th><th>Пример</th></tr>
-              </thead>
-              <tbody>
-                <tr><td>Револьвер лёгкий</td><td>1</td><td>20/40/80</td><td>6</td><td>0</td><td>2</td><td>1</td><td>••</td><td>SW M640 (.38 Special)</td></tr>
-                <tr><td>Револьвер тяжёлый</td><td>2</td><td>35/70/140</td><td>6</td><td>-2</td><td>3</td><td>1</td><td>••</td><td>SW M29 (.44 Magnum)</td></tr>
-                <tr><td>Пистолет лёгкий</td><td>1</td><td>20/40/80</td><td>17+1</td><td>0</td><td>2</td><td>1</td><td>•••</td><td>Glock 17 (9mm)</td></tr>
-                <tr><td>Пистолет тяжёлый</td><td>2</td><td>30/60/120</td><td>7+1</td><td>-2</td><td>3</td><td>1</td><td>•••</td><td>Colt M1911A1 (.45 ACP)</td></tr>
-                <tr><td>ПП малый*</td><td>1</td><td>25/50/100</td><td>30+1</td><td>-2</td><td>2</td><td>1</td><td>•••</td><td>Ingram Mac-10 (9mm)</td></tr>
-                <tr><td>ПП большой*</td><td>2</td><td>50/100/200</td><td>30+1</td><td>-3</td><td>3</td><td>2</td><td>•••</td><td>HK MP-5 (9mm)</td></tr>
-                <tr><td>Винтовка</td><td>4</td><td>200/400/800</td><td>5+1</td><td>-5</td><td>2</td><td>3</td><td>••</td><td>Remington M-700 (30.06)</td></tr>
-                <tr><td>Штурмовая винтовка*</td><td>3</td><td>150/300/600</td><td>42+1</td><td>-3</td><td>3</td><td>3</td><td>•••</td><td>Steyr-AUG (5.56mm)</td></tr>
-                <tr><td>Дробовик**</td><td>3</td><td>20/40/80</td><td>5+1</td><td>-4</td><td>3</td><td>2</td><td>••</td><td>Remington M870 (12-gauge)</td></tr>
-                <tr><td>Арбалет***</td><td>2</td><td>40/80/160</td><td>1</td><td>-5</td><td>3</td><td>3</td><td>•••</td><td>—</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="rules-note">
-            <strong>Урон:</strong> бонусные успехи к успешной атаке (летальный урон против смертных).<br>
-            <strong>Дистанция:</strong> короткая / средняя (−1) / дальняя (−2). <strong>Магазин:</strong> «+1» означает патрон в патроннике.<br>
-            <strong>Сила:</strong> при Силе ниже указанной — штраф −1 к атаке. <strong>Размер:</strong> 1 — одной рукой; 2 — двумя руками (можно спрятать под плащом); 3 — двумя руками (нельзя спрятать).<br>
-            * Автоматический огонь (короткие, средние и длинные очереди). ** Свойство 9-again. *** 3 хода на перезарядку; кол в сердце (−3 к атаке, минимум 5 урона за одну атаку).
-          </p>
+          <h3>Оборотни / Гару (Were.txt)</h3>
+          <ul>
+            <li><strong>Создание:</strong> Ауспиция + Племя, Кэрн, Духовный пакт, Талисман, фракция (Литания, Анархи и др.).</li>
+            <li><strong>Механики:</strong> Ярость, формы (Хомид, Глабро, Кринос, Хиспо, Люпус), Безумие, Харано / Хауглоск, Реноме / Чагрин, Делириум, Дары и Ритуалы.</li>
+          </ul>
         </div>
       </div>
 
-      <!-- TAB: MELEE -->
-      <div class="rules-panel" data-rules-panel="melee" hidden>
+      <div class="rules-panel" data-rules-panel="fairy" hidden>
         <div class="rules-block">
-          <h3>Таблица оружия ближнего боя (Melee Weapons Chart)</h3>
-          <div style="overflow-x:auto;">
-            <table class="ref-table">
-              <thead>
-                <tr><th>Тип</th><th>Урон</th><th>Инициатива</th><th>Сила</th><th>Размер</th><th>Доступность</th><th>Особое (Special)</th></tr>
-              </thead>
-              <tbody>
-                <tr><td>Дубинка (Sap)</td><td>0</td><td>-1</td><td>1</td><td>1</td><td>•</td><td>Stun (оглушение)</td></tr>
-                <tr><td>Кастет (Brass Knuckles)</td><td>0</td><td>0</td><td>1</td><td>1</td><td>•</td><td>Использует Драку (Brawl)</td></tr>
-                <tr><td>Палка / жезл (Baton)</td><td>1</td><td>-1</td><td>2</td><td>2</td><td>n/a</td><td>—</td></tr>
-                <tr><td>Ломик (Crowbar)</td><td>2</td><td>-2</td><td>2</td><td>2</td><td>•</td><td>—</td></tr>
-                <tr><td>Монтировка (Tire Iron)</td><td>1</td><td>-3</td><td>2</td><td>2</td><td>••</td><td>+1 Защита</td></tr>
-                <tr><td>Цепь (Chain)</td><td>1</td><td>-3</td><td>2</td><td>2</td><td>•</td><td>Grapple (захват)</td></tr>
-                <tr><td>Щит малый (Shield, small)</td><td>0</td><td>-2</td><td>2</td><td>2</td><td>••</td><td>Concealed (укрытие)</td></tr>
-                <tr><td>Щит большой (Shield, large)</td><td>2</td><td>-4</td><td>3</td><td>3</td><td>••</td><td>Concealed (укрытие)</td></tr>
-                <tr><td>Нож (Knife)</td><td>0</td><td>-1</td><td>1</td><td>1</td><td>•</td><td>—</td></tr>
-                <tr><td>Рапира (Rapier)</td><td>1</td><td>-2</td><td>1</td><td>2</td><td>••</td><td>Armor piercing 1</td></tr>
-                <tr><td>Мачете (Machete)</td><td>2</td><td>-2</td><td>2</td><td>2</td><td>••</td><td>—</td></tr>
-                <tr><td>Топорик (Hatchet)</td><td>1</td><td>-2</td><td>1</td><td>1</td><td>•</td><td>—</td></tr>
-                <tr><td>Пожарный топор (Fire Axe)</td><td>3</td><td>-4</td><td>3</td><td>3</td><td>••</td><td>9-again, двуручное</td></tr>
-                <tr><td>Бензопила (Chainsaw)</td><td>5</td><td>-6</td><td>4</td><td>3</td><td>•••</td><td>9-again, двуручное</td></tr>
-                <tr><td>Кол (Stake)*</td><td>0</td><td>-4</td><td>1</td><td>1</td><td>n/a</td><td>Цель — сердце (−3, мин. 5 урона)</td></tr>
-                <tr><td>Копьё (Spear)**</td><td>2</td><td>-2</td><td>2</td><td>4</td><td>•</td><td>+1 Защита, двуручное</td></tr>
-                <tr><td>Электрошокер (Stun gun)</td><td>1</td><td>-1</td><td>1</td><td>1</td><td>•</td><td>Stun; бонус успехов не добавляется к урону</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="rules-note">
-            <strong>Concealed:</strong> щит (если им не атакуют) добавляет свой Размер к Защите и служит модификатором укрытия против дальних атак.<br>
-            <strong>Grapple:</strong> бонус цепи добавляется к пулу в захвате. <strong>Stun:</strong> уполовинивает Размер цели при ударе в голову для оглушения.<br>
-            <strong>Двуручное:</strong> можно держать одной рукой, но требование к Силе повышается на 1.<br>
-            <strong>Подручное оружие (Improvised):</strong> урон = (Прочность − 1), штраф инициативы и требование Силы = Размеру, −1 к пулу атаки.
-          </p>
+          <h3>Ченджлинги (Fairy_Femboys.txt)</h3>
+          <ul>
+            <li><strong>Создание:</strong> Сияние (Seeming), Кит (Kith), Двор, Договоры, Вирд, Игла и Нить, Маска и Мьен.</li>
+            <li><strong>Механики:</strong> Ясность, Гламур, Обеты, Портлинг, Бедлам.</li>
+          </ul>
         </div>
       </div>
 
-      <!-- TAB: ENVIRONMENT / WASTELAND / ELECTRICITY -->
-      <div class="rules-panel" data-rules-panel="env" hidden>
-        <div class="rules-grid-2">
-          <div class="rules-block">
-            <h3>Уровни окружающей среды (Environment Levels)</h3>
-            <table class="ref-table">
-              <thead><tr><th>Уровень</th><th>Примеры условий</th></tr></thead>
-              <tbody>
-                <tr><td>1</td><td>Безопасная среда</td></tr>
-                <tr><td>2</td><td>Лёгкий снег, сильные бури; слишком холодно для безопасного сна; нехватка воздуха; палящее солнце (ожоги 1-й степени)</td></tr>
-                <tr><td>3</td><td>Сильный снег; боль от холода и риск переохлаждения; солнце быстро вызывает ожоги 1–2 ст.; слабая радиация</td></tr>
-                <tr><td>4</td><td>Пустыня; жар быстро вызывает ожоги 2-й степени; умеренная радиация</td></tr>
-                <tr><td>5</td><td>Песчаная буря, сильный ураган, торнадо, цунами</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="rules-block">
-            <h3>Урон электричеством (Electricity Damage)</h3>
-            <table class="ref-table">
-              <thead><tr><th>Источник</th><th>Урон</th></tr></thead>
-              <tbody>
-                <tr><td>Незначительный (Minor)</td><td>розетка — 4 (B)</td></tr>
-                <tr><td>Значительный (Major)</td><td>защитный забор — 6 (B)</td></tr>
-                <tr><td>Тяжёлый (Severe)</td><td>распред. щиток — 8 (B)</td></tr>
-                <tr><td>Смертельный (Fatal)</td><td>магистраль / контактный рельс — 10 (B)</td></tr>
-              </tbody>
-            </table>
-            <p class="rules-note">Обычная броня не защищает от поражения электрическим током.</p>
-          </div>
-        </div>
-
+      <div class="rules-panel" data-rules-panel="beg" hidden>
         <div class="rules-block">
-          <h3>Категории Пустошей (Wasteland Categories — Promethean 2e)</h3>
-          <div style="overflow-x:auto;">
-            <table class="ref-table">
-              <thead>
-                <tr><th>Категория</th><th>Название</th><th>Эфф. Азот</th><th>Затухание (Fade)</th><th>Мучение</th><th>Среда</th><th>Эффекты</th></tr>
-              </thead>
-              <tbody>
-                <tr><td>1</td><td>Затронутая (Touched)</td><td>1</td><td>Азот создателя (дни)</td><td>-1</td><td>0</td><td>-1 Прочность</td></tr>
-                <tr><td>2</td><td>Осквернённая (Tainted)</td><td>2</td><td>Азот × 2 (дни)</td><td>-2</td><td>Уровень 1</td><td>-1 Структура, -1 Прочность</td></tr>
-                <tr><td>3</td><td>Поражённая (Blighted)</td><td>3</td><td>Азот × 2 (дни)</td><td>-3</td><td>Уровень 2</td><td>-1 Структура, -2 Прочность</td></tr>
-                <tr><td>4</td><td>Пустошь (Wasteland)</td><td>4</td><td>Азот создателя (недели)</td><td>-4</td><td>Уровень 3</td><td>-2 Структура, -3 Прочность</td></tr>
-                <tr><td>5</td><td>Огненная буря (Firestorm)</td><td>5</td><td>Особо</td><td>-5</td><td>Особо (Firestorm)</td><td>—</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <!-- TAB: CLASSIC WOD -->
-      <div class="rules-panel" data-rules-panel="classic" hidden>
-        <div class="rules-grid-2">
-          <div class="rules-block">
-            <h3>Ближний бой (WoD Classic)</h3>
-            <table class="ref-table">
-              <thead><tr><th>Оружие</th><th>Урон</th><th>Скрытность</th></tr></thead>
-              <tbody>
-                <tr><td>Дубинка (Sap)†</td><td>Сила +1</td><td>P (карман)</td></tr>
-                <tr><td>Палка (Club)†</td><td>Сила +2</td><td>T (плащ)</td></tr>
-                <tr><td>Нож (Knife)</td><td>Сила +1</td><td>J (куртка)</td></tr>
-                <tr><td>Меч (Sword)</td><td>Сила +2</td><td>T (плащ)</td></tr>
-                <tr><td>Малый топор (Small Ax)</td><td>Сила +2</td><td>T (плащ)</td></tr>
-                <tr><td>Большой топор (Large Ax)</td><td>Сила +3</td><td>N (нельзя)</td></tr>
-                <tr><td>Кол (Stake)*</td><td>Сила +1</td><td>T (плащ)</td></tr>
-              </tbody>
-            </table>
-            <p class="rules-note">† Тупое оружие наносит ударный (bashing) урон, если не целиться в голову. * Кол должен целиться в сердце (сложность 9).</p>
-          </div>
-
-          <div class="rules-block">
-            <h3>Броня (WoD Classic Armor Chart)</h3>
-            <table class="ref-table">
-              <thead><tr><th>Класс</th><th>Рейтинг</th><th>Штраф</th></tr></thead>
-              <tbody>
-                <tr><td>Класс 1 (усиленная одежда)</td><td>1</td><td>0</td></tr>
-                <tr><td>Класс 2 (бронефутболка)</td><td>2</td><td>1</td></tr>
-                <tr><td>Класс 3 (кевларовый жилет)</td><td>3</td><td>1</td></tr>
-                <tr><td>Класс 4 (противоосколочный жилет)</td><td>4</td><td>2</td></tr>
-                <tr><td>Класс 5 (полная спецзащита)</td><td>5</td><td>3</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="rules-block">
-          <h3>Дальний бой (WoD Classic Ranged Weapons)</h3>
-          <div style="overflow-x:auto;">
-            <table class="ref-table">
-              <thead><tr><th>Тип</th><th>Урон</th><th>Дистанция</th><th>Скорострельн.</th><th>Магазин</th><th>Скрытность</th><th>Пример</th></tr></thead>
-              <tbody>
-                <tr><td>Револьвер лёгкий</td><td>4</td><td>12</td><td>3</td><td>6</td><td>P</td><td>SW M640 (.38 Special)</td></tr>
-                <tr><td>Револьвер тяжёлый</td><td>6</td><td>35</td><td>2</td><td>6</td><td>J</td><td>Colt Anaconda (.44 Magnum)</td></tr>
-                <tr><td>Пистолет лёгкий</td><td>4</td><td>20</td><td>4</td><td>17+1</td><td>P</td><td>Glock 17 (9mm)</td></tr>
-                <tr><td>Пистолет тяжёлый</td><td>5</td><td>30</td><td>3</td><td>7+1</td><td>J</td><td>Sig P220 (.45 ACP)</td></tr>
-                <tr><td>Винтовка</td><td>8</td><td>200</td><td>1</td><td>5+1</td><td>N</td><td>Remington M-700 (30.06)</td></tr>
-                <tr><td>ПП малый*</td><td>4</td><td>25</td><td>3</td><td>30+1</td><td>J</td><td>Ingram Mac-10 (9mm)</td></tr>
-                <tr><td>ПП большой*</td><td>4</td><td>50</td><td>3</td><td>30+1</td><td>T</td><td>HK MP-5 (9mm)</td></tr>
-                <tr><td>Штурмовая винтовка*</td><td>7</td><td>150</td><td>3</td><td>42+1</td><td>N</td><td>Steyr-AUG (5.56mm)</td></tr>
-                <tr><td>Дробовик</td><td>8</td><td>20</td><td>1</td><td>5+1</td><td>T</td><td>Ithaca M-37 (12-Gauge)</td></tr>
-                <tr><td>Дробовик полуавтом.</td><td>8</td><td>20</td><td>3</td><td>8+1</td><td>T</td><td>Franchi-Law 12 (12-Gauge)</td></tr>
-                <tr><td>Арбалет**</td><td>5</td><td>20</td><td>1</td><td>1</td><td>T</td><td>—</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="rules-note">
-            <strong>Скрытность:</strong> P — карман; J — куртка; T — плащ; N — нельзя спрятать. * Очереди по 3 пули, полный автомат и подавление. ** 5 ходов на перезарядку.
-          </p>
+          <h3>Бестии / Порождённые (Begging_You.txt)</h3>
+          <ul>
+            <li><strong>Создание:</strong> Семья (Анаким, Эшмаки, Макара, Намтары, Угаллу), ситуация Легенда и Жизнь (Л&amp;Ж), Голод / Сытость, Логово и его Черты, Атавизмы, Кошмары.</li>
+            <li><strong>Логика мира:</strong> «Дети» Тёмной Матери (Тиамат, Лита, Эхидна и др.); питаются страхом; главные антагонисты — Герои.</li>
+          </ul>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Undo Toast -->
-  <div id="undoToast" class="toast" role="status" aria-live="polite">
+  <div id="undoToast" class="toast" role="status">
     <div class="toast-body">
       <div>Лист <strong id="undoSheetName"></strong> удалён.</div>
-      <div class="toast-timer">Восстановление доступно ещё <span id="undoCountdown">10</span> сек.</div>
+      <div class="toast-timer">Восстановление: <span id="undoCountdown">10</span> сек.</div>
     </div>
     <button class="btn btn-primary btn-sm" id="btnUndoDelete" type="button">Восстановить</button>
-    <div id="undoProgress" class="toast-progress"></div>
   </div>
 
-  <!-- General Notification Toast -->
-  <div id="notifyToast" class="notify-toast" role="status" aria-live="polite"></div>
+  <div id="notifyToast" class="notify-toast" role="status"></div>
 
   <script>
-    const STORAGE_KEY = "cofd_wod_multi_sheets_v1";
-    const THEME_KEY = "cofd_wod_theme_v1";
+    const STORAGE_KEY = "alienate_sheets_v1";
+    const THEME_KEY = "alienate_theme_v1";
     const UNDO_DURATION_MS = 10000;
 
-    const COFD_ATTRS = [
-      "Интеллект", "Сила", "Внушительность",
-      "Смекалка", "Ловкость", "Манипулирование",
-      "Решительность", "Выносливость", "Самообладание"
+    const ALIENATE_ATTRS = [
+      "Интеллект", "Смекалка", "Решительность",
+      "Сила", "Ловкость", "Выносливость",
+      "Внушительность", "Манипулирование", "Самообладание"
     ];
 
-    const COFD_SKILLS = [
+    const ALIENATE_SKILLS = [
       "Академические знания", "Компьютеры", "Ремесло", "Расследование", "Медицина", "Оккультизм", "Политика", "Наука",
       "Атлетика", "Драка", "Вождение", "Стрельба", "Воровство", "Скрытность", "Выживание", "Холодное оружие",
       "Знание животных", "Эмпатия", "Выразительность", "Запугивание", "Убеждение", "Светское общение", "Знание улиц", "Хитрость"
-    ];
-
-    const WOD5_ATTRS = [
-      "Сила", "Харизма", "Интеллект",
-      "Ловкость", "Манипулирование", "Смекалка",
-      "Выносливость", "Самообладание", "Решительность"
-    ];
-
-    const WOD5_SKILLS = [
-      "Атлетика", "Драка", "Ремесло", "Вождение", "Стрельба", "Ближний бой", "Воровство", "Скрытность", "Выживание",
-      "Знание животных", "Этикет", "Проницательность", "Запугивание", "Лидерство", "Исполнение", "Убеждение", "Знание улиц", "Хитрость",
-      "Академические знания", "Внимательность", "Финансы", "Расследование", "Медицина", "Оккультизм", "Политика", "Наука", "Технологии"
     ];
 
     function numberedRows(prefix, count, max) {
@@ -1923,426 +1065,348 @@
 
     const RACES = [
       {
-        id: "promethean",
-        name: "Прометеец (Promethean)",
-        system: "Chronicles of Darkness 2e",
-        icon: "⚡",
+        id: "human-alienate",
+        name: "Человек (Alienate)",
+        system: "Alienate — База и люди",
+        icon: "🧑",
         theme: "midnight",
-        desc: "Promethean: The Created 2e — созданное существо в поисках человечности.",
-        templateIds: ["promethean-main", "promethean-extra", "promethean-transmutations", "promethean-history"],
-        sheetsLabel: "4 листа: Основной, Доп. лист, Трансмутации, История"
+        desc: "Профессия (2 навыка на макс.), Связь, трекер Психики, убеждения и привязанности.",
+        templateIds: ["human-main", "advantages-flaws"],
+        sheetsLabel: "2 листа: Человек, Преимущества / Недостатки"
       },
       {
-        id: "geist",
-        name: "Пожиратель грехов (Geist)",
-        system: "Chronicles of Darkness 2e",
-        icon: "👻",
-        theme: "midnight",
-        desc: "Geist: The Sin-Eaters 2e — связанный с духом смерти (гайстом).",
-        templateIds: ["geist-main", "geist-krewe", "geist-spirit"],
-        sheetsLabel: "3 листа: Пожиратель грехов, Креве, Гайст"
-      },
-      {
-        id: "mummy",
-        name: "Мумия (Mummy)",
-        system: "Chronicles of Darkness 2e",
-        icon: "🏺",
-        theme: "gold",
-        desc: "Mummy: The Curse 2e — бессмертный слуга древнего культа.",
-        templateIds: ["mummy-main", "mummy-immortal"],
-        sheetsLabel: "2 листа: Мумия, Бессмертный / Культист"
-      },
-      {
-        id: "mage",
-        name: "Маг (Mage)",
-        system: "Chronicles of Darkness 2e",
-        icon: "✨",
-        theme: "violet",
-        desc: "Mage: The Awakening 2e — пробуждённый, управляющий Арканами.",
-        templateIds: ["mage-front", "mage-back"],
-        sheetsLabel: "2 листа: Лицевая и оборотная стороны"
-      },
-      {
-        id: "changeling",
-        name: "Подменыш (Changeling)",
-        system: "Chronicles of Darkness 2e",
-        icon: "🌙",
-        theme: "emerald",
-        desc: "Changeling: The Lost 2e — сбежавший из Аркадии.",
-        templateIds: ["changeling-main"],
-        sheetsLabel: "1 лист: Основной лист"
-      },
-      {
-        id: "vampire",
-        name: "Вампир (Vampire V5)",
-        system: "World of Darkness",
+        id: "vampire-alienate",
+        name: "Вампир (Alienate)",
+        system: "Alienate — Вампиры",
         icon: "🩸",
         theme: "crimson",
-        desc: "Vampire: The Masquerade 5e — дитя ночи и кланов.",
-        templateIds: ["vampire-v5-front", "vampire-v5-back"],
-        sheetsLabel: "2 листа: Лицевая и оборотная стороны"
+        desc: "Клан, Тип хищника, фракция, Дисциплины, Голод, тонкокровные / алхимия, Мемориам.",
+        templateIds: ["vampire-main", "advantages-flaws"],
+        sheetsLabel: "2 листа: Вампир, Преимущества / Недостатки"
       },
       {
-        id: "werewolf",
-        name: "Оборотень (Werewolf W5)",
-        system: "World of Darkness",
+        id: "werewolf-alienate",
+        name: "Оборотень / Гару (Alienate)",
+        system: "Alienate — Оборотни (Гару)",
         icon: "🐺",
         theme: "emerald",
-        desc: "Werewolf: The Apocalypse 5e — воин Гайи.",
-        templateIds: ["werewolf-w5-front", "werewolf-w5-back"],
-        sheetsLabel: "2 листа: Лицевая и оборотная стороны"
+        desc: "Ауспиция, Племя, Кэрн, Духовный пакт, Талисман, Ярость, формы, Дары и Ритуалы.",
+        templateIds: ["werewolf-main", "advantages-flaws"],
+        sheetsLabel: "2 листа: Гару, Преимущества / Недостатки"
       },
       {
-        id: "hunter",
-        name: "Охотник (Hunter Classic)",
-        system: "World of Darkness",
-        icon: "🗡️",
+        id: "changeling-alienate",
+        name: "Ченджлинг / Подменыш (Alienate)",
+        system: "Alienate — Ченджлинги",
+        icon: "🌙",
+        theme: "emerald",
+        desc: "Сияние (Seeming), Кит (Kith), Двор, Игла и Нить, Маска и Мьен, Вирд, Гламур, Ясность.",
+        templateIds: ["changeling-main", "advantages-flaws"],
+        sheetsLabel: "2 листа: Ченджлинг, Преимущества / Недостатки"
+      },
+      {
+        id: "begotten-alienate",
+        name: "Бестия / Порождённый (Alienate)",
+        system: "Alienate — Бестии",
+        icon: "👁️",
         theme: "gold",
-        desc: "Hunter: The Reckoning — смертный с даром Граней.",
-        templateIds: ["hunter-classic"],
-        sheetsLabel: "1 лист: Основной лист"
+        desc: "Семья, Легенда и Жизнь (Л&Ж), Голод и Сытость, Логово, Атавизмы, Кошмары.",
+        templateIds: ["begotten-main", "advantages-flaws"],
+        sheetsLabel: "2 листа: Бестия, Преимущества / Недостатки"
       }
     ];
 
     const TEMPLATES = [
       {
-        id: "promethean-main",
-        system: "Chronicles of Darkness 2e",
-        title: "Promethean: The Created 2e — Основной лист",
-        desc: "Атрибуты, навыки, достоинства, Здоровье, Сила воли, Азот, Пирос, Паломничество",
+        id: "human-main",
+        system: "Alienate — База и люди",
+        title: "Человек — Основной лист",
+        desc: "Профессия, Связь, Атрибуты, Навыки, Здоровье, Сила воли, Психика",
+        ruleNote: "Раскладка атрибутов: 1 в 4, 3 в 3, 4 в 2, 1 в 1. У людей: профессия (2 навыка на максимуме) и Связь для восстановления Психики и Силы воли.",
         sections: [
-          { type: "fields", title: "Основное", items: ["Имя", "Игрок", "Хроника", "Надежда (Elpis)", "Мучение (Torment)", "Концепт", "Происхождение", "Очищение", "Роль", "Размер", "Защита", "Мод. инициативы", "Скорость", "Броня", "Опыт", "Опыт купороса"] },
-          { type: "dots", title: "Атрибуты", items: COFD_ATTRS.map(label => ({ label, max: 5, initial: 1 })) },
-          { type: "dots", title: "Навыки", items: COFD_SKILLS.map(label => ({ label, max: 5 })) },
-          { type: "dots", title: "Достоинства", items: numberedRows("Достоинство", 12, 5) },
+          { type: "fields", title: "Основное и профессия", items: ["Имя", "Игрок", "Хроника", "Концепт", "Профессия (2 навыка макс.)", "Связь (партнёр / питомец)", "Фракция / Сторона", "Обстоятельства"] },
+          { type: "dots", title: "Атрибуты (4 / 3,3,3 / 2,2,2,2 / 1)", items: ALIENATE_ATTRS.map(label => ({ label, max: 5, initial: 1 })) },
+          { type: "dots", title: "Навыки", items: ALIENATE_SKILLS.map(label => ({ label, max: 5 })) },
           {
             type: "pools",
-            title: "Ресурсы и шкалы",
+            title: "Трекеры и шкалы",
             items: [
-              { label: "Здоровье (точки)", kind: "toggle", count: 12 },
-              { label: "Здоровье (квадратики урона)", kind: "damage", count: 12 },
-              { label: "Сила воли (точки)", kind: "toggle", count: 10 },
-              { label: "Сила воли (квадратики)", kind: "toggle", count: 10 },
-              { label: "Азот", kind: "toggle", count: 10 },
-              { label: "Пирос", kind: "toggle", count: 20 },
-              { label: "Паломничество", kind: "toggle", count: 10 },
-              { label: "Биты", kind: "toggle", count: 5 },
-              { label: "Биты купороса", kind: "toggle", count: 5 }
+              { label: "Здоровье (Выносливость + 3)", kind: "damage", count: 10 },
+              { label: "Сила воли (Самообладание + Решимость)", kind: "toggle", count: 10 },
+              { label: "Психика (Сила воли + Выносливость)", kind: "damage", count: 12 }
             ]
           },
-          { type: "textboxes", title: "Текстовые блоки", items: ["Условие Очищения", "Дарование", "Состояния", "Устремления"] }
+          { type: "textboxes", title: "Убеждения, привязанности и снаряжение", items: ["Убеждения (1–3)", "Привязанности (1–3)", "Огнестрельное оружие и снаряжение", "Заметки и история"] }
         ]
       },
       {
-        id: "promethean-extra",
-        system: "Chronicles of Darkness 2e",
-        title: "Promethean: The Created 2e — Дополнительный лист",
-        desc: "Прочие черты, расширенные достоинства, имущество, транспорт, бой",
+        id: "vampire-main",
+        system: "Alienate — Вампиры",
+        title: "Вампир — Основной лист",
+        desc: "Клан, Тип хищника, Дисциплины, Голод, Здоровье, Сила воли, Мемориам, Алхимия",
+        ruleNote: "Выберите Клан + Тип хищника, Дисциплины (1 и 2 уровни), фракцию (Кармилла / Анархи / др.). Трекеры: Здоровье, Сила воли, Психика, Голод.",
         sections: [
-          { type: "dots", title: "Прочие черты", items: numberedRows("Черта", 12, 5) },
-          { type: "textboxes", title: "Расширенные достоинства", items: ["Союзники", "Репутация", "Связи", "Остаточная память", "Языки", "Ресурсы", "Наставник", "Прочее"] },
-          { type: "textboxes", title: "Имущество и бой", items: ["Снаряжение (при себе)", "Оборудование (в собственности)", "Транспорт (Прочность / Структура / Размер / Ускорение / Безопасная и макс. скорость / Управляемость)", "Бой (Оружие / Урон / Дистанция / Магазин / Инициатива / Сила / Размер)"] }
-        ]
-      },
-      {
-        id: "promethean-transmutations",
-        system: "Chronicles of Darkness 2e",
-        title: "Promethean: The Created 2e — Трансмутации",
-        desc: "Трансмутации, алембики, постоянные алембики, вехи, освоенные роли",
-        sections: [
-          { type: "textboxes", title: "Трансмутации и алембики", items: ["Трансмутация 1 (Алембик / Постоянный / 1–3 дистилляции)", "Трансмутация 2 (Алембик / Постоянный / 1–3 дистилляции)", "Трансмутация 3 (Алембик / Постоянный / 1–3 дистилляции)", "Трансмутация 4 (Алембик / Постоянный / 1–3 дистилляции)", "Закреплённые алембики", "Вехи", "Освоенные роли"] }
-        ]
-      },
-      {
-        id: "promethean-history",
-        system: "Chronicles of Darkness 2e",
-        title: "Promethean: The Created 2e — История и внешность",
-        desc: "История, описание, схема стаи, набросок персонажа",
-        sections: [
-          { type: "fields", title: "Описание", items: ["Видимый возраст", "Дата создания", "Волосы", "Глаза", "Раса", "Национальность?", "Рост", "Вес", "Пол", "Особые приметы"] },
-          { type: "textboxes", title: "История и визуал", items: ["История (вспоминаемая или текущая)", "Схема стаи (Throng Chart)", "Набросок / Заметки"] }
-        ]
-      },
-      {
-        id: "geist-main",
-        system: "Chronicles of Darkness 2e",
-        title: "Geist: The Sin-Eaters 2e — Лист пожирателя грехов",
-        desc: "Атрибуты, навыки, достоинства, Ключи, Наваждения, Плазма, Синергия",
-        sections: [
-          { type: "fields", title: "Основное", items: ["Имя", "Игрок", "Гайст", "Концепт", "Хроника", "Бремя", "Корень", "Креве", "Цветение", "Архетип креве", "Размер", "Защита", "Мод. инициативы", "Скорость", "Броня", "Опыт"] },
-          { type: "dots", title: "Атрибуты", items: COFD_ATTRS.map(label => ({ label, max: 5, initial: 1 })) },
-          { type: "dots", title: "Навыки", items: COFD_SKILLS.map(label => ({ label, max: 5 })) },
-          { type: "dots", title: "Достоинства", items: numberedRows("Достоинство", 10, 5) },
-          { type: "dots", title: "Наваждения (Haunts)", items: numberedRows("Наваждение", 6, 5) },
+          { type: "fields", title: "Основное", items: ["Имя", "Игрок", "Хроника", "Концепт", "Клан", "Тип хищника", "Поколение / Тонкокровность", "Фракция (Кармилла / Анархи / др.)", "Сир", "Обстоятельства Становления"] },
+          { type: "dots", title: "Атрибуты (4 / 3,3,3 / 2,2,2,2 / 1)", items: ALIENATE_ATTRS.map(label => ({ label, max: 5, initial: 1 })) },
+          { type: "dots", title: "Навыки", items: ALIENATE_SKILLS.map(label => ({ label, max: 5 })) },
+          { type: "dots", title: "Дисциплины", items: numberedRows("Дисциплина", 6, 5) },
           {
             type: "pools",
-            title: "Шкалы",
+            title: "Шкалы и трекеры",
             items: [
-              { label: "Здоровье (квадратики урона)", kind: "damage", count: 12 },
-              { label: "Сила воли (квадратики)", kind: "toggle", count: 10 },
-              { label: "Плазма", kind: "toggle", count: 20 },
-              { label: "Синергия", kind: "toggle", count: 10 },
-              { label: "Биты", kind: "toggle", count: 5 }
+              { label: "Здоровье (Выносливость + 3)", kind: "damage", count: 10 },
+              { label: "Сила воли (Самообладание + Решимость)", kind: "toggle", count: 10 },
+              { label: "Психика (Сила воли + Выносливость)", kind: "damage", count: 12 },
+              { label: "Голод", kind: "toggle", count: 5 }
             ]
           },
-          { type: "textboxes", title: "Блоки", items: ["Черты воспоминаний", "Ключи", "Оружие"] }
+          { type: "textboxes", title: "Убеждения, привязанности и особые силы", items: ["Убеждения (1–3)", "Привязанности (1–3)", "Кровавое колдовство / Алхимия слабосливных", "Мемориам и заметки"] }
         ]
       },
       {
-        id: "geist-krewe",
-        system: "Chronicles of Darkness 2e",
-        title: "Geist: The Sin-Eaters 2e — Лист Креве",
-        desc: "Мощь/Изящество/Стойкость, достоинства, церемонии, Община, Эзотерия",
+        id: "werewolf-main",
+        system: "Alienate — Оборотни (Гару)",
+        title: "Оборотень / Гару — Основной лист",
+        desc: "Ауспиция, Племя, Кэрн, Духовный пакт, Талисман, Ярость, Формы, Дары и Ритуалы",
+        ruleNote: "Выберите Ауспицию + Племя, Кэрн, Духовный пакт и Талисман. Учитывайте Ярость, формы, Безумие, Харано/Хауглоск, Реноме/Чагрин и Делириум.",
         sections: [
-          { type: "fields", title: "Креве", items: ["Название креве", "Архетип креве", "Концепт", "Хроника", "Доктрина 1", "Добродетель", "Доктрина 2", "Кредо", "Доктрина 3"] },
-          { type: "dots", title: "Атрибуты креве", items: [{ label: "Мощь", max: 10 }, { label: "Изящество", max: 10 }, { label: "Стойкость", max: 10 }] },
-          { type: "dots", title: "Достоинства", items: [{ label: "Убежище", editable: true, max: 5, initial: 1 }, ...numberedRows("Достоинство", 10, 5)] },
-          { type: "dots", title: "Церемонии", items: numberedRows("Церемония", 10, 5) },
+          { type: "fields", title: "Основное", items: ["Имя", "Игрок", "Хроника", "Концепт", "Ауспиция", "Племя", "Кэрн", "Духовный пакт", "Талисман", "Фракция (Литания / Анархи / др.)", "Реноме / Чагрин"] },
+          { type: "dots", title: "Атрибуты (4 / 3,3,3 / 2,2,2,2 / 1)", items: ALIENATE_ATTRS.map(label => ({ label, max: 5, initial: 1 })) },
+          { type: "dots", title: "Навыки", items: ALIENATE_SKILLS.map(label => ({ label, max: 5 })) },
           {
             type: "pools",
-            title: "Шкалы креве",
+            title: "Шкалы и трекеры",
             items: [
-              { label: "Община (Congregation)", kind: "toggle", count: 20 },
-              { label: "Эзотерия (Esotery)", kind: "toggle", count: 10 }
-            ]
-          },
-          { type: "textboxes", title: "Состав и регалии", items: ["Участники", "Регалии"] }
-        ]
-      },
-      {
-        id: "geist-spirit",
-        system: "Chronicles of Darkness 2e",
-        title: "Geist: The Sin-Eaters 2e — Лист Гайста",
-        desc: "Запрет, Проклятие, триггер кризиса, Мощь/Изящество/Стойкость, воспоминания, Корпус",
-        sections: [
-          { type: "fields", title: "Гайст", items: ["Имя", "Пожиратель грехов", "Концепт", "Хроника", "Запрет (Ban)", "Добродетель", "Проклятие (Bane)", "Порок", "Триггер кризиса", "Ранг", "Защита", "Размер", "Инициатива", "Скорость", "Врождённый ключ"] },
-          { type: "dots", title: "Атрибуты", items: [{ label: "Мощь", max: 10, initial: 1 }, { label: "Изящество", max: 10, initial: 1 }, { label: "Стойкость", max: 10, initial: 1 }] },
-          { type: "pools", title: "Корпус", items: [{ label: "Корпус (квадратики урона)", kind: "damage", count: 20 }] },
-          { type: "textboxes", title: "Воспоминания", items: ["Воспоминания (Remembrances)"] }
-        ]
-      },
-      {
-        id: "mummy-main",
-        system: "Chronicles of Darkness 2e",
-        title: "Mummy: The Curse 2e — Основной лист мумии",
-        desc: "Гильдия, Указ, Бремя, Столпы (Аб/Ба/Ка/Рен/Шеут), Секхем, Память, Культ",
-        sections: [
-          { type: "fields", title: "Основное", items: ["Имя", "Игрок", "Хроника", "Концепт", "Гильдия", "Указ", "Баланс", "Бремя", "Судья", "Имя Мерета", "Размер", "Защита", "Скорость", "Мод. инициативы", "Броня", "Опыт"] },
-          { type: "dots", title: "Атрибуты", items: COFD_ATTRS.map(label => ({ label, max: 5, initial: 1 })) },
-          { type: "dots", title: "Навыки", items: COFD_SKILLS.map(label => ({ label, max: 5 })) },
-          { type: "dots", title: "Достоинства", items: numberedRows("Достоинство", 10, 5) },
-          { type: "dots", title: "Столпы", items: ["АБ (Ab)", "БА (Ba)", "КА (Ka)", "РЕН (Ren)", "ШЕУТ (Sheut)"].map(label => ({ label, max: 5 })) },
-          {
-            type: "pools",
-            title: "Шкалы",
-            items: [
-              { label: "Здоровье (квадратики урона)", kind: "damage", count: 12 },
-              { label: "Сила воли (квадратики)", kind: "toggle", count: 10 },
-              { label: "Секхем", kind: "toggle", count: 10 },
-              { label: "Память", kind: "toggle", count: 10 },
-              { label: "Биты", kind: "toggle", count: 5 }
-            ]
-          },
-          { type: "textboxes", title: "Способности и культ", items: ["Сродства (Affinities)", "Изречения (Utterances)", "Опоры (Touchstones)", "Культ (Название / Концепт / Тип / Добродетель-Порок / Охват / Влияние)"] }
-        ]
-      },
-      {
-        id: "mummy-immortal",
-        system: "Chronicles of Darkness 2e",
-        title: "Mummy: The Curse 2e — Бессмертный / Культист",
-        desc: "Тип бессмертного/культиста, Проклятие, Вложение, Аспекты, Ритуалы, Целостность",
-        sections: [
-          { type: "fields", title: "Основное", items: ["Имя", "Игрок", "Хроника", "Концепт", "Тип бессмертного / культиста", "Проклятие", "Добродетель", "Порок", "Вложение", "Имя мастера", "Размер", "Защита", "Скорость", "Мод. инициативы", "Броня", "Опыт"] },
-          { type: "dots", title: "Атрибуты", items: COFD_ATTRS.map(label => ({ label, max: 5, initial: 1 })) },
-          { type: "dots", title: "Навыки", items: COFD_SKILLS.map(label => ({ label, max: 5 })) },
-          { type: "dots", title: "Достоинства", items: numberedRows("Достоинство", 10, 5) },
-          {
-            type: "pools",
-            title: "Шкалы",
-            items: [
-              { label: "Здоровье (квадратики урона)", kind: "damage", count: 12 },
-              { label: "Сила воли (квадратики)", kind: "toggle", count: 10 },
-              { label: "Секхем", kind: "toggle", count: 10 },
-              { label: "Целостность", kind: "toggle", count: 10 },
-              { label: "Биты", kind: "toggle", count: 5 }
-            ]
-          },
-          { type: "textboxes", title: "Блоки", items: ["Аспекты", "Ритуалы (Закрытые / Открытые)", "Сродства", "Изречения", "Опоры"] }
-        ]
-      },
-      {
-        id: "mage-front",
-        system: "Chronicles of Darkness 2e",
-        title: "Mage: The Awakening 2e — Лицевая сторона",
-        desc: "Путь, Орден, Кабала, Атрибуты, Навыки, Арканы, Гнозис, Мудрость, Мана",
-        sections: [
-          { type: "fields", title: "Основное", items: ["Имя", "Игрок", "Хроника", "Концепт", "Добродетель", "Порок", "Путь", "Орден", "Кабала", "Размер", "Защита", "Мод. инициативы", "Скорость", "Опыт"] },
-          { type: "dots", title: "Атрибуты", items: COFD_ATTRS.map(label => ({ label, max: 5, initial: 1 })) },
-          { type: "dots", title: "Навыки", items: COFD_SKILLS.map(label => ({ label, max: 5 })) },
-          { type: "dots", title: "Арканы", items: ["Смерть", "Судьба", "Силы", "Жизнь", "Материя", "Разум", "Основа", "Пространство", "Дух", "Время"].map(label => ({ label, max: 5 })) },
-          { type: "dots", title: "Достоинства", items: numberedRows("Достоинство", 8, 5) },
-          {
-            type: "pools",
-            title: "Шкалы",
-            items: [
-              { label: "Здоровье (квадратики урона)", kind: "damage", count: 12 },
-              { label: "Сила воли (квадратики)", kind: "toggle", count: 10 },
-              { label: "Мана", kind: "toggle", count: 20 },
-              { label: "Гнозис", kind: "toggle", count: 10 },
-              { label: "Мудрость", kind: "toggle", count: 10 }
-            ]
-          },
-          { type: "textboxes", title: "Защита и недостатки", items: ["Недостатки", "Броня (Тип / Значение)", "Защитные заклинания (Название / Значение)"] }
-        ]
-      },
-      {
-        id: "mage-back",
-        system: "Chronicles of Darkness 2e",
-        title: "Mage: The Awakening 2e — Оборотная сторона",
-        desc: "Активные заклинания, Нимб, метки Парадокса, Рутины, артефакты, Фамильяр",
-        sections: [
-          { type: "fields", title: "Парадокс и опыт", items: ["Безумие (Bedlam)", "Клеймо (Brand)", "Инструменты Аркан", "Опыт", "Арканный опыт"] },
-          { type: "textboxes", title: "Заклинания и имущество", items: ["Активные заклинания (Макс = Гнозис + 3)", "Заклинания на себе", "Нимб", "Личный магический инструмент", "Рутины (Точки / Аркана / Название / Пул / Стр.)", "Оружие", "Зачарованные предметы", "Снаряжение", "Фамильяр (Тип / Описание / Мощь / Изящество / Стойкость / Навыки / Нумины / Запрет)"] },
-          {
-            type: "pools",
-            title: "Фамильяр",
-            items: [
-              { label: "Корпус / Здоровье", kind: "damage", count: 12 },
-              { label: "Сила воли", kind: "toggle", count: 10 },
-              { label: "Эссенция", kind: "toggle", count: 10 }
-            ]
-          }
-        ]
-      },
-      {
-        id: "changeling-main",
-        system: "Chronicles of Darkness 2e",
-        title: "Changeling: The Lost 2e — Основной лист",
-        desc: "Игла, Нить, Облик, Кит, Двор, Вирд, Гламур, Ясность, Опоры",
-        sections: [
-          { type: "fields", title: "Основное", items: ["Имя", "Игрок", "Хроника", "Игла", "Нить", "Концепт", "Облик (Seeming)", "Кит (Kith)", "Двор", "Размер", "Защита", "Мод. инициативы", "Скорость", "Броня", "Опыт"] },
-          { type: "dots", title: "Атрибуты", items: COFD_ATTRS.map(label => ({ label, max: 5, initial: 1 })) },
-          { type: "dots", title: "Навыки", items: COFD_SKILLS.map(label => ({ label, max: 5 })) },
-          { type: "dots", title: "Достоинства", items: numberedRows("Достоинство", 10, 5) },
-          {
-            type: "pools",
-            title: "Шкалы",
-            items: [
-              { label: "Здоровье (квадратики урона)", kind: "damage", count: 12 },
-              { label: "Сила воли (квадратики)", kind: "toggle", count: 10 },
-              { label: "Вирд", kind: "toggle", count: 10 },
-              { label: "Гламур", kind: "toggle", count: 20 },
-              { label: "Ясность (квадратики)", kind: "damage", count: 12 },
-              { label: "Биты", kind: "toggle", count: 5 }
-            ]
-          },
-          { type: "textboxes", title: "Текстовые блоки", items: ["Предпочтительные регалии", "Слабости (Frailties)", "Устремления", "Состояния", "Опоры (1–11)"] }
-        ]
-      },
-      {
-        id: "hunter-classic",
-        system: "World of Darkness",
-        title: "Hunter: The Reckoning (Classic) — Основной лист",
-        desc: "Натура, Маска, основная добродетель, Кредо, атрибуты, способности, Грани, Убеждённость",
-        sections: [
-          { type: "fields", title: "Основное", items: ["Имя", "Игрок", "Хроника", "Натура", "Маска", "Концепт", "Основная добродетель", "Кредо", "Стартовая убеждённость", "Опыт"] },
-          { type: "dots", title: "Атрибуты", items: ["Сила", "Харизма", "Восприятие", "Ловкость", "Манипулирование", "Интеллект", "Выносливость", "Внешность", "Смекалка"].map(label => ({ label, max: 5, initial: 1 })) },
-          { type: "dots", title: "Способности (Таланты / Навыки / Познания)", items: ["Бдительность", "Атлетика", "Внимательность", "Драка", "Уклонение", "Эмпатия", "Выразительность", "Запугивание", "Интуиция", "Лидерство", "Знание улиц", "Хитрость", "Знание животных", "Ремесло", "Подрывное дело", "Вождение", "Этикет", "Стрельба", "Ближний бой", "Исполнение", "Безопасность", "Скрытность", "Выживание", "Технологии", "Академические знания", "Бюрократия", "Компьютеры", "Финансы", "Расследование", "Закон", "Лингвистика", "Медицина", "Оккультизм", "Политика", "Исследования", "Наука"].map(label => ({ label, max: 5 })) },
-          { type: "dots", title: "Факты биографии", items: numberedRows("Биография", 6, 5) },
-          { type: "dots", title: "Добродетели", items: [{ label: "Милосердие", max: 10 }, { label: "Видение", max: 10 }, { label: "Рвение", max: 10 }] },
-          {
-            type: "pools",
-            title: "Шкалы",
-            items: [
-              { label: "Убеждённость", kind: "toggle", count: 10 },
-              { label: "Сила воли (точки)", kind: "toggle", count: 10 },
-              { label: "Сила воли (квадратики)", kind: "toggle", count: 10 },
-              { label: "Здоровье (Синяки → Недееспособен)", kind: "damage", count: 7 }
-            ]
-          },
-          { type: "textboxes", title: "Грани и расстройства", items: ["Грани (Название / Кредо / Уровень / Триггер)", "Психические расстройства"] }
-        ]
-      },
-      {
-        id: "werewolf-w5-front",
-        system: "World of Darkness",
-        title: "Werewolf: The Apocalypse 5e — Лицевая сторона",
-        desc: "Концепт, Покровитель, Предзнаменование, Племя, Слава/Честь/Мудрость, Дары и Ритуалы, Ярость",
-        sections: [
-          { type: "fields", title: "Основное", items: ["Имя", "Концепт", "Покровитель", "Хроника", "Предзнаменование", "Племя"] },
-          { type: "dots", title: "Атрибуты", items: WOD5_ATTRS.map(label => ({ label, max: 5 })) },
-          { type: "dots", title: "Навыки", items: WOD5_SKILLS.map(label => ({ label, max: 5 })) },
-          { type: "dots", title: "Известность (Renown)", items: ["Слава", "Честь", "Мудрость"].map(label => ({ label, max: 5 })) },
-          {
-            type: "pools",
-            title: "Шкалы",
-            items: [
-              { label: "Здоровье", kind: "damage", count: 10 },
-              { label: "Здоровье в Криносе", kind: "damage", count: 4 },
-              { label: "Сила воли", kind: "damage", count: 10 },
-              { label: "Ярость", kind: "toggle", count: 5 }
-            ]
-          },
-          { type: "textboxes", title: "Дары и Ритуалы", items: ["Дары и Ритуалы (Название / Пул / Стоимость / Заметки)"] }
-        ]
-      },
-      {
-        id: "werewolf-w5-back",
-        system: "World of Darkness",
-        title: "Werewolf: The Apocalypse 5e — Оборотная сторона",
-        desc: "Принципы хроники, Опоры, Одолжения и Запреты, Преимущества и Недостатки, Формы Гару",
-        sections: [
-          { type: "fields", title: "Опыт", items: ["Всего опыта", "Потрачено опыта"] },
-          { type: "dots", title: "Преимущества и Недостатки", items: numberedRows("Черта", 10, 5) },
-          {
-            type: "pools",
-            title: "Харано и Хауглоск",
-            items: [
+              { label: "Здоровье (Выносливость + 3)", kind: "damage", count: 10 },
+              { label: "Сила воли (Самообладание + Решимость)", kind: "toggle", count: 10 },
+              { label: "Психика (Сила воли + Выносливость)", kind: "damage", count: 12 },
+              { label: "Ярость", kind: "toggle", count: 5 },
               { label: "Харано", kind: "toggle", count: 5 },
               { label: "Хауглоск", kind: "toggle", count: 5 }
             ]
           },
-          { type: "textboxes", title: "Текстовые блоки", items: ["Принципы хроники", "Опоры", "Одолжения и Запреты", "Формы Гару (Хомид / Глабро / Кринос / Хиспо / Люпус)", "Внешность", "История", "Заметки"] }
+          { type: "textboxes", title: "Убеждения, привязанности, формы и дары", items: ["Убеждения (1–3)", "Привязанности (1–3)", "Формы (Хомид / Глабро / Кринос / Хиспо / Люпус)", "Дары, Ритуалы, Безумие и Делириум"] }
         ]
       },
       {
-        id: "vampire-v5-front",
-        system: "World of Darkness",
-        title: "Vampire: The Masquerade 5e — Лицевая сторона",
-        desc: "Хищник, Клан, Поколение, Атрибуты, Навыки, Дисциплины, Голод, Человечность",
+        id: "changeling-main",
+        system: "Alienate — Ченджлинги",
+        title: "Ченджлинг — Основной лист",
+        desc: "Сияние (Seeming), Кит (Kith), Двор, Договоры, Вирд, Игла и Нить, Маска и Мьен, Ясность",
+        ruleNote: "Выберите Сияние, Кит, Двор, Договоры, уровень Вирда, Иглу и Нить, а также Маску и Мьен. Следите за Ясностью, Гламуром, Обетами и Бедламом.",
         sections: [
-          { type: "fields", title: "Основное", items: ["Имя", "Концепт", "Хищник", "Хроника", "Амбиция", "Клан", "Сир", "Желание", "Поколение", "Резонанс"] },
-          { type: "dots", title: "Атрибуты", items: WOD5_ATTRS.map(label => ({ label, max: 5 })) },
-          { type: "dots", title: "Навыки", items: WOD5_SKILLS.map(label => ({ label, max: 5 })) },
-          { type: "dots", title: "Дисциплины", items: numberedRows("Дисциплина", 6, 5) },
+          { type: "fields", title: "Основное", items: ["Имя", "Игрок", "Хроника", "Концепт", "Сияние (Seeming)", "Кит (Kith)", "Двор", "Игла и Нить", "Маска", "Мьен"] },
+          { type: "dots", title: "Атрибуты (4 / 3,3,3 / 2,2,2,2 / 1)", items: ALIENATE_ATTRS.map(label => ({ label, max: 5, initial: 1 })) },
+          { type: "dots", title: "Навыки", items: ALIENATE_SKILLS.map(label => ({ label, max: 5 })) },
           {
             type: "pools",
-            title: "Шкалы",
+            title: "Шкалы и трекеры",
             items: [
-              { label: "Здоровье", kind: "damage", count: 10 },
-              { label: "Сила воли", kind: "damage", count: 10 },
-              { label: "Голод", kind: "toggle", count: 5 },
-              { label: "Человечность", kind: "toggle", count: 10 }
+              { label: "Здоровье (Выносливость + 3)", kind: "damage", count: 10 },
+              { label: "Сила воли (Самообладание + Решимость)", kind: "toggle", count: 10 },
+              { label: "Психика (Сила воли + Выносливость)", kind: "damage", count: 12 },
+              { label: "Вирд", kind: "toggle", count: 10 },
+              { label: "Гламур", kind: "toggle", count: 15 },
+              { label: "Ясность", kind: "damage", count: 10 }
             ]
           },
-          { type: "textboxes", title: "Силы дисциплин", items: ["Силы / Заметки"] }
+          { type: "textboxes", title: "Убеждения, привязанности и фейские черты", items: ["Убеждения (1–3)", "Привязанности (1–3)", "Договоры и Обеты", "Портлинг, Бедлам и побег из Аркадии"] }
         ]
       },
       {
-        id: "vampire-v5-back",
-        system: "World of Darkness",
-        title: "Vampire: The Masquerade 5e — Оборотная сторона",
-        desc: "Принципы хроники, Опоры и Убеждения, Изъян клана, Сила крови, История",
+        id: "begotten-main",
+        system: "Alienate — Бестии",
+        title: "Бестия / Порождённый — Основной лист",
+        desc: "Семья, Легенда и Жизнь (Л&Ж), Голод и Сытость, Логово, Атавизмы, Кошмары",
+        ruleNote: "Выберите 1 Семью (Анаким, Эшмаки, Макара, Намтары, Угаллу), проработайте Легенду и Жизнь (Л&Ж), Голод / Сытость, Логово, Атавизмы и Кошмары.",
         sections: [
-          { type: "fields", title: "Сила крови и биография", items: ["Всплеск крови", "Количество лечения", "Бонус к силе", "Переброс Пробуждения", "Штраф к кормлению", "Тяжесть изъяна", "Всего опыта", "Потрачено опыта", "Истинный возраст", "Видимый возраст", "Дата рождения", "Дата смерти"] },
-          { type: "dots", title: "Преимущества и Недостатки", items: numberedRows("Черта", 10, 5) },
-          { type: "pools", title: "Сила крови", items: [{ label: "Сила крови", kind: "toggle", count: 10 }] },
-          { type: "textboxes", title: "Текстовые блоки", items: ["Принципы хроники", "Опоры и Убеждения", "Изъян клана", "Внешность", "Особые приметы", "История", "Заметки"] }
+          { type: "fields", title: "Основное", items: ["Имя", "Игрок", "Хроника", "Концепт", "Семья (Анаким / Эшмаки / Макара / Намтары / Угаллу)", "Тёмная Мать / Происхождение", "Легенда (Л)", "Жизнь (Ж)", "Родство / Семейные узы", "Логово (Сердце / Покои / Норы)"] },
+          { type: "dots", title: "Атрибуты (4 / 3,3,3 / 2,2,2,2 / 1)", items: ALIENATE_ATTRS.map(label => ({ label, max: 5, initial: 1 })) },
+          { type: "dots", title: "Навыки", items: ALIENATE_SKILLS.map(label => ({ label, max: 5 })) },
+          {
+            type: "pools",
+            title: "Шкалы и трекеры",
+            items: [
+              { label: "Здоровье (Выносливость + 3)", kind: "damage", count: 10 },
+              { label: "Сила воли (Самообладание + Решимость)", kind: "toggle", count: 10 },
+              { label: "Психика (Сила воли + Выносливость)", kind: "damage", count: 12 },
+              { label: "Голод", kind: "toggle", count: 5 },
+              { label: "Сытость", kind: "toggle", count: 10 }
+            ]
+          },
+          { type: "textboxes", title: "Убеждения, привязанности, Логово и Атавизмы", items: ["Убеждения (1–3)", "Привязанности (1–3)", "Черты Логова и Атавизмы", "Кошмары и заметки"] }
+        ]
+      },
+      {
+        id: "advantages-flaws",
+        system: "Alienate — База и люди",
+        title: "Преимущества и Недостатки",
+        desc: "7 очков Преимуществ и 2 Недостатка (обмен 1Н:1П) + черты из text.txt",
+        ruleNote: "По умолчанию: 7 очков Преимуществ и 2 очка Недостатков (для агентов — 9 и 4). Обмен 1:1 без взаимоисключающих пар.",
+        sections: [
+          {
+            type: "dots",
+            title: "Преимущества (7 очков на старте)",
+            items: [
+              { label: "Лингвистика (+)", editable: true, max: 5 },
+              { label: "Внешний вид (+)", editable: true, max: 5 },
+              { label: "Связи", editable: true, max: 5 },
+              { label: "Известность", editable: true, max: 5 },
+              { label: "Влияние", editable: true, max: 5 },
+              { label: "Укрытие", editable: true, max: 5 },
+              { label: "Ресурсы", editable: true, max: 5 },
+              { label: "Слуги", editable: true, max: 5 },
+              { label: "Статус", editable: true, max: 5 },
+              ...numberedRows("Доп. преимущество", 4, 5)
+            ]
+          },
+          {
+            type: "dots",
+            title: "Недостатки (2 очка на старте)",
+            items: [
+              { label: "Лингвистика (-)", editable: true, max: 5 },
+              { label: "Зависимость", editable: true, max: 5 },
+              { label: "Архей", editable: true, max: 5 },
+              { label: "Кровная связь", editable: true, max: 5 },
+              { label: "Питание", editable: true, max: 5 },
+              { label: "Гончая", editable: true, max: 5 },
+              { label: "Стальной желудок", editable: true, max: 5 },
+              { label: "Фольклорные слабости", editable: true, max: 5 },
+              { label: "Дневная работа", editable: true, max: 5 },
+              { label: "«Чистый лист»", editable: true, max: 5 },
+              { label: "Семья / Враг", editable: true, max: 5 }
+            ]
+          },
+          { type: "textboxes", title: "Подробности черт и обмена (1Н : 1П)", items: ["Выбранные Преимущества и языки", "Выбранные Недостатки и обмен 1Н:1П"] }
         ]
       }
     ];
 
-    // Load & persist state (backward-compatible with cofd_wod_multi_sheets_v1)
+    const TIPS = {
+      // --- Основное / поля ---
+      "Имя": "Имя или прозвище персонажа. Используется для обращения в игре и идентификации листа.",
+      "Игрок": "Ваше имя или никнейм за столом / в чате.",
+      "Хроника": "Название текущей кампании или истории в мире Alienate.",
+      "Концепт": "Краткая суть персонажа в 2–5 словах (например: «циничный детектив» или «беглый студент»).",
+      "Профессия (2 навыка макс.)": "Для людей: выберите любую профессию — от неё вы получаете 2 любых навыка на максимальном уровне.",
+      "Связь (партнёр / питомец)": "Близкий человек, партнёр или питомец. Поддержка от Связи позволяет восстанавливать Психику и Силу воли.",
+      "Фракция / Сторона": "Группа или сторона конфликта, которую поддерживает персонаж (например: сторонники Маскарада, Анархи или нейтрал).",
+      "Обстоятельства": "Как персонаж оказался вовлечён в скрытый мир Alienate.",
+      "Клан": "Вампирский род, определяющий проклятие, слабость и врождённые склонности.",
+      "Тип хищника": "Предпочтительный способ охоты и кормления кровью. Влияет на стартовые бонусы и стиль игры.",
+      "Поколение / Тонкокровность": "Насколько далеко вампир отстоит от Каина. Тонкокровные имеют доступ к Алхимии слабосливных.",
+      "Фракция (Кармилла / Анархи / др.)": "Политическая фракция вампира: Кармилла (поддерживает Маскарад), Анархи или другая группа.",
+      "Сир": "Вампир, который дал персонажу Становление (обратил его).",
+      "Обстоятельства Становления": "История того, как и почему персонаж стал вампиром.",
+      "Ауспиция": "Фаза луны в момент Первого Изменения. Задаёт социальную роль Гару в стае (например, Рагабаш — трикстер).",
+      "Племя": "Объединение Гару со своими традициями, духом-покровителем и отношением к Гее.",
+      "Кэрн": "Священное место силы Гару, где граница между физическим миром и Умброй тонка.",
+      "Духовный пакт": "Древний или личный договор оборотня с духами Умбры.",
+      "Талисман": "Магический предмет или фетиш, связанный с духом и помогающий Гару.",
+      "Фракция (Литания / Анархи / др.)": "Отношение Гару к законам Литании (поддерживающим Завесу/Маскарад) или Анархам.",
+      "Реноме / Чагрин": "Репутация Гару среди сородичей (Слава, Честь, Мудрость) и наказания/порицания (Чагрин).",
+      "Сияние (Seeming)": "То, как ченджлинг вырвался из Аркадии и какая новая природа у него закрепилась.",
+      "Кит (Kith)": "Узкая специализация или облик, в который Хранитель превратил персонажа в плену.",
+      "Двор": "Сезонная или иная фракция Потерянных, дающая защиту и правила поведения.",
+      "Игла и Нить": "Личные якоря ченджлинга: Игла — то, кем он был или стремится быть; Нить — то, что связывает его с миром.",
+      "Маска": "Иллюзия, скрывающая истинную фейскую природу ченджлинга от обычных смертных.",
+      "Мьен": "Истинный фейский облик ченджлинга, видимый другими Потерянными и Истинными Фейри.",
+      "Семья (Анаким / Эшмаки / Макара / Намтары / Угаллу)": "Одна из 5 семей Бестий. Определяет врождённую способность и суть вашего страха.",
+      "Тёмная Мать / Происхождение": "Источник происхождения сверхъестественных существ (Тиамат, Лита, Эхидна и др.) и мифологический корень Бестии.",
+      "Легенда (Л)": "Монструозная сторона Бестии — миф, ужас и то, как она учит смертных страхом.",
+      "Жизнь (Ж)": "Человеческая сторона Бестии, сохраняющая связь со смертным миром и эмпатию.",
+      "Родство / Семейные узы": "Связь Бестии с другими «детьми» Тёмной Матери (другими сверхъестественными существами).",
+      "Логово (Сердце / Покои / Норы)": "Собственное пространство-сновидение Бестии. Если Сердце разрушено — Бестия погибает.",
+
+      // --- Атрибуты ---
+      "Интеллект": "Мышление, анализ, память и эрудиция. База для умственных и научных проверок.",
+      "Смекалка": "Внимательность, быстрая реакция и сообразительность в неожиданных ситуациях.",
+      "Решительность": "Сила духа, концентрация и упорство. Участвует в расчёте Силы воли.",
+      "Сила": "Физическая мощь, переносимый вес и базовый урон в ближнем бою.",
+      "Ловкость": "Координация, скорость, меткость, уклонение и скрытность.",
+      "Выносливость": "Стойкость и сопротивление нагрузкам/угрозам. Участвует в расчёте Здоровья и Психики.",
+      "Внушительность": "Присутствие, харизма и умение производить сильное впечатление.",
+      "Манипулирование": "Убеждение, хитрость, дипломатия и влияние на решения других.",
+      "Самообладание": "Выдержка и контроль над эмоциями. Участвует в расчёте Силы воли.",
+
+      // --- Навыки ---
+      "Академические знания": "Гуманитарные науки, история, литература и книжное обучение.",
+      "Компьютеры": "Работа с технологиями, программирование, взлом и онлайн-поиск.",
+      "Ремесло": "Создание, ремонт, строительство и работа руками.",
+      "Расследование": "Поиск улик, анализ следов и дедукция.",
+      "Медицина": "Первая помощь, диагностика и знание анатомии.",
+      "Оккультизм": "Знание сверхъестественного, ритуалов, мифов и запретных тайн.",
+      "Политика": "Понимание власти, законов, бюрократии и интриг.",
+      "Наука": "Точные и естественные науки: физика, химия, биология.",
+      "Атлетика": "Бег, прыжки, скалолазание и общая физическая подготовка.",
+      "Драка": "Безоружный бой, захваты и приёмы рукопашного боя.",
+      "Вождение": "Управление автомобилями и другим транспортом в сложных условиях.",
+      "Стрельба": "Использование огнестрельного и метательного оружия.",
+      "Воровство": "Взлом замков, карманные кражи и ловкость рук.",
+      "Скрытность": "Умение оставаться незамеченным, тихо двигаться и прятаться.",
+      "Выживание": "Ориентирование, поиск пищи и выживание в опасной среде.",
+      "Холодное оружие": "Бой с использованием ножей, мечей, бит и другого оружия ближнего боя.",
+      "Знание животных": "Понимание поведения животных, дрессировка и уход за ними.",
+      "Эмпатия": "Чтение эмоций, мотивов и скрытых чувств других персонажей.",
+      "Выразительность": "Публичные выступления, актёрская игра и искусство.",
+      "Запугивание": "Угрозы, давление и навязывание своей воли силой или страхом.",
+      "Убеждение": "Аргументация, переговоры и умение склонять людей на свою сторону.",
+      "Светское общение": "Этикет, умение держаться в обществе и заводить нужные знакомства.",
+      "Знание улиц": "Понимание криминального мира, слухов и жизни городских низов.",
+      "Хитрость": "Обман, блеф, сокрытие истины и манипуляции фактами.",
+
+      // --- Трекеры и шкалы ---
+      "Здоровье (Выносливость + 3)": "Трекер физического состояния. Максимум равен Выносливость + 3. Клики: / (лёгкий), X (тяжёлый), * (агравированный).",
+      "Сила воли (Самообладание + Решимость)": "Трекер умственной стойкости и перебросов. Максимум равен Самообладание + Решимость.",
+      "Психика (Сила воли + Выносливость)": "Трекер ментальной устойчивости из правил Alienate. Равен Сила воли + Выносливость.",
+      "Голод": "Для вампиров и бестий: чем выше Голод, тем сильнее жажда и риск срыва.",
+      "Ярость": "Внутренний гнев Гару. Позволяет усиливать действия, но грозит Безумием.",
+      "Харано": "Шкала духовного отчаяния Гару. Можно заполнить ячейку, чтобы поднять Ярость до 5 (раз за сессию).",
+      "Хауглоск": "Шкала одержимости Гару. Можно заполнить ячейку, чтобы восстановить всю Силу воли (раз за сессию).",
+      "Вирд": "Уровень сверхъестественной связи ченджлинга с Аркадией и фейской магией.",
+      "Гламур": "Магическая энергия эмоций и снов, расходуемая ченджлингом на Договоры и чары.",
+      "Ясность": "Хрупкая связь ченджлинга с реальностью и защита от безумия Аркадии.",
+      "Сытость": "Запас страха/энергии Бестии. Тратится на активацию Атавизмов, Кошмаров и Черт Логова.",
+
+      // --- Преимущества и Недостатки ---
+      "Лингвистика (+)": "Каждый уровень даёт знание ещё одного дополнительного языка (базово доступен 1).",
+      "Внешний вид (+)": "Красота и привлекательность: бонус к соответствующим социальным броскам.",
+      "Связи": "Информаторы, знакомые и источники помощи в городе.",
+      "Известность": "Узнаваемость персонажа и репутация среди людей или фракций.",
+      "Влияние": "Реальный вес в обществе, учреждениях или политике.",
+      "Укрытие": "Безопасное убежище, защищённое от посторонних глаз.",
+      "Ресурсы": "Финансовое благосостояние, доход и доступ к деньгам.",
+      "Слуги": "Лояльные помощники, подчиняющиеся персонажу.",
+      "Статус": "Официальное положение и авторитет внутри фракции.",
+      "Лингвистика (-)": "Недостаток: персонаж не умеет читать (Академические знания и Наука макс. 1, без специализаций; 2 очка).",
+      "Зависимость": "Недостаток: болезненная привязанность к веществу или явлению.",
+      "Архей": "Недостаток: трудности с современными технологиями и бытом.",
+      "Кровная связь": "Недостаток: сверхъестественная зависимость от другого существа.",
+      "Питание": "Недостаток: ограничения или осложнения при кормлении.",
+      "Гончая": "Недостаток: персонажа выслеживает опасный преследователь.",
+      "Стальной желудок": "Недостаток/черта, связанная с особыми ограничениями питания.",
+      "Фольклорные слабости": "Недостаток: уязвимость к традиционным мифологическим символам или веществам.",
+      "Дневная работа": "Недостаток: обязательства перед работой или режимом дня, мешающие делам.",
+      "«Чистый лист»": "Недостаток: отсутствие документов, следов в базах или прошлого.",
+      "Семья / Враг": "Недостаток: опасный противник или обременяющие семейные узы.",
+
+      // --- Текстовые блоки ---
+      "Убеждения (1–3)": "1–3 главных моральных принципа персонажа. Постарайтесь их не нарушать — за это бывают последствия.",
+      "Привязанности (1–3)": "1–3 значимых человека или связи, которые влияют на характер и удерживают персонажа.",
+      "Огнестрельное оружие и снаряжение": "Список оружия, инструментов и предметов, одобренных ведущим под профессию.",
+      "Заметки и история": "Предыстория, важные события, NPC и личные пометки.",
+      "Кровавое колдовство / Алхимия слабосливных": "Ритуалы Кровавого колдовства или формулы Алхимии слабосливных (тонкокровных).",
+      "Мемориам и заметки": "Библиотека старых воспоминаний вампира и прочие пометки.",
+      "Формы (Хомид / Глабро / Кринос / Хиспо / Люпус)": "Описание особенностей пяти форм Гару и их использования.",
+      "Дары, Ритуалы, Безумие и Делириум": "Список Даров и Ритуалов, а также заметки по Безумию и Делириуму.",
+      "Договоры и Обеты": "Выбранные Аркадские/Дворцовые Договоры и заключённые Обеты.",
+      "Портлинг, Бедлам и побег из Аркадии": "Заметки о двойнике (Фетче), Портлинге, Бедламе и обстоятельствах побега.",
+      "Черты Логова и Атавизмы": "Активные Черты Логова (Сердце, Покои, Норы) и выбранные Атавизмы Бестии.",
+      "Кошмары и заметки": "Список Кошмаров Бестии и прочие заметки по игре.",
+      "Выбранные Преимущества и языки": "Подробное описание взятых Преимуществ (7 очков на старте, для агентов — 9) и известных языков.",
+      "Выбранные Недостатки и обмен 1Н:1П": "Описание взятых Недостатков (2 очка на старте, для агентов — 4) и учёта обмена 1Н = 1П."
+    };
+
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -2377,8 +1441,8 @@
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         flashSaved();
-      } catch (e) {
-        showNotify("Ошибка сохранения: недостаточно места в localStorage", "err");
+      } catch (_) {
+        showNotify("Ошибка сохранения в localStorage", "err");
       }
     }
 
@@ -2387,24 +1451,21 @@
       el.textContent = msg;
       el.className = `notify-toast show ${type}`;
       clearTimeout(notifyTimer);
-      notifyTimer = setTimeout(() => el.classList.remove("show"), 3200);
+      notifyTimer = setTimeout(() => el.classList.remove("show"), 3000);
     }
 
-    // Theme management
     function applyTheme(theme) {
       document.documentElement.setAttribute("data-theme", theme);
       document.getElementById("themeSelect").value = theme;
       try { localStorage.setItem(THEME_KEY, theme); } catch (_) {}
     }
 
-    const savedTheme = localStorage.getItem(THEME_KEY) || "midnight";
-    applyTheme(savedTheme);
+    applyTheme(localStorage.getItem(THEME_KEY) || "midnight");
     document.getElementById("themeSelect").addEventListener("change", e => applyTheme(e.target.value));
 
     function createSheetFromTemplate(tpl) {
       const id = "sheet_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
-      const data = { fields: {}, dots: {}, dotLabels: {}, pools: {}, textboxes: {}, avatar: null };
-
+      const data = { fields: {}, dots: {}, dotLabels: {}, pools: {}, textboxes: {}, avatar: null, collapsedSections: {} };
       tpl.sections.forEach((sec, sIdx) => {
         if (sec.type === "fields") {
           sec.items.forEach((_, iIdx) => { data.fields[`${sIdx}_${iIdx}`] = ""; });
@@ -2422,7 +1483,6 @@
           sec.items.forEach((_, iIdx) => { data.textboxes[`${sIdx}_${iIdx}`] = ""; });
         }
       });
-
       return { id, templateId: tpl.id, title: tpl.title, data };
     }
 
@@ -2443,7 +1503,7 @@
         saveState();
         closePicker();
         render();
-        showNotify(`Добавлен комплект «${race.name}» (${created.length} листов)`, "ok");
+        showNotify(`Добавлен комплект «${race.name}»`, "ok");
       }
     }
 
@@ -2454,7 +1514,7 @@
       card.innerHTML = `
         <div class="race-card-top">
           <span class="race-icon">${race.icon}</span>
-          <span class="race-sys-badge">${race.system === "Chronicles of Darkness 2e" ? "CofD 2e" : "WoD"}</span>
+          <span class="race-sys-badge">Alienate</span>
         </div>
         <div class="race-name">${race.name}</div>
         <div class="race-subtitle">${race.desc}</div>
@@ -2481,77 +1541,57 @@
       state.activeId = copy.id;
       saveState();
       render();
-      showNotify("Лист успешно продублирован", "ok");
+      showNotify("Лист продублирован", "ok");
     }
 
-    // Catalog search & filter
     function renderCatalog() {
       const container = document.getElementById("catalogContainer");
       const query = (document.getElementById("catalogSearch").value || "").trim().toLowerCase();
       container.innerHTML = "";
-      const groups = ["Chronicles of Darkness 2e", "World of Darkness"].filter(
-        g => catalogFilter === "all" || g === catalogFilter
-      );
+      const groups = [
+        "Alienate — База и люди",
+        "Alienate — Вампиры",
+        "Alienate — Оборотни (Гару)",
+        "Alienate — Ченджлинги",
+        "Alienate — Бестии"
+      ].filter(g => catalogFilter === "all" || g === catalogFilter);
 
-      let totalMatches = 0;
-
+      let total = 0;
       if (pickerMode === "races") {
         groups.forEach(groupName => {
-          const items = RACES.filter(r => {
-            if (r.system !== groupName) return false;
-            if (!query) return true;
-            return (
-              r.name.toLowerCase().includes(query) ||
-              r.desc.toLowerCase().includes(query) ||
-              r.sheetsLabel.toLowerCase().includes(query)
-            );
-          });
+          const items = RACES.filter(r => r.system === groupName && (!query || (r.name + r.desc + r.sheetsLabel).toLowerCase().includes(query)));
           if (!items.length) return;
-          totalMatches += items.length;
-
+          total += items.length;
           const groupEl = document.createElement("div");
           groupEl.className = "catalog-group";
-          const heading = document.createElement("h3");
-          heading.textContent = groupName;
-          groupEl.appendChild(heading);
-
+          const h3 = document.createElement("h3");
+          h3.textContent = groupName;
           const grid = document.createElement("div");
           grid.className = "race-grid";
-          items.forEach(race => grid.appendChild(createRaceCardElement(race)));
-          groupEl.appendChild(grid);
+          items.forEach(r => grid.appendChild(createRaceCardElement(r)));
+          groupEl.append(h3, grid);
           container.appendChild(groupEl);
         });
       } else {
         groups.forEach(groupName => {
-          const items = TEMPLATES.filter(t => {
-            if (t.system !== groupName) return false;
-            if (!query) return true;
-            return t.title.toLowerCase().includes(query) || t.desc.toLowerCase().includes(query);
-          });
+          const items = TEMPLATES.filter(t => t.system === groupName && (!query || (t.title + t.desc).toLowerCase().includes(query)));
           if (!items.length) return;
-          totalMatches += items.length;
-
+          total += items.length;
           const groupEl = document.createElement("div");
           groupEl.className = "catalog-group";
-          const heading = document.createElement("h3");
-          heading.textContent = groupName;
-          groupEl.appendChild(heading);
-
+          const h3 = document.createElement("h3");
+          h3.textContent = groupName;
           const grid = document.createElement("div");
           grid.className = "catalog-grid";
           items.forEach(tpl => {
             const btn = document.createElement("button");
-            btn.className = "catalog-item";
             btn.type = "button";
-            const strong = document.createElement("strong");
-            strong.textContent = tpl.title;
-            const span = document.createElement("span");
-            span.textContent = tpl.desc;
-            btn.append(strong, span);
+            btn.className = "catalog-item";
+            btn.innerHTML = `<strong>${tpl.title}</strong><span>${tpl.desc}</span>`;
             btn.addEventListener("click", () => {
-              const newSheet = createSheetFromTemplate(tpl);
-              state.sheets.push(newSheet);
-              state.activeId = newSheet.id;
+              const s = createSheetFromTemplate(tpl);
+              state.sheets.push(s);
+              state.activeId = s.id;
               saveState();
               closePicker();
               render();
@@ -2559,17 +1599,13 @@
             });
             grid.appendChild(btn);
           });
-
-          groupEl.appendChild(grid);
+          groupEl.append(h3, grid);
           container.appendChild(groupEl);
         });
       }
 
-      if (!totalMatches) {
-        const empty = document.createElement("p");
-        empty.style.color = "var(--muted)";
-        empty.textContent = "Ничего не найдено по вашему запросу.";
-        container.appendChild(empty);
+      if (!total) {
+        container.innerHTML = `<p style="color:var(--muted);">Ничего не найдено.</p>`;
       }
     }
 
@@ -2578,12 +1614,10 @@
       document.getElementById("pickerModal").classList.add("open");
       document.getElementById("catalogSearch").focus();
     }
-
     function closePicker() {
       document.getElementById("pickerModal").classList.remove("open");
     }
 
-    // Delete with 10s undo
     function requestDeleteSheet(id) {
       const sheet = state.sheets.find(s => s.id === id);
       if (!sheet) return;
@@ -2591,69 +1625,41 @@
       document.getElementById("confirmDeleteName").textContent = `«${sheet.title}»`;
       document.getElementById("confirmDeleteModal").classList.add("open");
     }
-
     function closeConfirmDelete() {
       pendingDeleteId = null;
       document.getElementById("confirmDeleteModal").classList.remove("open");
     }
-
     function clearUndoToast() {
-      if (undoInterval) {
-        clearInterval(undoInterval);
-        undoInterval = null;
-      }
+      if (undoInterval) { clearInterval(undoInterval); undoInterval = null; }
       lastDeleted = null;
       document.getElementById("undoToast").classList.remove("show");
     }
-
     function showUndoToast(sheet) {
-      if (undoInterval) {
-        clearInterval(undoInterval);
-        undoInterval = null;
-      }
-
+      if (undoInterval) clearInterval(undoInterval);
       const toast = document.getElementById("undoToast");
-      const nameEl = document.getElementById("undoSheetName");
-      const countdownEl = document.getElementById("undoCountdown");
-      const progressEl = document.getElementById("undoProgress");
-
-      nameEl.textContent = `«${sheet.title}»`;
-      countdownEl.textContent = "10";
-      progressEl.style.transform = "scaleX(1)";
+      document.getElementById("undoSheetName").textContent = `«${sheet.title}»`;
+      document.getElementById("undoCountdown").textContent = "10";
       toast.classList.add("show");
-
       undoInterval = setInterval(() => {
         if (!lastDeleted) return clearUndoToast();
-        const remaining = Math.max(0, lastDeleted.expiresAt - Date.now());
-        countdownEl.textContent = Math.ceil(remaining / 1000);
-        progressEl.style.transform = `scaleX(${remaining / UNDO_DURATION_MS})`;
-        if (remaining <= 0) clearUndoToast();
+        const rem = Math.max(0, lastDeleted.expiresAt - Date.now());
+        document.getElementById("undoCountdown").textContent = Math.ceil(rem / 1000);
+        if (rem <= 0) clearUndoToast();
       }, 100);
     }
-
     function performDeleteSheet(id) {
-      const index = state.sheets.findIndex(s => s.id === id);
-      if (index === -1) return;
-      const sheet = state.sheets[index];
-
-      state.sheets.splice(index, 1);
+      const idx = state.sheets.findIndex(s => s.id === id);
+      if (idx === -1) return;
+      const sheet = state.sheets[idx];
+      state.sheets.splice(idx, 1);
       if (state.activeId === id) {
-        state.activeId = state.sheets.length
-          ? state.sheets[Math.min(index, state.sheets.length - 1)].id
-          : null;
+        state.activeId = state.sheets.length ? state.sheets[Math.min(idx, state.sheets.length - 1)].id : null;
       }
-
-      lastDeleted = {
-        sheet,
-        index,
-        expiresAt: Date.now() + UNDO_DURATION_MS
-      };
-
+      lastDeleted = { sheet, index: idx, expiresAt: Date.now() + UNDO_DURATION_MS };
       saveState();
       render();
       showUndoToast(sheet);
     }
-
     function restoreDeletedSheet() {
       if (!lastDeleted) return;
       const { sheet, index } = lastDeleted;
@@ -2663,31 +1669,6 @@
       saveState();
       render();
       showNotify(`Лист «${sheet.title}» восстановлен`, "ok");
-    }
-
-    // Avatar compression to 200x200 JPEG data URL
-    function compressImageToDataUrl(file, callback) {
-      const reader = new FileReader();
-      reader.onload = ev => {
-        const img = new Image();
-        img.onload = () => {
-          const canvas = document.createElement("canvas");
-          const size = 200;
-          canvas.width = size;
-          canvas.height = size;
-          const ctx = canvas.getContext("2d");
-          const ratio = Math.max(size / img.width, size / img.height);
-          const w = img.width * ratio;
-          const h = img.height * ratio;
-          const x = (size - w) / 2;
-          const y = (size - h) / 2;
-          ctx.drawImage(img, x, y, w, h);
-          callback(canvas.toDataURL("image/jpeg", 0.82));
-        };
-        img.onerror = () => showNotify("Не удалось загрузить изображение", "err");
-        img.src = ev.target.result;
-      };
-      reader.readAsDataURL(file);
     }
 
     function damageSymbol(val) {
@@ -2703,193 +1684,30 @@
         if (val > 0) box.classList.add(`dmg-${val}`);
         box.textContent = damageSymbol(val);
       } else {
-        if (val > 0) {
-          box.classList.add("on");
-          box.textContent = "✓";
-        } else {
-          box.textContent = "";
-        }
+        if (val > 0) { box.classList.add("on"); box.textContent = "✓"; }
+        else { box.textContent = ""; }
       }
     }
 
-
-
-    const HELP_TIPS = {
-      // Атрибуты
-      "Интеллект": "Скорость мышления, память, эрудиция, логика и анализ информации.",
-      "Смекалка": "Внимательность, быстрая реакция, сообразительность в стрессе и поиск деталей.",
-      "Решительность": "Сила духа, концентрация, упорство и способность не сдаваться.",
-      "Сила": "Физическая мощь, грузоподъёмность и базовый урон в ближнем бою.",
-      "Ловкость": "Координация, скорость движений, меткость, скрытность и уворот.",
-      "Выносливость": "Здоровье, сопротивление боли, болезням, ядам, холоду и усталости.",
-      "Внушительность": "Присутствие, харизма, способность производить сильное впечатление.",
-      "Харизма": "Привлекательность, обаяние, умение располагать и вдохновлять людей.",
-      "Манипулирование": "Умение убеждать, хитрить, торговаться и направлять других.",
-      "Самообладание": "Эмоциональный контроль, выдержка и защита от паники/давления.",
-      "Восприятие": "Острота чувств и наблюдательность (Classic WoD).",
-      "Внешность": "Физическая привлекательность и первое впечатление (Classic WoD).",
-      "Мощь": "Физическая сила духа/сущности (для Гайстов, Креве и сверхъестественных существ).",
-      "Изящество": "Ловкость и текучесть сверхъестественной сущности/Гайста.",
-      "Стойкость": "Выносливость и плотность сверхъестественной сущности/Гайста.",
-
-      // Основное / биография / сеттинг
-      "Имя": "Имя персонажа (синхронизируется с заголовком листа в шапке).",
-      "Игрок": "Имя игрока за столом.",
-      "Хроника": "Название кампании или истории, в которой участвует персонаж.",
-      "Концепт": "Краткая суть персонажа в 2–4 словах (например, «бывший хирург-беглец»).",
-      "Хищник": "Тип охоты вампира (V5): как он добывает кровь и какие бонусы/изъяны даёт.",
-      "Амбиция": "Долгосрочная цель персонажа в хронике.",
-      "Клан": "Клан вампира (V5) — определяет набор клановых Дисциплин и Изъян.",
-      "Сир": "Создатель вампира, обративший его в ночь Становления.",
-      "Желание": "Краткосрочная цель или мотив персонажа на текущую сцену/сессию.",
-      "Поколение": "Степень удалённости вампира от Каина/основателей; влияет на Силу крови и лимиты.",
-      "Резонанс": "Эмоциональный «вкус» или настроение крови жертвы (меланхолия, ярость, страсть и т.д.).",
-      "Надежда (Elpis)": "Светлая сторона души Прометейца; помогает сохранять связь с человечностью и восстанавливать Силу воли.",
-      "Мучение (Torment)": "Тёмный импульс и боль Прометейца; восстанавливает Силу воли ценой мрачных последствий.",
-      "Происхождение": "Откуда и как был создан Прометеец (например, плоть, кость, машина).",
-      "Очищение": "Путь преображения Прометейца через испытания к человечности.",
-      "Роль": "Текущая жизненная роль или маска Прометейца среди людей.",
-      "Бремя": "Личная трагедия или долг Пожирателя грехов, связанный со смертью.",
-      "Корень": "Источник связи Пожирателя грехов с загробным миром/гайстом.",
-      "Креве": "Сообщество Пожирателей грехов, объединившихся общими целями.",
-      "Цветение": "Сверхъестественное проявление/развитие Пожирателя грехов.",
-      "Архетип креве": "Общий стиль или специализация группы Креве.",
-      "Гильдия": "Традиция или специализация Мумии.",
-      "Указ": "Священный приказ или предназначение Мумии.",
-      "Баланс": "Гармония или перекос между душой, судьбой и памятью Мумии.",
-      "Судья": "Высшая сила или сущность, задающая цикл возрождения Мумии.",
-      "Имя Мерета": "Древнее имя или титул Мумии.",
-      "Путь": "Магический Путь пробуждения мага (определяет правящие Арканы).",
-      "Орден": "Магический орден, к которому принадлежит маг.",
-      "Кабала": "Небольшое братство/группа магов для совместной практики.",
-      "Игла": "Связь Подменыша с миром снов и фейри (Астрал/Грёзы).",
-      "Нить": "Связь Подменыша с реальным смертным миром.",
-      "Облик (Seeming)": "Роль и форма Подменыша, полученная в Аркадии.",
-      "Кит (Kith)": "Особая сверхъестественная специализация или талант Подменыша.",
-      "Двор": "Сезонный или иной двор Подменыша (Весна, Лето, Осень, Зима и др.).",
-      "Покровитель": "Дух-покровитель или тотем стаи/оборотня (W5).",
-      "Предзнаменование": "Ауспиций / предзнаменование рождения оборотня (W5).",
-      "Племя": "Племя Гару (оборотней) в W5.",
-      "Натура": "Истинная сущность персонажа в Classic WoD.",
-      "Маска": "То, как персонаж ведёт себя перед окружающими в Classic WoD.",
-      "Основная добродетель": "Ведущая добродетель охотника в Classic WoD.",
-      "Кредо": "Идеология или взгляд охотника на сверхъестественное.",
-      "Стартовая убеждённость": "Начальный уровень веры/убеждённости охотника.",
-
-      // Производные и характеристики
-      "Размер": "Габариты существа (обычный человек = 5). Влияет на максимум Здоровья.",
-      "Защита": "Меньшее из (Смекалка, Ловкость) + Атлетика (в CofD 2e). Вычитается из пула атаки.",
-      "Мод. инициативы": "Ловкость + Самообладание (+ модификатор оружия). Определяет порядок ходов.",
-      "Скорость": "Сила + Ловкость + 5 (в CofD 2e). Дистанция перемещения за ход.",
-      "Броня": "До слэша — обычная броня, после слэша — баллистическая.",
-      "Опыт": "Очки опыта для покупки и повышения черт.",
-      "Всего опыта": "Общее количество заработанного за игру опыта.",
-      "Потрачено опыта": "Количество уже израсходованного опыта.",
-      "Опыт купороса": "Особый опыт Прометейцев за прохождение этапов Очищения.",
-      "Арканный опыт": "Опыт мага, который можно тратить только на Арканы и связанные черты.",
-      "Добродетель": "Светлая черта характера; следование ей помогает восстанавливать Силу воли.",
-      "Порок": "Тёмная черта характера; потакание ей помогает восстанавливать Силу воли.",
-      "Азот": "Сверхъестественная сила Прометейца; определяет максимум Пироса и уровень.",
-      "Пирос": "Внутреннее пламя/топливо для Трансмутаций и исцеления Прометейцев.",
-      "Паломничество": "Путь Прометейца к обретению человечности и завершению странствий.",
-      "Биты": "Малые единицы прогресса (5 бит = 1 пункт опыта в CofD 2e).",
-      "Биты купороса": "Малые единицы опыта Очищения/купороса.",
-      "Плазма": "Энергия призраков и Пожирателей грехов для Наваждений и сверхъестественных сил.",
-      "Синергия": "Уровень гармонии и связи между Пожирателем грехов и его Гайстом.",
-      "Община (Congregation)": "Ресурс/влияние сообщества Креве.",
-      "Эзотерия (Esotery)": "Мистический ресурс или знание Креве.",
-      "Секхем": "Энергия и духовная сила древней Мумии.",
-      "Память": "Связь Мумии с прошлыми жизнями и воспоминаниями.",
-      "Целостность": "Внутренняя цельность и моральный стержень персонажа.",
-      "Гнозис": "Сила магии, лимит заклинаний и уровень Пробуждения мага.",
-      "Мудрость": "Мера нравственности и контроля мага над Парадоксом.",
-      "Мана": "Магическая энергия, питающая заклинания мага.",
-      "Безумие (Bedlam)": "Состояние магической нестабильности и потери контроля.",
-      "Клеймо (Brand)": "Видимый или мистический след Парадокса/магии на маге.",
-      "Инструменты Аркан": "Предметы, символы и жесты, помогающие фокусировать магию.",
-      "Эссенция": "Мистическая энергия фамильяра или духа.",
-      "Вирд": "Сверхъестественная сила Подменыша, определяющая мощь чар и лимиты.",
-      "Гламур": "Энергия фейских эмоций и чар Подменыша.",
-      "Ясность": "Рассудок Подменыша и способность отличать реальность от Грёз.",
-      "Голод": "Жажда крови вампира (V5, от 0 до 5). Кубики Голода заменяют обычные d10.",
-      "Ярость": "Внутренний гнев и ярость оборотня (W5).",
-      "Человечность": "Моральный ориентир вампира (V5).",
-      "Сила крови": "Мощь крови вампира (V5): бонусы к лечению, всплеску и тяжесть изъяна.",
-      "Харано": "Глубокая тоска, скорбь и отчаяние оборотня (W5).",
-      "Хауглоск": "Неукротимая ярость и ненависть оборотня (W5).",
-      "Убеждённость": "Внутренняя вера и сила охотника (Classic WoD).",
-      "Здоровье": "Шкала жизненных сил и ран персонажа.",
-      "Сила воли": "Психическая стойкость; тратится на бонусы к броскам или сопротивление.",
-
-      // Навыки и способности (CofD / WoD)
-      "Академические знания": "Учёба, история, литература, гуманитарные науки и исследования.",
-      "Компьютеры": "Программирование, взлом, работа с сетями и цифровой техникой.",
-      "Ремесло": "Создание, починка и модификация предметов руками.",
-      "Расследование": "Поиск улик, допросы, анализ фактов и дедукция.",
-      "Медицина": "Оказание помощи раненым, диагностика, лечение и анатомия.",
-      "Оккультизм": "Знание сверхъестественного, ритуалов, существ и тайных традиций.",
-      "Политика": "Власть, бюрократия, влияние в организациях и закулисные игры.",
-      "Наука": "Физика, химия, биология, математика и научный метод.",
-      "Атлетика": "Бег, прыжки, плавание, лазание, акробатика и метание.",
-      "Драка": "Рукопашный бой без оружия, захваты, броски и уличные драки.",
-      "Вождение": "Управление автомобилями, мотоциклами и другой техникой.",
-      "Стрельба": "Точная стрельба из пистолетов, винтовок, дробовиков и луков/арбалетов.",
-      "Воровство": "Карманные кражи, взлом замков, ловкость рук и незаметное обращение с вещами.",
-      "Скрытность": "Умение прятаться, двигаться бесшумно, следить и устраивать засады.",
-      "Выживание": "Ориентирование, поиск воды/пищи, укрытие и жизнь в дикой природе.",
-      "Холодное оружие": "Бой ножами, мечами, топорами, дубинками и копьями.",
-      "Ближний бой": "Бой холодным и подручным оружием в ближнем бою.",
-      "Знание животных": "Понимание, дрессировка и обращение с животными.",
-      "Эмпатия": "Умение считывать эмоции, мотивы и скрытые чувства людей.",
-      "Выразительность": "Актёрская игра, выступления, пение и яркая самоподача.",
-      "Запугивание": "Угрозы, давление, допрос силой и подавление воли.",
-      "Убеждение": "Аргументация, переговоры, дипломатия и переубеждение.",
-      "Светское общение": "Умение держаться в обществе, находить контакты и вести беседы.",
-      "Знание улиц": "Ориентация в криминальной и городской среде, слухи и контакты.",
-      "Хитрость": "Обман, блеф, притворство и введение в заблуждение.",
-      "Бдительность": "Внимательность к окружению и умение вовремя заметить угрозу (Classic WoD).",
-      "Внимательность": "Умение замечать мелкие детали, подсказки и перемены вокруг.",
-      "Уклонение": "Уход от атак и опасности в бою (Classic WoD).",
-      "Интуиция": "Предчувствие и внутреннее чутьё (Classic WoD).",
-      "Лидерство": "Умение вести за собой, вдохновлять и отдавать приказы.",
-      "Этикет": "Знание правил поведения, протокола и социальных норм.",
-      "Проницательность": "Способность видеть суть вещей и мотивы людей.",
-      "Исполнение": "Публичные выступления, музыка, театр или шоу.",
-      "Финансы": "Деньги, инвестиции, бухгалтерия, сделки и экономика.",
-      "Технологии": "Работа с гаджетами, электроникой и современными системами.",
-      "Подрывное дело": "Взрывчатые вещества, минирование и подрывные работы.",
-      "Безопасность": "Системы охраны, сигнализации, замки и защита объектов.",
-      "Бюрократия": "Документы, регламенты, разрешения и государственные структуры.",
-      "Закон": "Юриспруденция, права, контракты и судебная практика.",
-      "Лингвистика": "Иностранные языки, переводы, диалекты и шифры.",
-      "Исследования": "Работа с архивами, базами данных и источниками информации."
-    };
-
-    function createHelpTip(text) {
-      if (!text) return null;
+    function createHelpTip(label) {
+      const cleanLabel = (label || "").trim();
+      let tipText = TIPS[cleanLabel];
+      if (!tipText) {
+        if (cleanLabel.startsWith("Дисциплина")) tipText = "Сверхъестественная сила вампира. Выбирайте дисциплины 1 и 2 уровней при создании.";
+        else if (cleanLabel.startsWith("Доп. преимущество")) tipText = "Дополнительное преимущество из списка правил или согласованное с ведущим.";
+        else return null;
+      }
       const tip = document.createElement("span");
       tip.className = "help-tip";
-      tip.tabIndex = 0;
       tip.textContent = "?";
-      tip.setAttribute("data-tip", text);
+      tip.tabIndex = 0;
+      tip.setAttribute("role", "button");
+      tip.setAttribute("aria-label", `Подсказка: ${cleanLabel}`);
+      tip.dataset.tipTitle = cleanLabel;
+      tip.dataset.tipText = tipText;
       return tip;
     }
 
-    function lookupHelpTip(label) {
-      if (!label) return null;
-      if (HELP_TIPS[label]) return HELP_TIPS[label];
-      const clean = label.split(" (")[0].trim();
-      if (HELP_TIPS[clean]) return HELP_TIPS[clean];
-      if (label.startsWith("Достоинство")) return "Особое преимущество или способность персонажа (1–5 точек).";
-      if (label.startsWith("Дисциплина")) return "Сверхъестественная вампирская дисциплина и её уровень.";
-      if (label.startsWith("Наваждение")) return "Сверхъестественная сила, связанная со смертью и загробным миром.";
-      if (label.startsWith("Церемония")) return "Ритуал или обряд Креве/Пожирателей грехов.";
-      if (label.startsWith("Черта")) return "Дополнительная черта, преимущество или недостаток персонажа.";
-      if (label.startsWith("Биография")) return "Важный факт предыстории или биографии персонажа.";
-      return `Характеристика или параметр «${clean}» — определяет возможности персонажа в соответствующей ситуации.`;
-    }
-
-    // Main Render
     function render() {
       const empty = document.getElementById("emptyState");
       const workspace = document.getElementById("workspace");
@@ -2899,18 +1717,42 @@
       if (!state.sheets.length) {
         empty.hidden = false;
         workspace.hidden = true;
-    
-    // Rules Modal tabs
-    document.querySelectorAll("#rulesTabs .pill").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("#rulesTabs .pill").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        const target = btn.dataset.rulesTab;
-        document.querySelectorAll(".rules-panel").forEach(p => {
-          p.hidden = p.dataset.rulesPanel !== target;
-        });
-      });
+        // --- Мгновенные всплывающие подсказки при наведении на "?" ---
+    const floatingTooltip = document.getElementById("floatingTooltip");
+    function showFloatingTip(target) {
+      if (!target || !target.dataset.tipText) return;
+      floatingTooltip.innerHTML = `<strong>${target.dataset.tipTitle || ""}</strong>${target.dataset.tipText}`;
+      floatingTooltip.classList.add("show");
+      floatingTooltip.setAttribute("aria-hidden", "false");
+      const rect = target.getBoundingClientRect();
+      const ttRect = floatingTooltip.getBoundingClientRect();
+      let left = rect.left + rect.width / 2 - ttRect.width / 2;
+      let top = rect.top - ttRect.height - 10;
+      if (left < 10) left = 10;
+      if (left + ttRect.width > window.innerWidth - 10) left = window.innerWidth - ttRect.width - 10;
+      if (top < 10) top = rect.bottom + 10;
+      floatingTooltip.style.left = `${left}px`;
+      floatingTooltip.style.top = `${top}px`;
+    }
+    function hideFloatingTip() {
+      floatingTooltip.classList.remove("show");
+      floatingTooltip.setAttribute("aria-hidden", "true");
+    }
+    document.addEventListener("mouseover", e => {
+      const tip = e.target.closest(".help-tip");
+      if (tip) showFloatingTip(tip);
     });
+    document.addEventListener("mouseout", e => {
+      if (e.target.closest(".help-tip")) hideFloatingTip();
+    });
+    document.addEventListener("focusin", e => {
+      const tip = e.target.closest(".help-tip");
+      if (tip) showFloatingTip(tip);
+    });
+    document.addEventListener("focusout", e => {
+      if (e.target.closest(".help-tip")) hideFloatingTip();
+    });
+    window.addEventListener("scroll", hideFloatingTip, { passive: true });
 
     renderHeroRaces();
         return;
@@ -2918,35 +1760,21 @@
 
       empty.hidden = true;
       workspace.hidden = false;
-
-      if (!state.sheets.some(s => s.id === state.activeId)) {
-        state.activeId = state.sheets[0].id;
-      }
+      if (!state.sheets.some(s => s.id === state.activeId)) state.activeId = state.sheets[0].id;
 
       tabsEl.innerHTML = "";
       state.sheets.forEach(sheet => {
         const tab = document.createElement("div");
         tab.className = "tab" + (sheet.id === state.activeId ? " active" : "");
-
-        const label = document.createElement("span");
-        label.textContent = sheet.title;
-        tab.addEventListener("click", () => {
-          state.activeId = sheet.id;
-          saveState();
-          render();
-        });
-
+        const span = document.createElement("span");
+        span.textContent = sheet.title;
+        tab.addEventListener("click", () => { state.activeId = sheet.id; saveState(); render(); });
         const closeBtn = document.createElement("button");
-        closeBtn.className = "tab-close";
         closeBtn.type = "button";
-        closeBtn.title = "Удалить лист";
+        closeBtn.className = "tab-close";
         closeBtn.textContent = "×";
-        closeBtn.addEventListener("click", e => {
-          e.stopPropagation();
-          requestDeleteSheet(sheet.id);
-        });
-
-        tab.append(label, closeBtn);
+        closeBtn.addEventListener("click", e => { e.stopPropagation(); requestDeleteSheet(sheet.id); });
+        tab.append(span, closeBtn);
         tabsEl.appendChild(tab);
       });
 
@@ -2955,173 +1783,75 @@
       viewEl.innerHTML = "";
       if (!tpl) return;
 
-      if (!active.data) active.data = { fields: {}, dots: {}, dotLabels: {}, pools: {}, textboxes: {}, avatar: null };
-      if (!active.data.fields) active.data.fields = {};
-      if (!active.data.dots) active.data.dots = {};
-      if (!active.data.dotLabels) active.data.dotLabels = {};
-      if (!active.data.pools) active.data.pools = {};
-      if (!active.data.textboxes) active.data.textboxes = {};
-
       const card = document.createElement("div");
       card.className = "sheet-card";
 
       const header = document.createElement("div");
       header.className = "sheet-header";
-
       const identity = document.createElement("div");
       identity.className = "sheet-identity";
-
-      const avatarBox = document.createElement("div");
-      avatarBox.className = "avatar-box" + (active.data.avatar ? " has-img" : "");
-      avatarBox.title = "Нажмите, чтобы загрузить портрет";
-
-      const avatarInput = document.createElement("input");
-      avatarInput.type = "file";
-      avatarInput.accept = "image/*";
-      avatarInput.hidden = true;
-
-      const renderAvatarInner = () => {
-        avatarBox.innerHTML = "";
-        avatarBox.classList.toggle("has-img", !!active.data.avatar);
-        if (active.data.avatar) {
-          const img = document.createElement("img");
-          img.src = active.data.avatar;
-          img.alt = "Портрет персонажа";
-          avatarBox.appendChild(img);
-
-          const removeBtn = document.createElement("button");
-          removeBtn.type = "button";
-          removeBtn.className = "avatar-remove";
-          removeBtn.title = "Удалить портрет";
-          removeBtn.textContent = "×";
-          removeBtn.addEventListener("click", e => {
-            e.stopPropagation();
-            active.data.avatar = null;
-            saveState();
-            renderAvatarInner();
-          });
-          avatarBox.appendChild(removeBtn);
-        } else {
-          const ph = document.createElement("div");
-          ph.className = "avatar-placeholder";
-          ph.innerHTML = "Портрет<br>+ фото";
-          avatarBox.appendChild(ph);
-        }
-        avatarBox.appendChild(avatarInput);
-      };
-
-      avatarBox.addEventListener("click", () => avatarInput.click());
-      avatarInput.addEventListener("change", e => {
-        const file = e.target.files[0];
-        if (!file) return;
-        compressImageToDataUrl(file, dataUrl => {
-          active.data.avatar = dataUrl;
-          saveState();
-          renderAvatarInner();
-          showNotify("Портрет сохранён", "ok");
-        });
-        e.target.value = "";
-      });
-      renderAvatarInner();
 
       const titleWrap = document.createElement("div");
       titleWrap.className = "title-wrap";
       const sys = document.createElement("div");
       sys.className = "sheet-system";
       sys.textContent = tpl.system;
-
       const titleInput = document.createElement("input");
-      titleInput.className = "sheet-title-input";
       titleInput.type = "text";
+      titleInput.className = "sheet-title-input";
       titleInput.value = active.title;
       titleInput.addEventListener("input", () => {
         active.title = titleInput.value || tpl.title;
-        const namePart = active.title.split(" — ")[0].trim();
-        tpl.sections.forEach((sec, sIdx) => {
-          if (sec.type === "fields") {
-            sec.items.forEach((lbl, iIdx) => {
-              if (lbl === "Имя" && namePart) {
-                active.data.fields[`${sIdx}_${iIdx}`] = namePart;
-              }
-            });
-          }
-        });
         saveState();
         const activeTabLabel = tabsEl.querySelector(".tab.active span");
         if (activeTabLabel) activeTabLabel.textContent = active.title;
       });
       titleWrap.append(sys, titleInput);
-      identity.append(avatarBox, titleWrap);
+      identity.appendChild(titleWrap);
 
       const actions = document.createElement("div");
       actions.className = "sheet-actions";
-
       const dupBtn = document.createElement("button");
-      dupBtn.className = "btn btn-sm";
       dupBtn.type = "button";
+      dupBtn.className = "btn btn-sm";
       dupBtn.textContent = "Дублировать";
       dupBtn.addEventListener("click", () => duplicateSheet(active.id));
-
-      const printBtn = document.createElement("button");
-      printBtn.className = "btn btn-sm";
-      printBtn.type = "button";
-      printBtn.textContent = "Печать / PDF";
-      printBtn.addEventListener("click", () => window.print());
-
       const delBtn = document.createElement("button");
-      delBtn.className = "btn btn-danger btn-sm";
       delBtn.type = "button";
+      delBtn.className = "btn btn-danger btn-sm";
       delBtn.textContent = "Удалить";
       delBtn.addEventListener("click", () => requestDeleteSheet(active.id));
+      actions.append(dupBtn, delBtn);
 
-      actions.append(dupBtn, printBtn, delBtn);
       header.append(identity, actions);
       card.appendChild(header);
 
-      // Sections
+      if (tpl.ruleNote) {
+        const note = document.createElement("div");
+        note.className = "rules-banner";
+        note.innerHTML = `<strong>Правила листа:</strong> ${tpl.ruleNote}`;
+        card.appendChild(note);
+      }
+
       tpl.sections.forEach((sec, sIdx) => {
         const secEl = document.createElement("section");
         secEl.className = "section";
-
-        if (!active.data.collapsedSections) active.data.collapsedSections = {};
-        const secKey = String(sIdx);
-        const isCollapsed = !!active.data.collapsedSections[secKey];
-        if (isCollapsed) secEl.classList.add("collapsed");
-
         const h = document.createElement("h3");
         h.className = "section-title";
         const hLeft = document.createElement("span");
         hLeft.className = "section-title-left";
         hLeft.textContent = sec.title;
-        const secTip = createHelpTip(lookupHelpTip(sec.title));
-        if (secTip) hLeft.appendChild(secTip);
         h.appendChild(hLeft);
-
-        const hRight = document.createElement("span");
-        hRight.style.display = "inline-flex";
-        hRight.style.alignItems = "center";
-        hRight.style.gap = "8px";
-
-        if (sec.type === "pools" && sec.items.some(it => it.kind === "damage")) {
-          const legend = document.createElement("span");
-          legend.className = "damage-legend";
-          legend.textContent = "Урон: пусто → / (bashing) → X (lethal) → * (aggravated)";
-          hRight.appendChild(legend);
-        }
 
         const toggleBtn = document.createElement("button");
         toggleBtn.type = "button";
         toggleBtn.className = "section-toggle-btn";
-        toggleBtn.textContent = isCollapsed ? "▾ Развернуть" : "▴ Свернуть";
+        toggleBtn.textContent = "▴ Свернуть";
         toggleBtn.addEventListener("click", () => {
-          const nextCollapsed = !secEl.classList.contains("collapsed");
-          secEl.classList.toggle("collapsed", nextCollapsed);
-          toggleBtn.textContent = nextCollapsed ? "▾ Развернуть" : "▴ Свернуть";
-          active.data.collapsedSections[secKey] = nextCollapsed;
-          saveState();
+          const col = secEl.classList.toggle("collapsed");
+          toggleBtn.textContent = col ? "▾ Развернуть" : "▴ Свернуть";
         });
-        hRight.appendChild(toggleBtn);
-        h.appendChild(hRight);
+        h.appendChild(toggleBtn);
         secEl.appendChild(h);
 
         const secBody = document.createElement("div");
@@ -3130,34 +1860,22 @@
         if (sec.type === "fields") {
           const grid = document.createElement("div");
           grid.className = "grid";
-          sec.items.forEach((labelText, iIdx) => {
+          sec.items.forEach((lblText, iIdx) => {
             const key = `${sIdx}_${iIdx}`;
             const wrap = document.createElement("div");
             wrap.className = "field";
-            const label = document.createElement("label");
-            label.textContent = labelText;
-            const fTip = createHelpTip(lookupHelpTip(labelText));
-            if (fTip) label.appendChild(fTip);
-            const input = document.createElement("input");
-            input.type = "text";
-            input.value = active.data.fields[key] || "";
-            input.addEventListener("input", () => {
-              active.data.fields[key] = input.value;
-              if (labelText === "Имя" && input.value.trim()) {
-                const baseTpl = tpl.title.split(" — ")[0];
-                const nextTitle = `${input.value.trim()} — ${baseTpl}`;
-                active.title = nextTitle;
-                titleInput.value = nextTitle;
-                const activeTabLabel = tabsEl.querySelector(".tab.active span");
-                if (activeTabLabel) activeTabLabel.textContent = nextTitle;
-              }
-              saveState();
-            });
-            wrap.append(label, input);
+            const lbl = document.createElement("label");
+            lbl.textContent = lblText;
+            const tip = createHelpTip(lblText);
+            if (tip) lbl.appendChild(tip);
+            const inp = document.createElement("input");
+            inp.type = "text";
+            inp.value = active.data.fields[key] || "";
+            inp.addEventListener("input", () => { active.data.fields[key] = inp.value; saveState(); });
+            wrap.append(lbl, inp);
             grid.appendChild(wrap);
           });
           secBody.appendChild(grid);
-
         } else if (sec.type === "dots") {
           const grid = document.createElement("div");
           grid.className = "grid";
@@ -3165,137 +1883,90 @@
             const key = `${sIdx}_${iIdx}`;
             const row = document.createElement("div");
             row.className = "rating-row";
-
+            const wrap = document.createElement("span");
+            wrap.className = "rating-label-wrap";
             if (item.editable) {
-              const wrap = document.createElement("span");
-              wrap.className = "rating-label-wrap";
-              const nameInput = document.createElement("input");
-              nameInput.className = "rating-name-input";
-              nameInput.type = "text";
-              nameInput.value = active.data.dotLabels[key] ?? item.label;
-              nameInput.addEventListener("input", () => {
-                active.data.dotLabels[key] = nameInput.value;
-                saveState();
-              });
-              wrap.appendChild(nameInput);
-              const eTip = createHelpTip(lookupHelpTip(active.data.dotLabels[key] || item.label));
-              if (eTip) wrap.appendChild(eTip);
-              row.appendChild(wrap);
+              const nameInp = document.createElement("input");
+              nameInp.type = "text";
+              nameInp.className = "rating-name-input";
+              nameInp.value = active.data.dotLabels[key] ?? item.label;
+              nameInp.addEventListener("input", () => { active.data.dotLabels[key] = nameInp.value; saveState(); });
+              wrap.appendChild(nameInp);
             } else {
-              const wrap = document.createElement("span");
-              wrap.className = "rating-label-wrap";
-              const span = document.createElement("span");
-              span.textContent = item.label;
-              wrap.appendChild(span);
-              const dTip = createHelpTip(lookupHelpTip(item.label));
-              if (dTip) wrap.appendChild(dTip);
-              row.appendChild(wrap);
+              const s = document.createElement("span");
+              s.textContent = item.label;
+              wrap.appendChild(s);
             }
+            const tip = createHelpTip(item.label);
+            if (tip) wrap.appendChild(tip);
+            row.appendChild(wrap);
 
             const dotsWrap = document.createElement("div");
             dotsWrap.className = "markers";
-            const dotBtns = [];
-
-            const syncDots = value => {
-              dotBtns.forEach((btn, idx) => {
-                btn.classList.toggle("filled", idx < value);
-              });
-            };
-
+            const btns = [];
+            const sync = val => btns.forEach((b, idx) => b.classList.toggle("filled", idx < val));
             for (let d = 1; d <= item.max; d++) {
               const dot = document.createElement("button");
               dot.type = "button";
               dot.className = "dot";
               dot.addEventListener("click", () => {
-                const current = active.data.dots[key] || 0;
-                const next = current === d ? d - 1 : d;
+                const cur = active.data.dots[key] || 0;
+                const next = cur === d ? d - 1 : d;
                 active.data.dots[key] = next;
                 saveState();
-                syncDots(next);
+                sync(next);
               });
-              dotBtns.push(dot);
+              btns.push(dot);
               dotsWrap.appendChild(dot);
             }
-            syncDots(active.data.dots[key] || 0);
-
+            sync(active.data.dots[key] || 0);
             row.appendChild(dotsWrap);
             grid.appendChild(row);
           });
           secBody.appendChild(grid);
-
         } else if (sec.type === "pools") {
           const grid = document.createElement("div");
           grid.className = "grid-wide";
           sec.items.forEach((item, iIdx) => {
             const key = `${sIdx}_${iIdx}`;
-            if (!Array.isArray(active.data.pools[key])) {
-              active.data.pools[key] = Array(item.count).fill(0);
-            }
-            const values = active.data.pools[key];
-            const poolCard = document.createElement("div");
-            poolCard.className = "pool-card";
-
+            if (!Array.isArray(active.data.pools[key])) active.data.pools[key] = Array(item.count).fill(0);
+            const vals = active.data.pools[key];
+            const pCard = document.createElement("div");
+            pCard.className = "pool-card";
             const head = document.createElement("div");
             head.className = "pool-head";
             const name = document.createElement("span");
             name.textContent = item.label;
-            const pTip = createHelpTip(lookupHelpTip(item.label));
-            if (pTip) name.appendChild(pTip);
-
-            const meta = document.createElement("div");
-            meta.className = "pool-meta";
+            const tip = createHelpTip(item.label);
+            if (tip) name.appendChild(tip);
             const counter = document.createElement("span");
             counter.className = "pool-counter";
+            const updCounter = () => { counter.textContent = `${vals.filter(v => v > 0).length} / ${vals.length}`; };
+            head.append(name, counter);
 
-            const updateCounter = () => {
-              const markedCount = values.filter(v => v > 0).length;
-              counter.textContent = `${markedCount} / ${values.length}`;
-            };
-
-            const resetBtn = document.createElement("button");
-            resetBtn.type = "button";
-            resetBtn.className = "btn btn-xs pool-reset-btn";
-            resetBtn.textContent = "Сброс";
-            resetBtn.title = "Очистить шкалу";
-
-            meta.append(counter, resetBtn);
-            head.append(name, meta);
-
-            const boxesWrap = document.createElement("div");
-            boxesWrap.className = "markers";
-            boxesWrap.style.justifyContent = "flex-start";
-            const boxBtns = [];
-
-            values.forEach((val, bIdx) => {
+            const boxes = document.createElement("div");
+            boxes.className = "markers";
+            boxes.style.justifyContent = "flex-start";
+            vals.forEach((v, bIdx) => {
               const box = document.createElement("button");
               box.type = "button";
               box.className = "box";
-              updateBoxAppearance(box, item.kind, val);
+              updateBoxAppearance(box, item.kind, v);
               box.addEventListener("click", () => {
-                const cur = values[bIdx] || 0;
+                const cur = vals[bIdx] || 0;
                 const next = item.kind === "damage" ? (cur + 1) % 4 : (cur ? 0 : 1);
-                values[bIdx] = next;
+                vals[bIdx] = next;
                 saveState();
                 updateBoxAppearance(box, item.kind, next);
-                updateCounter();
+                updCounter();
               });
-              boxBtns.push(box);
-              boxesWrap.appendChild(box);
+              boxes.appendChild(box);
             });
-
-            resetBtn.addEventListener("click", () => {
-              values.fill(0);
-              saveState();
-              boxBtns.forEach(b => updateBoxAppearance(b, item.kind, 0));
-              updateCounter();
-            });
-
-            updateCounter();
-            poolCard.append(head, boxesWrap);
-            grid.appendChild(poolCard);
+            updCounter();
+            pCard.append(head, boxes);
+            grid.appendChild(pCard);
           });
           secBody.appendChild(grid);
-
         } else if (sec.type === "textboxes") {
           const grid = document.createElement("div");
           grid.className = "grid-wide";
@@ -3303,42 +1974,20 @@
             const key = `${sIdx}_${iIdx}`;
             const details = document.createElement("details");
             details.className = "textbox-details";
-
+            details.open = true;
             const summary = document.createElement("summary");
-            const sTitle = document.createElement("span");
-            sTitle.className = "summary-title";
-            const dot = document.createElement("span");
-            dot.className = "note-dot";
-            dot.title = "Есть текст";
-            const textSpan = document.createElement("span");
-            textSpan.textContent = boxTitle;
-            sTitle.append(dot, textSpan);
-
-            const badge = document.createElement("span");
-            badge.className = "summary-badge";
-            badge.textContent = "Открыть";
-            summary.append(sTitle, badge);
-
+            summary.innerHTML = `<span class="summary-title"><span class="note-dot"></span><span>${boxTitle}</span></span><span class="summary-badge">Блок</span>`;
+            const tbTip = createHelpTip(boxTitle);
+            if (tbTip) {
+              tbTip.addEventListener("click", ev => { ev.preventDefault(); ev.stopPropagation(); });
+              summary.querySelector(".summary-title").appendChild(tbTip);
+            }
             const area = document.createElement("textarea");
             area.className = "textbox-area";
-            area.placeholder = "Напишите заметки...";
             area.value = active.data.textboxes[key] || "";
-
-            const syncHasContent = () => {
-              details.classList.toggle("has-content", area.value.trim().length > 0);
-            };
-            syncHasContent();
-
-            details.addEventListener("toggle", () => {
-              badge.textContent = details.open ? "Свернуть" : "Открыть";
-            });
-
-            area.addEventListener("input", () => {
-              active.data.textboxes[key] = area.value;
-              syncHasContent();
-              saveState();
-            });
-
+            const syncHas = () => details.classList.toggle("has-content", area.value.trim().length > 0);
+            syncHas();
+            area.addEventListener("input", () => { active.data.textboxes[key] = area.value; syncHas(); saveState(); });
             details.append(summary, area);
             grid.appendChild(details);
           });
@@ -3352,17 +2001,12 @@
       viewEl.appendChild(card);
     }
 
-    // Dice Roller logic
-    function rollD10() {
-      return Math.floor(Math.random() * 10) + 1;
-    }
-
+    function rollD10() { return Math.floor(Math.random() * 10) + 1; }
     function performDiceRoll() {
       const resultBox = document.getElementById("diceResultBox");
       const summaryEl = document.getElementById("diceSummary");
       const chipsEl = document.getElementById("diceChips");
       const historyEl = document.getElementById("diceHistory");
-
       chipsEl.innerHTML = "";
       summaryEl.innerHTML = "";
       resultBox.hidden = false;
@@ -3371,202 +2015,98 @@
         const pool = Math.max(1, Math.min(30, parseInt(document.getElementById("cofdPool").value, 10) || 1));
         const again = parseInt(document.getElementById("cofdAgain").value, 10);
         const results = [];
-        let queue = pool;
-        let safety = 0;
-
+        let queue = pool, safety = 0;
         while (queue > 0 && safety < 150) {
-          queue--;
-          safety++;
+          queue--; safety++;
           const r = rollD10();
-          const isSuccess = r >= 8;
-          const isExplode = again > 0 && r >= again;
-          results.push({ r, isSuccess, isExplode });
-          if (isExplode) queue++;
+          results.push({ r, isSuccess: r >= 8, isExplode: again > 0 && r >= again });
+          if (again > 0 && r >= again) queue++;
         }
-
-        const successes = results.filter(x => x.isSuccess).length;
-        const label = again > 0 ? `${again}-again` : "No again";
-        summaryEl.textContent = `Успехов: ${successes} (пул ${pool}, ${label})`;
-
+        const succ = results.filter(x => x.isSuccess).length;
+        summaryEl.textContent = `Успехов: ${succ} (пул ${pool}, ${again > 0 ? again + "-again" : "No again"})`;
         results.forEach(x => {
-          const chip = document.createElement("span");
-          chip.className = "die-chip" + (x.isExplode ? " exploded" : x.isSuccess ? " success" : "");
-          chip.textContent = x.r;
-          chipsEl.appendChild(chip);
+          const ch = document.createElement("span");
+          ch.className = "die-chip" + (x.isExplode ? " exploded" : x.isSuccess ? " success" : "");
+          ch.textContent = x.r;
+          chipsEl.appendChild(ch);
         });
-
-        diceHistory.unshift({
-          mode: "CofD 2e",
-          text: `Пул ${pool} (${label}) → ${successes} усп.`,
-          rolls: results.map(x => x.r).join(", ")
-        });
+        diceHistory.unshift({ mode: "d10", text: `Пул ${pool} → ${succ} усп.`, rolls: results.map(x => x.r).join(", ") });
       } else {
-        const totalPool = Math.max(1, Math.min(30, parseInt(document.getElementById("wodPool").value, 10) || 1));
-        const hungerCount = Math.max(0, Math.min(totalPool, parseInt(document.getElementById("wodHunger").value, 10) || 0));
-        const normalCount = totalPool - hungerCount;
-
+        const total = Math.max(1, Math.min(30, parseInt(document.getElementById("wodPool").value, 10) || 1));
+        const hunger = Math.max(0, Math.min(total, parseInt(document.getElementById("wodHunger").value, 10) || 0));
         const results = [];
-        for (let i = 0; i < normalCount; i++) results.push({ r: rollD10(), hunger: false });
-        for (let i = 0; i < hungerCount; i++) results.push({ r: rollD10(), hunger: true });
-
-        let successes = 0;
-        let tens = 0;
-        let hungerTens = 0;
-        let hungerOnes = 0;
-
+        for (let i = 0; i < total - hunger; i++) results.push({ r: rollD10(), hunger: false });
+        for (let i = 0; i < hunger; i++) results.push({ r: rollD10(), hunger: true });
+        let succ = 0, tens = 0;
+        results.forEach(x => { if (x.r >= 6) succ++; if (x.r === 10) tens++; });
+        const pairs = Math.floor(tens / 2);
+        succ += pairs * 2;
+        summaryEl.textContent = `Успехов: ${succ}${pairs ? ` (крит. пар: ${pairs})` : ""}`;
         results.forEach(x => {
-          if (x.r >= 6) successes++;
-          if (x.r === 10) {
-            tens++;
-            if (x.hunger) hungerTens++;
-          }
-          if (x.r === 1 && x.hunger) hungerOnes++;
+          const ch = document.createElement("span");
+          ch.className = "die-chip" + (x.hunger ? " hunger" : "") + (x.r === 10 ? " crit" : (!x.hunger && x.r >= 6 ? " success" : ""));
+          ch.textContent = x.r;
+          chipsEl.appendChild(ch);
         });
-
-        const critPairs = Math.floor(tens / 2);
-        successes += critPairs * 2;
-        const messy = critPairs > 0 && hungerTens > 0;
-        const bestial = successes === 0 && hungerOnes > 0;
-
-        const textSpan = document.createElement("span");
-        textSpan.textContent = `Успехов: ${successes}` + (critPairs ? ` (крит. пар: ${critPairs})` : "");
-        summaryEl.appendChild(textSpan);
-
-        if (messy) {
-          const badge = document.createElement("span");
-          badge.className = "dice-alert messy";
-          badge.textContent = "Messy Critical!";
-          summaryEl.appendChild(badge);
-        } else if (bestial) {
-          const badge = document.createElement("span");
-          badge.className = "dice-alert bestial";
-          badge.textContent = "Bestial Failure!";
-          summaryEl.appendChild(badge);
-        }
-
-        results.forEach(x => {
-          const chip = document.createElement("span");
-          const classes = ["die-chip"];
-          if (x.hunger) classes.push("hunger");
-          if (x.r === 10) classes.push("crit");
-          else if (!x.hunger && x.r >= 6) classes.push("success");
-          chip.className = classes.join(" ");
-          chip.textContent = x.r;
-          chipsEl.appendChild(chip);
-        });
-
-        diceHistory.unshift({
-          mode: "WoD 5e",
-          text: `Пул ${totalPool} (Голод ${hungerCount}) → ${successes} усп.${messy ? " [Messy]" : bestial ? " [Bestial]" : ""}`,
-          rolls: results.map(x => (x.hunger ? `[${x.r}]` : x.r)).join(", ")
-        });
+        diceHistory.unshift({ mode: "Голод/Ярость", text: `Пул ${total} (Голод ${hunger}) → ${succ} усп.`, rolls: results.map(x => x.hunger ? `[${x.r}]` : x.r).join(", ") });
       }
-
       if (diceHistory.length > 10) diceHistory.pop();
-      historyEl.innerHTML = "";
-      diceHistory.forEach(item => {
-        const div = document.createElement("div");
-        div.className = "history-item";
-        div.innerHTML = `<span><strong>${item.mode}:</strong> ${item.text}</span><span>${item.rolls}</span>`;
-        historyEl.appendChild(div);
-      });
+      historyEl.innerHTML = diceHistory.map(h => `<div class="history-item"><span><strong>${h.mode}:</strong> ${h.text}</span><span>${h.rolls}</span></div>`).join("");
     }
 
-    // Event bindings
     document.getElementById("btnAddSheet").addEventListener("click", openPicker);
     document.getElementById("btnClosePicker").addEventListener("click", closePicker);
-    document.getElementById("pickerModal").addEventListener("click", e => {
-      if (e.target.id === "pickerModal") closePicker();
-    });
-
-    document.querySelectorAll(".picker-mode-tab").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".picker-mode-tab").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        pickerMode = btn.dataset.pickerMode;
-        renderCatalog();
-      });
-    });
-
+    document.getElementById("pickerModal").addEventListener("click", e => { if (e.target.id === "pickerModal") closePicker(); });
+    document.querySelectorAll(".picker-mode-tab").forEach(b => b.addEventListener("click", () => {
+      document.querySelectorAll(".picker-mode-tab").forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      pickerMode = b.dataset.pickerMode;
+      renderCatalog();
+    }));
     document.getElementById("catalogSearch").addEventListener("input", renderCatalog);
-    document.querySelectorAll("#catalogFilters .pill").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("#catalogFilters .pill").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        catalogFilter = btn.dataset.filter;
-        renderCatalog();
-      });
-    });
+    document.querySelectorAll("#catalogFilters .pill").forEach(b => b.addEventListener("click", () => {
+      document.querySelectorAll("#catalogFilters .pill").forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      catalogFilter = b.dataset.filter;
+      renderCatalog();
+    }));
 
-    document.getElementById("btnDice").addEventListener("click", () => {
-      document.getElementById("diceModal").classList.add("open");
-    });
-    document.getElementById("btnCloseDice").addEventListener("click", () => {
-      document.getElementById("diceModal").classList.remove("open");
-    });
-    document.getElementById("diceModal").addEventListener("click", e => {
-      if (e.target.id === "diceModal") document.getElementById("diceModal").classList.remove("open");
-    });
-    document.querySelectorAll("#diceModePills .pill").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("#diceModePills .pill").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        diceMode = btn.dataset.mode;
-        document.getElementById("diceControlsCofD").hidden = diceMode !== "cofd";
-        document.getElementById("diceControlsWoD5").hidden = diceMode !== "wod5";
-      });
-    });
+    document.getElementById("btnDice").addEventListener("click", () => document.getElementById("diceModal").classList.add("open"));
+    document.getElementById("btnCloseDice").addEventListener("click", () => document.getElementById("diceModal").classList.remove("open"));
+    document.querySelectorAll("#diceModePills .pill").forEach(b => b.addEventListener("click", () => {
+      document.querySelectorAll("#diceModePills .pill").forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      diceMode = b.dataset.mode;
+      document.getElementById("diceControlsCofD").hidden = diceMode !== "cofd";
+      document.getElementById("diceControlsWoD5").hidden = diceMode !== "wod5";
+    }));
     document.getElementById("btnRollDice").addEventListener("click", performDiceRoll);
 
     document.getElementById("btnCancelDelete").addEventListener("click", closeConfirmDelete);
-    document.getElementById("btnConfirmDelete").addEventListener("click", () => {
-      const id = pendingDeleteId;
-      closeConfirmDelete();
-      if (id) performDeleteSheet(id);
-    });
-    document.getElementById("confirmDeleteModal").addEventListener("click", e => {
-      if (e.target.id === "confirmDeleteModal") closeConfirmDelete();
-    });
+    document.getElementById("btnConfirmDelete").addEventListener("click", () => { const id = pendingDeleteId; closeConfirmDelete(); if (id) performDeleteSheet(id); });
     document.getElementById("btnUndoDelete").addEventListener("click", restoreDeletedSheet);
 
-    document.getElementById("btnWeapons").addEventListener("click", () => {
-      document.getElementById("weaponsModal").classList.add("open");
-    });
-    document.getElementById("btnCloseWeapons").addEventListener("click", () => {
-      document.getElementById("weaponsModal").classList.remove("open");
-    });
-    document.getElementById("weaponsModal").addEventListener("click", e => {
-      if (e.target.id === "weaponsModal") document.getElementById("weaponsModal").classList.remove("open");
-    });
-
-    document.addEventListener("keydown", e => {
-      if (e.key === "Escape") {
-        closePicker();
-        closeConfirmDelete();
-        document.getElementById("diceModal").classList.remove("open");
-        document.getElementById("weaponsModal").classList.remove("open");
-      }
-    });
+    document.getElementById("btnWeapons").addEventListener("click", () => document.getElementById("weaponsModal").classList.add("open"));
+    document.getElementById("btnCloseWeapons").addEventListener("click", () => document.getElementById("weaponsModal").classList.remove("open"));
+    document.querySelectorAll("#rulesTabs .pill").forEach(b => b.addEventListener("click", () => {
+      document.querySelectorAll("#rulesTabs .pill").forEach(x => x.classList.remove("active"));
+      b.classList.add("active");
+      const t = b.dataset.rulesTab;
+      document.querySelectorAll(".rules-panel").forEach(p => p.hidden = p.dataset.rulesPanel !== t);
+    }));
 
     document.getElementById("btnExport").addEventListener("click", () => {
-      try {
-        const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = "character-sheets.json";
-        a.click();
-        URL.revokeObjectURL(url);
-        showNotify("JSON успешно экспортирован", "ok");
-      } catch (e) {
-        showNotify("Не удалось экспортировать JSON", "err");
-      }
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "alienate-sheets.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      showNotify("JSON экспортирован", "ok");
     });
 
-    document.getElementById("btnImport").addEventListener("click", () => {
-      document.getElementById("importInput").click();
-    });
-
+    document.getElementById("btnImport").addEventListener("click", () => document.getElementById("importInput").click());
     document.getElementById("importInput").addEventListener("change", e => {
       const file = e.target.files[0];
       if (!file) return;
@@ -3574,13 +2114,13 @@
       reader.onload = () => {
         try {
           const parsed = JSON.parse(reader.result);
-          if (!Array.isArray(parsed.sheets)) throw new Error("Неверный формат");
+          if (!Array.isArray(parsed.sheets)) throw new Error("bad");
           state = parsed;
           saveState();
           render();
           showNotify(`Импортировано листов: ${parsed.sheets.length}`, "ok");
         } catch (_) {
-          showNotify("Ошибка импорта: некорректный JSON-файл", "err");
+          showNotify("Ошибка импорта JSON", "err");
         }
       };
       reader.readAsText(file);
@@ -3591,5 +2131,6 @@
     renderCatalog();
     render();
   </script>
+  <div id="floatingTooltip" role="tooltip" aria-hidden="true"></div>
 </body>
 </html>
