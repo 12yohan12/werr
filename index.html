@@ -1329,6 +1329,122 @@
       .dot.filled, .box.on { background: #222 !important; color: #fff !important; border-color: #222 !important; }
       .textbox-details { break-inside: avoid; }
     }
+
+    /* Help Tooltip (?) */
+    .help-tip {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 16px;
+      margin-left: 5px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--accent);
+      font-size: 10px;
+      font-weight: 800;
+      line-height: 1;
+      cursor: help;
+      vertical-align: middle;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+    .help-tip:hover, .help-tip:focus {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: var(--accent-contrast);
+      outline: none;
+    }
+    .help-tip::after {
+      content: attr(data-tip);
+      position: absolute;
+      left: 50%;
+      bottom: calc(100% + 8px);
+      transform: translateX(-50%) translateY(4px);
+      width: max-content;
+      max-width: 260px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: #0d111a;
+      color: #eef1f7;
+      border: 1px solid var(--accent);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65);
+      font-size: 11px;
+      font-weight: 500;
+      line-height: 1.38;
+      text-transform: none;
+      letter-spacing: 0;
+      white-space: normal;
+      z-index: 120;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.16s ease, transform 0.16s ease;
+    }
+    .help-tip:hover::after, .help-tip:focus::after {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    .field label {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 2px;
+    }
+    .rating-label-wrap {
+      display: inline-flex;
+      align-items: center;
+      min-width: 0;
+      flex: 1;
+      gap: 2px;
+    }
+    /* Reference Rules Sheet */
+    .rules-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .rules-block {
+      margin-bottom: 16px;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.28);
+    }
+    .rules-block h3 {
+      margin: 0 0 10px;
+      font-size: 14px;
+      color: var(--accent);
+    }
+    .rules-block h4 {
+      margin: 12px 0 6px;
+      font-size: 12px;
+      color: var(--accent-2);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+    .rules-block ul {
+      margin: 6px 0 0;
+      padding-left: 18px;
+      font-size: 12px;
+      color: var(--text);
+    }
+    .rules-block li { margin-bottom: 4px; }
+    .rules-block p { margin: 6px 0; font-size: 12px; color: var(--muted); }
+    .rules-note {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 8px;
+      line-height: 1.4;
+    }
+    .rules-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 12px;
+    }
+
   </style>
 </head>
 <body>
@@ -1350,7 +1466,7 @@
       </select>
       <button class="btn" id="btnDice" type="button">🎲 Дайсы d10</button>
       <button class="btn btn-primary" id="btnAddSheet" type="button">+ Выбрать расу</button>
-      <button class="btn" id="btnWeapons" type="button">Таблица оружия</button>
+      <button class="btn" id="btnWeapons" type="button">📖 Правила и таблицы</button>
       <button class="btn" id="btnExport" type="button">Экспорт</button>
       <button class="btn" id="btnImport" type="button">Импорт</button>
       <input type="file" id="importInput" accept=".json,application/json" hidden>
@@ -1462,37 +1578,264 @@
     </div>
   </div>
 
-  <!-- Weapons Reference Modal -->
+  <!-- Rules & Charts Reference Modal -->
   <div id="weaponsModal" class="modal-backdrop">
-    <div class="modal">
+    <div class="modal" style="width:min(1060px, 100%);">
       <div class="modal-head">
-        <h2>Приложение 3 — Таблица дальнобойного оружия</h2>
+        <h2>📖 Справочник правил и таблиц (CofD 2e &amp; WoD)</h2>
         <button class="btn btn-sm" id="btnCloseWeapons" type="button">Закрыть</button>
       </div>
-      <div style="overflow-x:auto;">
-        <table class="ref-table">
-          <thead>
-            <tr>
-              <th>Тип</th><th>Урон</th><th>Дистанция</th><th>Магазин</th><th>Инициатива</th><th>Сила</th><th>Размер</th><th>Доступность</th><th>Пример</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td>Револьвер лёгкий</td><td>1</td><td>20/40/80</td><td>6</td><td>0</td><td>2</td><td>1</td><td>••</td><td>SW M640 (.38 Special)</td></tr>
-            <tr><td>Револьвер тяжёлый</td><td>2</td><td>35/70/140</td><td>6</td><td>-2</td><td>3</td><td>1</td><td>••</td><td>SW M29 (.44 Magnum)</td></tr>
-            <tr><td>Пистолет лёгкий</td><td>1</td><td>20/40/80</td><td>17+1</td><td>0</td><td>2</td><td>1</td><td>•••</td><td>Glock 17 (9mm)</td></tr>
-            <tr><td>Пистолет тяжёлый</td><td>2</td><td>30/60/120</td><td>7+1</td><td>-2</td><td>3</td><td>1</td><td>•••</td><td>Colt M1911A1 (.45 ACP)</td></tr>
-            <tr><td>ПП малый*</td><td>1</td><td>25/50/100</td><td>30+1</td><td>-2</td><td>2</td><td>1</td><td>•••</td><td>Ingram Mac-10 (9mm)</td></tr>
-            <tr><td>ПП большой*</td><td>2</td><td>50/100/200</td><td>30+1</td><td>-3</td><td>3</td><td>2</td><td>•••</td><td>HK MP-5 (9mm)</td></tr>
-            <tr><td>Винтовка</td><td>4</td><td>200/400/800</td><td>5+1</td><td>-5</td><td>2</td><td>3</td><td>••</td><td>Remington M-700 (30.06)</td></tr>
-            <tr><td>Штурмовая винтовка*</td><td>3</td><td>150/300/600</td><td>42+1</td><td>-3</td><td>3</td><td>3</td><td>•••</td><td>Stery-Aug (5.56mm)</td></tr>
-            <tr><td>Дробовик**</td><td>3</td><td>20/40/80</td><td>5+1</td><td>-4</td><td>3</td><td>2</td><td>••</td><td>Remington M870 (12-gauge)</td></tr>
-            <tr><td>Арбалет***</td><td>2</td><td>40/80/160</td><td>1</td><td>-5</td><td>3</td><td>3</td><td>•••</td><td>—</td></tr>
-          </tbody>
-        </table>
+
+      <div class="rules-tabs" id="rulesTabs">
+        <button class="pill active" type="button" data-rules-tab="combat">Бой (Combat Summary)</button>
+        <button class="pill" type="button" data-rules-tab="ranged">Оружие (Дальний бой)</button>
+        <button class="pill" type="button" data-rules-tab="melee">Оружие (Ближний бой)</button>
+        <button class="pill" type="button" data-rules-tab="env">Среда, Пустоши, Электричество</button>
+        <button class="pill" type="button" data-rules-tab="classic">WoD Classic (Броня и оружие)</button>
       </div>
-      <p style="font-size:12px; color:var(--muted); margin-top:10px;">
-        * Автоматический огонь (короткая, средняя и длинная очереди). ** Свойство «снова на 9». *** Три хода на перезарядку; кол в сердце (штраф -3 кубика, минимум 5 урона за одну атаку).
-      </p>
+
+      <!-- TAB: COMBAT -->
+      <div class="rules-panel" data-rules-panel="combat">
+        <div class="rules-block">
+          <h3>Сводка боя (Combat Summary Chart — CofD 2e)</h3>
+          <h4>Стадия 1: Намерение (Intent)</h4>
+          <ul>
+            <li>Игроки и Рассказчик описывают, чего персонажи хотят добиться в бою.</li>
+            <li>Решается, могут ли персонажи сдаться и получить состояние «Повержен» (Beaten Down).</li>
+          </ul>
+          <h4>Стадия 2: Инициатива (Initiative)</h4>
+          <ul>
+            <li><strong>Засада / внезапная атака:</strong> защищающийся бросает <em>Смекалка + Самообладание</em> против <em>Ловкость + Скрытность</em> атакующего. При провале не действует в первом ходу и не применяет Защиту.</li>
+            <li><strong>Инициатива:</strong> результат 1 кубика d10 + <em>Ловкость + Самообладание</em> + модификатор инициативы готового оружия.</li>
+          </ul>
+          <h4>Стадия 3: Атака (Attack)</h4>
+          <ul>
+            <li><strong>Рукопашный бой (Unarmed):</strong> Сила + Драка − Защита цели.</li>
+            <li><strong>Ближний бой (Melee):</strong> Сила + Холодное оружие − Защита цели.</li>
+            <li><strong>Дальний бой (Ranged):</strong> Ловкость + Стрельба.</li>
+            <li><strong>Метательное оружие (Thrown):</strong> Ловкость + Атлетика − Защита цели.</li>
+          </ul>
+          <p>Обычно Защита вычитается из пула атаки. При выборе <strong>Уклонения (Dodge)</strong> защищающийся бросает удвоенную Защиту против каждой атаки: каждый успех снимает 1 успех атакующего. Если успехов не осталось — атака не проходит. К оставшимся успехам прибавляется модификатор урона оружия. Всё оружие наносит <strong>летальный (lethal)</strong> урон.</p>
+          <h4>Стадия 4: Описание (Description)</h4>
+          <p>Рассказчик описывает атаку и полученные раны в художественной форме.</p>
+        </div>
+
+        <div class="rules-block">
+          <h3>Возможные модификаторы (Possible Modifiers)</h3>
+          <div class="rules-grid-2">
+            <ul>
+              <li><strong>Прицеливание (Aiming):</strong> +1 за ход (макс. +3).</li>
+              <li><strong>Яростная атака (All-Out Attack):</strong> +2 к атаке (Драка или Холодное оружие), но потеря Защиты.</li>
+              <li><strong>Бронебойность (Armor Piercing):</strong> игнорирует броню цели в пределах рейтинга предмета.</li>
+              <li><strong>Длинная очередь (Autofire Long Burst):</strong> ~20 пуль, лимит целей определяет Рассказчик. +3 к каждому броску; −1 за каждую цель после первой.</li>
+              <li><strong>Средняя очередь (Autofire Medium Burst):</strong> ~10 пуль по 1–3 целям, +2 к каждому броску; −1 за каждую цель после первой.</li>
+              <li><strong>Короткая очередь (Autofire Short Burst):</strong> 3 пули по одной цели, +1 к броску.</li>
+              <li><strong>Рывок (Charge):</strong> перемещение на удвоенную Скорость и атака (Драка/Холодное) в одно действие; потеря Защиты.</li>
+              <li><strong>Укрытие от взгляда (Concealment):</strong> лёгкое −1; частичное −2; существенное −3; полное — см. Cover.</li>
+              <li><strong>Укрытие (Cover):</strong> Прочность вычитается из урона; если Прочность &gt; модификатора оружия — атака неэффективна.</li>
+              <li><strong>Уклонение (Dodge):</strong> удвоенная Защита как пул кубиков, каждый успех снимает 1 успех атаки.</li>
+              <li><strong>Достать оружие (Drawing a Weapon):</strong> мгновенное действие (без достоинства) и может лишить Защиты.</li>
+            </ul>
+            <ul>
+              <li><strong>Стрельба из укрытия (Firing from Concealment):</strong> собственное укрытие (−1, −2, −3) снижается на 1 как штраф ответного огня (0, −1, −2).</li>
+              <li><strong>Атака неосновной рукой (Offhand):</strong> −2 к броску атаки.</li>
+              <li><strong>Лежачая цель (Prone Target):</strong> −2 в дальнем бою; +2 в ближнем бою.</li>
+              <li><strong>Сдерживаемый удар (Pulling Blow):</strong> цель получает +1 Защиты; урон не выше выбранного максимума.</li>
+              <li><strong>Дистанция (Range):</strong> −2 на средней, −4 на дальней (в таблице оружия CofD 2e: −1 на средней, −2 на дальней — сверяйтесь с вашей редакцией).</li>
+              <li><strong>Стрельба в свалку (Close Combat):</strong> −2 за каждого избегаемого бойца (не для автоогня); −4 в захвате.</li>
+              <li><strong>Прицельный выстрел (Specified Target):</strong> торс −1, нога/рука −2, голова −3 (оглушение при уроне ≥ Размера), сердце −3 (пронзает при уроне ≥ 5), кисть −4 (Arm Wrack), глаз −5 (ослепление).</li>
+              <li><strong>Застигнутая врасплох / обездвиженная цель:</strong> Защита не применяется.</li>
+              <li><strong>Касание цели (Touching):</strong> Ловкость + Драка или Ловкость + Холодное оружие; Защита применяется.</li>
+              <li><strong>Сила воли (Willpower):</strong> +3 кубика к броску или +2 к черте сопротивления (Выносливость, Решительность, Самообладание).</li>
+            </ul>
+          </div>
+          <h4>Добивающий удар (Killing Blow) и Броня</h4>
+          <p><strong>Killing Blow:</strong> урон равен полному пулу кубиков + модификатор оружия (без учёта брони цели). Является точкой перелома (breaking point).<br>
+          <strong>Броня (Rating):</strong> число до слэша — обычная броня, после слэша — баллистическая. Если Сила ниже требуемой для брони — −1 к пулам Драки и Холодного оружия.</p>
+        </div>
+      </div>
+
+      <!-- TAB: RANGED -->
+      <div class="rules-panel" data-rules-panel="ranged" hidden>
+        <div class="rules-block">
+          <h3>Таблица дальнобойного оружия (CofD 2e / Ranged Weapons Chart)</h3>
+          <div style="overflow-x:auto;">
+            <table class="ref-table">
+              <thead>
+                <tr><th>Тип</th><th>Урон</th><th>Дистанция (ярды/м)</th><th>Магазин</th><th>Инициатива</th><th>Сила</th><th>Размер</th><th>Доступность</th><th>Пример</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Револьвер лёгкий</td><td>1</td><td>20/40/80</td><td>6</td><td>0</td><td>2</td><td>1</td><td>••</td><td>SW M640 (.38 Special)</td></tr>
+                <tr><td>Револьвер тяжёлый</td><td>2</td><td>35/70/140</td><td>6</td><td>-2</td><td>3</td><td>1</td><td>••</td><td>SW M29 (.44 Magnum)</td></tr>
+                <tr><td>Пистолет лёгкий</td><td>1</td><td>20/40/80</td><td>17+1</td><td>0</td><td>2</td><td>1</td><td>•••</td><td>Glock 17 (9mm)</td></tr>
+                <tr><td>Пистолет тяжёлый</td><td>2</td><td>30/60/120</td><td>7+1</td><td>-2</td><td>3</td><td>1</td><td>•••</td><td>Colt M1911A1 (.45 ACP)</td></tr>
+                <tr><td>ПП малый*</td><td>1</td><td>25/50/100</td><td>30+1</td><td>-2</td><td>2</td><td>1</td><td>•••</td><td>Ingram Mac-10 (9mm)</td></tr>
+                <tr><td>ПП большой*</td><td>2</td><td>50/100/200</td><td>30+1</td><td>-3</td><td>3</td><td>2</td><td>•••</td><td>HK MP-5 (9mm)</td></tr>
+                <tr><td>Винтовка</td><td>4</td><td>200/400/800</td><td>5+1</td><td>-5</td><td>2</td><td>3</td><td>••</td><td>Remington M-700 (30.06)</td></tr>
+                <tr><td>Штурмовая винтовка*</td><td>3</td><td>150/300/600</td><td>42+1</td><td>-3</td><td>3</td><td>3</td><td>•••</td><td>Steyr-AUG (5.56mm)</td></tr>
+                <tr><td>Дробовик**</td><td>3</td><td>20/40/80</td><td>5+1</td><td>-4</td><td>3</td><td>2</td><td>••</td><td>Remington M870 (12-gauge)</td></tr>
+                <tr><td>Арбалет***</td><td>2</td><td>40/80/160</td><td>1</td><td>-5</td><td>3</td><td>3</td><td>•••</td><td>—</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="rules-note">
+            <strong>Урон:</strong> бонусные успехи к успешной атаке (летальный урон против смертных).<br>
+            <strong>Дистанция:</strong> короткая / средняя (−1) / дальняя (−2). <strong>Магазин:</strong> «+1» означает патрон в патроннике.<br>
+            <strong>Сила:</strong> при Силе ниже указанной — штраф −1 к атаке. <strong>Размер:</strong> 1 — одной рукой; 2 — двумя руками (можно спрятать под плащом); 3 — двумя руками (нельзя спрятать).<br>
+            * Автоматический огонь (короткие, средние и длинные очереди). ** Свойство 9-again. *** 3 хода на перезарядку; кол в сердце (−3 к атаке, минимум 5 урона за одну атаку).
+          </p>
+        </div>
+      </div>
+
+      <!-- TAB: MELEE -->
+      <div class="rules-panel" data-rules-panel="melee" hidden>
+        <div class="rules-block">
+          <h3>Таблица оружия ближнего боя (Melee Weapons Chart)</h3>
+          <div style="overflow-x:auto;">
+            <table class="ref-table">
+              <thead>
+                <tr><th>Тип</th><th>Урон</th><th>Инициатива</th><th>Сила</th><th>Размер</th><th>Доступность</th><th>Особое (Special)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Дубинка (Sap)</td><td>0</td><td>-1</td><td>1</td><td>1</td><td>•</td><td>Stun (оглушение)</td></tr>
+                <tr><td>Кастет (Brass Knuckles)</td><td>0</td><td>0</td><td>1</td><td>1</td><td>•</td><td>Использует Драку (Brawl)</td></tr>
+                <tr><td>Палка / жезл (Baton)</td><td>1</td><td>-1</td><td>2</td><td>2</td><td>n/a</td><td>—</td></tr>
+                <tr><td>Ломик (Crowbar)</td><td>2</td><td>-2</td><td>2</td><td>2</td><td>•</td><td>—</td></tr>
+                <tr><td>Монтировка (Tire Iron)</td><td>1</td><td>-3</td><td>2</td><td>2</td><td>••</td><td>+1 Защита</td></tr>
+                <tr><td>Цепь (Chain)</td><td>1</td><td>-3</td><td>2</td><td>2</td><td>•</td><td>Grapple (захват)</td></tr>
+                <tr><td>Щит малый (Shield, small)</td><td>0</td><td>-2</td><td>2</td><td>2</td><td>••</td><td>Concealed (укрытие)</td></tr>
+                <tr><td>Щит большой (Shield, large)</td><td>2</td><td>-4</td><td>3</td><td>3</td><td>••</td><td>Concealed (укрытие)</td></tr>
+                <tr><td>Нож (Knife)</td><td>0</td><td>-1</td><td>1</td><td>1</td><td>•</td><td>—</td></tr>
+                <tr><td>Рапира (Rapier)</td><td>1</td><td>-2</td><td>1</td><td>2</td><td>••</td><td>Armor piercing 1</td></tr>
+                <tr><td>Мачете (Machete)</td><td>2</td><td>-2</td><td>2</td><td>2</td><td>••</td><td>—</td></tr>
+                <tr><td>Топорик (Hatchet)</td><td>1</td><td>-2</td><td>1</td><td>1</td><td>•</td><td>—</td></tr>
+                <tr><td>Пожарный топор (Fire Axe)</td><td>3</td><td>-4</td><td>3</td><td>3</td><td>••</td><td>9-again, двуручное</td></tr>
+                <tr><td>Бензопила (Chainsaw)</td><td>5</td><td>-6</td><td>4</td><td>3</td><td>•••</td><td>9-again, двуручное</td></tr>
+                <tr><td>Кол (Stake)*</td><td>0</td><td>-4</td><td>1</td><td>1</td><td>n/a</td><td>Цель — сердце (−3, мин. 5 урона)</td></tr>
+                <tr><td>Копьё (Spear)**</td><td>2</td><td>-2</td><td>2</td><td>4</td><td>•</td><td>+1 Защита, двуручное</td></tr>
+                <tr><td>Электрошокер (Stun gun)</td><td>1</td><td>-1</td><td>1</td><td>1</td><td>•</td><td>Stun; бонус успехов не добавляется к урону</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="rules-note">
+            <strong>Concealed:</strong> щит (если им не атакуют) добавляет свой Размер к Защите и служит модификатором укрытия против дальних атак.<br>
+            <strong>Grapple:</strong> бонус цепи добавляется к пулу в захвате. <strong>Stun:</strong> уполовинивает Размер цели при ударе в голову для оглушения.<br>
+            <strong>Двуручное:</strong> можно держать одной рукой, но требование к Силе повышается на 1.<br>
+            <strong>Подручное оружие (Improvised):</strong> урон = (Прочность − 1), штраф инициативы и требование Силы = Размеру, −1 к пулу атаки.
+          </p>
+        </div>
+      </div>
+
+      <!-- TAB: ENVIRONMENT / WASTELAND / ELECTRICITY -->
+      <div class="rules-panel" data-rules-panel="env" hidden>
+        <div class="rules-grid-2">
+          <div class="rules-block">
+            <h3>Уровни окружающей среды (Environment Levels)</h3>
+            <table class="ref-table">
+              <thead><tr><th>Уровень</th><th>Примеры условий</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td>Безопасная среда</td></tr>
+                <tr><td>2</td><td>Лёгкий снег, сильные бури; слишком холодно для безопасного сна; нехватка воздуха; палящее солнце (ожоги 1-й степени)</td></tr>
+                <tr><td>3</td><td>Сильный снег; боль от холода и риск переохлаждения; солнце быстро вызывает ожоги 1–2 ст.; слабая радиация</td></tr>
+                <tr><td>4</td><td>Пустыня; жар быстро вызывает ожоги 2-й степени; умеренная радиация</td></tr>
+                <tr><td>5</td><td>Песчаная буря, сильный ураган, торнадо, цунами</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="rules-block">
+            <h3>Урон электричеством (Electricity Damage)</h3>
+            <table class="ref-table">
+              <thead><tr><th>Источник</th><th>Урон</th></tr></thead>
+              <tbody>
+                <tr><td>Незначительный (Minor)</td><td>розетка — 4 (B)</td></tr>
+                <tr><td>Значительный (Major)</td><td>защитный забор — 6 (B)</td></tr>
+                <tr><td>Тяжёлый (Severe)</td><td>распред. щиток — 8 (B)</td></tr>
+                <tr><td>Смертельный (Fatal)</td><td>магистраль / контактный рельс — 10 (B)</td></tr>
+              </tbody>
+            </table>
+            <p class="rules-note">Обычная броня не защищает от поражения электрическим током.</p>
+          </div>
+        </div>
+
+        <div class="rules-block">
+          <h3>Категории Пустошей (Wasteland Categories — Promethean 2e)</h3>
+          <div style="overflow-x:auto;">
+            <table class="ref-table">
+              <thead>
+                <tr><th>Категория</th><th>Название</th><th>Эфф. Азот</th><th>Затухание (Fade)</th><th>Мучение</th><th>Среда</th><th>Эффекты</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>1</td><td>Затронутая (Touched)</td><td>1</td><td>Азот создателя (дни)</td><td>-1</td><td>0</td><td>-1 Прочность</td></tr>
+                <tr><td>2</td><td>Осквернённая (Tainted)</td><td>2</td><td>Азот × 2 (дни)</td><td>-2</td><td>Уровень 1</td><td>-1 Структура, -1 Прочность</td></tr>
+                <tr><td>3</td><td>Поражённая (Blighted)</td><td>3</td><td>Азот × 2 (дни)</td><td>-3</td><td>Уровень 2</td><td>-1 Структура, -2 Прочность</td></tr>
+                <tr><td>4</td><td>Пустошь (Wasteland)</td><td>4</td><td>Азот создателя (недели)</td><td>-4</td><td>Уровень 3</td><td>-2 Структура, -3 Прочность</td></tr>
+                <tr><td>5</td><td>Огненная буря (Firestorm)</td><td>5</td><td>Особо</td><td>-5</td><td>Особо (Firestorm)</td><td>—</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB: CLASSIC WOD -->
+      <div class="rules-panel" data-rules-panel="classic" hidden>
+        <div class="rules-grid-2">
+          <div class="rules-block">
+            <h3>Ближний бой (WoD Classic)</h3>
+            <table class="ref-table">
+              <thead><tr><th>Оружие</th><th>Урон</th><th>Скрытность</th></tr></thead>
+              <tbody>
+                <tr><td>Дубинка (Sap)†</td><td>Сила +1</td><td>P (карман)</td></tr>
+                <tr><td>Палка (Club)†</td><td>Сила +2</td><td>T (плащ)</td></tr>
+                <tr><td>Нож (Knife)</td><td>Сила +1</td><td>J (куртка)</td></tr>
+                <tr><td>Меч (Sword)</td><td>Сила +2</td><td>T (плащ)</td></tr>
+                <tr><td>Малый топор (Small Ax)</td><td>Сила +2</td><td>T (плащ)</td></tr>
+                <tr><td>Большой топор (Large Ax)</td><td>Сила +3</td><td>N (нельзя)</td></tr>
+                <tr><td>Кол (Stake)*</td><td>Сила +1</td><td>T (плащ)</td></tr>
+              </tbody>
+            </table>
+            <p class="rules-note">† Тупое оружие наносит ударный (bashing) урон, если не целиться в голову. * Кол должен целиться в сердце (сложность 9).</p>
+          </div>
+
+          <div class="rules-block">
+            <h3>Броня (WoD Classic Armor Chart)</h3>
+            <table class="ref-table">
+              <thead><tr><th>Класс</th><th>Рейтинг</th><th>Штраф</th></tr></thead>
+              <tbody>
+                <tr><td>Класс 1 (усиленная одежда)</td><td>1</td><td>0</td></tr>
+                <tr><td>Класс 2 (бронефутболка)</td><td>2</td><td>1</td></tr>
+                <tr><td>Класс 3 (кевларовый жилет)</td><td>3</td><td>1</td></tr>
+                <tr><td>Класс 4 (противоосколочный жилет)</td><td>4</td><td>2</td></tr>
+                <tr><td>Класс 5 (полная спецзащита)</td><td>5</td><td>3</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="rules-block">
+          <h3>Дальний бой (WoD Classic Ranged Weapons)</h3>
+          <div style="overflow-x:auto;">
+            <table class="ref-table">
+              <thead><tr><th>Тип</th><th>Урон</th><th>Дистанция</th><th>Скорострельн.</th><th>Магазин</th><th>Скрытность</th><th>Пример</th></tr></thead>
+              <tbody>
+                <tr><td>Револьвер лёгкий</td><td>4</td><td>12</td><td>3</td><td>6</td><td>P</td><td>SW M640 (.38 Special)</td></tr>
+                <tr><td>Револьвер тяжёлый</td><td>6</td><td>35</td><td>2</td><td>6</td><td>J</td><td>Colt Anaconda (.44 Magnum)</td></tr>
+                <tr><td>Пистолет лёгкий</td><td>4</td><td>20</td><td>4</td><td>17+1</td><td>P</td><td>Glock 17 (9mm)</td></tr>
+                <tr><td>Пистолет тяжёлый</td><td>5</td><td>30</td><td>3</td><td>7+1</td><td>J</td><td>Sig P220 (.45 ACP)</td></tr>
+                <tr><td>Винтовка</td><td>8</td><td>200</td><td>1</td><td>5+1</td><td>N</td><td>Remington M-700 (30.06)</td></tr>
+                <tr><td>ПП малый*</td><td>4</td><td>25</td><td>3</td><td>30+1</td><td>J</td><td>Ingram Mac-10 (9mm)</td></tr>
+                <tr><td>ПП большой*</td><td>4</td><td>50</td><td>3</td><td>30+1</td><td>T</td><td>HK MP-5 (9mm)</td></tr>
+                <tr><td>Штурмовая винтовка*</td><td>7</td><td>150</td><td>3</td><td>42+1</td><td>N</td><td>Steyr-AUG (5.56mm)</td></tr>
+                <tr><td>Дробовик</td><td>8</td><td>20</td><td>1</td><td>5+1</td><td>T</td><td>Ithaca M-37 (12-Gauge)</td></tr>
+                <tr><td>Дробовик полуавтом.</td><td>8</td><td>20</td><td>3</td><td>8+1</td><td>T</td><td>Franchi-Law 12 (12-Gauge)</td></tr>
+                <tr><td>Арбалет**</td><td>5</td><td>20</td><td>1</td><td>1</td><td>T</td><td>—</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="rules-note">
+            <strong>Скрытность:</strong> P — карман; J — куртка; T — плащ; N — нельзя спрятать. * Очереди по 3 пули, полный автомат и подавление. ** 5 ходов на перезарядку.
+          </p>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -2337,6 +2680,89 @@
       }
     }
 
+
+    const HELP_TIPS = {
+      // Атрибуты
+      "Интеллект": "Скорость мышления, память, эрудиция и логика.",
+      "Смекалка": "Внимательность, реакция, сообразительность в стрессовой ситуации.",
+      "Решительность": "Сила духа, концентрация, упорство и способность не сдаваться.",
+      "Сила": "Физическая мощь, грузоподъёмность, урон в ближнем бою.",
+      "Ловкость": "Координация, скорость реакции, меткость, скрытность.",
+      "Выносливость": "Здоровье, сопротивление боли, болезням, ядам и усталости.",
+      "Внушительность": "Присутствие, харизма, способность производить впечатление.",
+      "Харизма": "Привлекательность, обаяние, умение вдохновлять людей.",
+      "Манипулирование": "Умение убеждать, хитрить, торговаться и влиять на других.",
+      "Самообладание": "Эмоциональный контроль, выдержка, защита от паники.",
+      "Восприятие": "Острота чувств и наблюдательность (Classic WoD).",
+      "Внешность": "Физическая привлекательность (Classic WoD).",
+
+      // Производные и общие поля
+      "Размер": "Габариты существа (обычный человек = 5). Влияет на Здоровье.",
+      "Защита": "Меньшее из (Смекалка, Ловкость) + Атлетика (в CofD 2e). Вычитается из пула атаки.",
+      "Мод. инициативы": "Ловкость + Самообладание (+ штраф/бонус оружия).",
+      "Скорость": "Сила + Ловкость + 5 (в CofD 2e). Ярдов/метров за ход.",
+      "Броня": "До слэша — обычная броня, после слэша — баллистическая.",
+      "Опыт": "Очки опыта для покупки и повышения черт.",
+      "Опыт купороса": "Особый опыт Прометейцев за прохождение Очищения.",
+      "Надежда (Elpis)": "Добродетель Прометейца; восстанавливает Силу воли.",
+      "Мучение (Torment)": "Тёмный импульс Прометейца; восстанавливает Силу воли и усиливает Пирос.",
+      "Добродетель": "Светлая черта характера; следование ей восстанавливает Силу воли.",
+      "Порок": "Тёмная черта характера; потакание ей восстанавливает Силу воли.",
+      "Азот": "Сверхъестественная сила Прометейца; определяет максимум и трату Пироса.",
+      "Пирос": "Топливо для Трансмутаций и исцеления Прометейцев.",
+      "Паломничество": "Путь Прометейца к обретению человечности.",
+      "Плазма": "Энергия призраков и Пожирателей грехов.",
+      "Синергия": "Уровень связи между Пожирателем грехов и его Гайстом.",
+      "Гнозис": "Сила магии и уровень Пробуждения мага.",
+      "Мудрость": "Мера нравственности и контроля мага над Парадоксом.",
+      "Мана": "Магическая энергия для заклинаний.",
+      "Секхем": "Энергия и сила древней Мумии.",
+      "Вирд": "Сверхъестественная сила Подменыша.",
+      "Гламур": "Энергия фейских эмоций и чар Подменыша.",
+      "Ясность": "Рассудок и связь Подменыша с реальностью.",
+      "Голод": "Жажда крови вампира (V5). Кубики Голода заменяют обычные d10.",
+      "Ярость": "Внутренний гнев оборотня (W5). Кубики Ярости.",
+      "Человечность": "Моральный ориентир вампира (V5).",
+      "Сила крови": "Мощь крови вампира (V5): бонусы к лечению, всплеску и изъяну.",
+      "Харано": "Тоска и отчаяние оборотня (W5).",
+      "Хауглоск": "Неукротимая ярость и ненависть оборотня (W5).",
+
+      // Навыки (CofD / WoD)
+      "Атлетика": "Бег, прыжки, плавание, лазание, метание предметов.",
+      "Драка": "Рукопашный бой без оружия, захваты, броски.",
+      "Вождение": "Управление автомобилями и другой техникой.",
+      "Стрельба": "Обращение с огнестрельным и стрелковым оружием.",
+      "Воровство": "Карманные кражи, взлом замков, ловкость рук.",
+      "Скрытность": "Умение прятаться, двигаться бесшумно, засады.",
+      "Выживание": "Ориентирование, поиск пищи, лагерь в дикой природе.",
+      "Холодное оружие": "Бой ножами, мечами, дубинками, копьями.",
+      "Ближний бой": "Бой холодным и подручным оружием.",
+      "Оккультизм": "Знание сверхъестественного, ритуалов и мифов.",
+      "Расследование": "Поиск улик, анализ мест происшествий.",
+      "Медицина": "Первая помощь, лечение ран, анатомия.",
+      "Эмпатия": "Понимание чужих чувств и намерений.",
+      "Хитрость": "Обман, блеф, маскировка намерений.",
+      "Запугивание": "Угрозы и психологическое давление.",
+      "Убеждение": "Логика, переговоры и риторика."
+    };
+
+    function createHelpTip(text) {
+      if (!text) return null;
+      const tip = document.createElement("span");
+      tip.className = "help-tip";
+      tip.tabIndex = 0;
+      tip.textContent = "?";
+      tip.setAttribute("data-tip", text);
+      return tip;
+    }
+
+    function lookupHelpTip(label) {
+      if (!label) return null;
+      if (HELP_TIPS[label]) return HELP_TIPS[label];
+      const clean = label.split(" (")[0].trim();
+      return HELP_TIPS[clean] || null;
+    }
+
     // Main Render
     function render() {
       const empty = document.getElementById("emptyState");
@@ -2347,7 +2773,20 @@
       if (!state.sheets.length) {
         empty.hidden = false;
         workspace.hidden = true;
-        renderHeroRaces();
+    
+    // Rules Modal tabs
+    document.querySelectorAll("#rulesTabs .pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#rulesTabs .pill").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const target = btn.dataset.rulesTab;
+        document.querySelectorAll(".rules-panel").forEach(p => {
+          p.hidden = p.dataset.rulesPanel !== target;
+        });
+      });
+    });
+
+    renderHeroRaces();
         return;
       }
 
@@ -2532,6 +2971,8 @@
             wrap.className = "field";
             const label = document.createElement("label");
             label.textContent = labelText;
+            const fTip = createHelpTip(lookupHelpTip(labelText));
+            if (fTip) label.appendChild(fTip);
             const input = document.createElement("input");
             input.type = "text";
             input.value = active.data.fields[key] || "";
@@ -2563,9 +3004,14 @@
               });
               row.appendChild(nameInput);
             } else {
+              const wrap = document.createElement("span");
+              wrap.className = "rating-label-wrap";
               const span = document.createElement("span");
               span.textContent = item.label;
-              row.appendChild(span);
+              wrap.appendChild(span);
+              const dTip = createHelpTip(lookupHelpTip(item.label));
+              if (dTip) wrap.appendChild(dTip);
+              row.appendChild(wrap);
             }
 
             const dotsWrap = document.createElement("div");
@@ -2615,6 +3061,8 @@
             head.className = "pool-head";
             const name = document.createElement("span");
             name.textContent = item.label;
+            const pTip = createHelpTip(lookupHelpTip(item.label));
+            if (pTip) name.appendChild(pTip);
 
             const meta = document.createElement("div");
             meta.className = "pool-meta";
