@@ -2006,7 +2006,7 @@
       if (!tipText) {
         if (cleanLabel.startsWith("Дисциплина")) tipText = "Сверхъестественная сила вампира. Выбирайте дисциплины 1 и 2 уровней при создании.";
         else if (cleanLabel.startsWith("Доп. преимущество")) tipText = "Дополнительное преимущество из списка правил или согласованное с ведущим.";
-        else return null;
+        else tipText = `Поле «${cleanLabel}» в листе персонажа Alienate.`;
       }
       const tip = document.createElement("span");
       tip.className = "help-tip";
@@ -2028,42 +2028,86 @@
       if (!state.sheets.length) {
         empty.hidden = false;
         workspace.hidden = true;
-        // --- Мгновенные всплывающие подсказки при наведении на "?" ---
+        // --- Мгновенные всплывающие подсказки при наведении на "?" и карточки рас ---
     const floatingTooltip = document.getElementById("floatingTooltip");
-    function showFloatingTip(target) {
-      if (!target || !target.dataset.tipText) return;
-      floatingTooltip.innerHTML = `<strong>${target.dataset.tipTitle || ""}</strong>${target.dataset.tipText}`;
-      floatingTooltip.classList.add("show");
-      floatingTooltip.setAttribute("aria-hidden", "false");
+    let activeTipTarget = null;
+
+    function positionFloatingTip(target) {
+      if (!target) return;
       const rect = target.getBoundingClientRect();
       const ttRect = floatingTooltip.getBoundingClientRect();
       let left = rect.left + rect.width / 2 - ttRect.width / 2;
       let top = rect.top - ttRect.height - 10;
       if (left < 10) left = 10;
-      if (left + ttRect.width > window.innerWidth - 10) left = window.innerWidth - ttRect.width - 10;
+      if (left + ttRect.width > window.innerWidth - 10) left = Math.max(10, window.innerWidth - ttRect.width - 10);
       if (top < 10) top = rect.bottom + 10;
+      if (top + ttRect.height > window.innerHeight - 10) top = Math.max(10, window.innerHeight - ttRect.height - 10);
       floatingTooltip.style.left = `${left}px`;
       floatingTooltip.style.top = `${top}px`;
     }
+
+    function showFloatingTip(target) {
+      if (!target || !target.dataset.tipText) return;
+      activeTipTarget = target;
+      floatingTooltip.innerHTML = `<strong>${target.dataset.tipTitle || ""}</strong>${target.dataset.tipText}`;
+      floatingTooltip.classList.add("show");
+      floatingTooltip.setAttribute("aria-hidden", "false");
+      positionFloatingTip(target);
+    }
+
     function hideFloatingTip() {
+      activeTipTarget = null;
       floatingTooltip.classList.remove("show");
       floatingTooltip.setAttribute("aria-hidden", "true");
     }
-    document.addEventListener("mouseover", e => {
-      const tip = e.target.closest(".help-tip, .race-card[data-tip-text]");
-      if (tip) showFloatingTip(tip);
-    });
-    document.addEventListener("mouseout", e => {
-      if (e.target.closest(".help-tip, .race-card[data-tip-text]")) hideFloatingTip();
-    });
+
+    const TIP_SELECTOR = ".help-tip, .race-card[data-tip-text]";
+
+    document.addEventListener("pointerover", e => {
+      const tip = e.target && e.target.closest ? e.target.closest(TIP_SELECTOR) : null;
+      if (tip && tip !== activeTipTarget) {
+        showFloatingTip(tip);
+      }
+    }, true);
+
+    document.addEventListener("pointerout", e => {
+      if (!activeTipTarget) return;
+      const rel = e.relatedTarget;
+      if (rel && rel.closest && rel.closest(TIP_SELECTOR) === activeTipTarget) return;
+      if (rel && activeTipTarget.contains && activeTipTarget.contains(rel)) return;
+      hideFloatingTip();
+    }, true);
+
     document.addEventListener("focusin", e => {
-      const tip = e.target.closest(".help-tip, .race-card[data-tip-text]");
+      const tip = e.target && e.target.closest ? e.target.closest(TIP_SELECTOR) : null;
       if (tip) showFloatingTip(tip);
     });
+
     document.addEventListener("focusout", e => {
-      if (e.target.closest(".help-tip, .race-card[data-tip-text]")) hideFloatingTip();
+      const tip = e.target && e.target.closest ? e.target.closest(TIP_SELECTOR) : null;
+      if (tip && tip === activeTipTarget) hideFloatingTip();
     });
-    window.addEventListener("scroll", hideFloatingTip, { passive: true });
+
+    document.addEventListener("scroll", () => {
+      if (activeTipTarget && document.body.contains(activeTipTarget)) {
+        positionFloatingTip(activeTipTarget);
+      } else {
+        hideFloatingTip();
+      }
+    }, { capture: true, passive: true });
+
+    document.addEventListener("click", e => {
+      const tip = e.target && e.target.closest ? e.target.closest(".help-tip") : null;
+      if (tip) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (activeTipTarget === tip && floatingTooltip.classList.contains("show")) {
+          hideFloatingTip();
+        } else {
+          showFloatingTip(tip);
+        }
+      }
+    });
 
     renderHeroRaces();
         return;
