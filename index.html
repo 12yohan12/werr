@@ -1340,9 +1340,9 @@
       height: 16px;
       margin-left: 5px;
       border-radius: 50%;
-      border: 1px solid var(--border-strong);
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--accent);
+      border: 1px solid var(--accent);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--accent-2);
       font-size: 10px;
       font-weight: 800;
       line-height: 1;
@@ -3167,6 +3167,8 @@
             row.className = "rating-row";
 
             if (item.editable) {
+              const wrap = document.createElement("span");
+              wrap.className = "rating-label-wrap";
               const nameInput = document.createElement("input");
               nameInput.className = "rating-name-input";
               nameInput.type = "text";
@@ -3175,7 +3177,10 @@
                 active.data.dotLabels[key] = nameInput.value;
                 saveState();
               });
-              row.appendChild(nameInput);
+              wrap.appendChild(nameInput);
+              const eTip = createHelpTip(lookupHelpTip(active.data.dotLabels[key] || item.label));
+              if (eTip) wrap.appendChild(eTip);
+              row.appendChild(wrap);
             } else {
               const wrap = document.createElement("span");
               wrap.className = "rating-label-wrap";
